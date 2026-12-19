@@ -166,13 +166,28 @@ apparition et d'en vérifier le comportement effectif.
   \end{itemize}%
 }
 
+% Relit un argument +v contenant un bloc verbatim complet.
+% Les versions recentes de LaTeX y representent chaque fin de ligne par \obeyedline,
+% que \scantokens ecrirait en toutes lettres : on retablit le caractere ^^M.
+% Sans effet avec les versions anciennes, qui fournissent deja ce caractere.
+\ExplSyntaxOn
+\cs_generate_variant:Nn \tl_replace_all:Nnn { Nnx }
+\tl_new:N \l_sciencespo_rescan_tl
+\NewDocumentCommand{\rescanverbatim}{ m }{
+  \tl_set:Nn \l_sciencespo_rescan_tl {#1}
+  \tl_replace_all:Nnx \l_sciencespo_rescan_tl
+    { \obeyedline } { \char_generate:nn { 13 } { 12 } }
+  \exp_args:NV \tex_scantokens:D \l_sciencespo_rescan_tl
+}
+\ExplSyntaxOff
+
 % Bloc standardise pour les exemples de livres
 \NewDocumentCommand{\bookexample}{ m +v m m }{%
   \paragraph{Structure :}%
   #1\par\smallskip%
   \paragraph{Source bibliographique (Bib\LaTeX)}%
   \begingroup\small\ttfamily\obeylines\obeyspaces%
-  \scantokens{#2}%
+  \rescanverbatim{#2}%
   \endgroup%
   \citetests{#3}%
   \locutiontests{#3}{#4}%
@@ -184,7 +199,7 @@ apparition et d'en vérifier le comportement effectif.
   #1\par\smallskip%
   \paragraph{Source bibliographique (Bib\LaTeX)}%
   \begingroup\small\ttfamily\obeylines\obeyspaces%
-  \scantokens{#2}%
+  \rescanverbatim{#2}%
   \endgroup%
   \noindent\textbf{Citation complète (\texttt{\textbackslash fullcite})}\par
   \begin{itemize}
