@@ -1,45 +1,28 @@
-# docker-compose.yml
+# Compilation avec l'image officielle TeX Live, sans image intermédiaire.
+# Usage courant : voir le Makefile (make pdf, make demo, make watch...).
 
 services:
   latex:
-    # Utilise l'image construite à partir du Dockerfile
-    build: .
-    
-    # Nom du conteneur pour faciliter les commandes manuelles
-    container_name: latex_compiler
+    # `latest` n'est pas rafraîchi automatiquement : lancer `make update`.
+    # Pour figer ou changer de version : TEXLIVE_IMAGE=texlive/texlive:<tag> make pdf
+    image: ${TEXLIVE_IMAGE:-texlive/texlive:latest}
+    # Nom fixe pour s'y attacher : docker exec -ti latex-sciencespo bash
+    container_name: latex-sciencespo
+    init: true
 
-    # TEXMFHOME pointe vers un arbre TeX local où l'on monte le style biblatex
-    environment:
-      TEXMFHOME: /app/texmf
-    
-    # Crée le répertoire de sortie puis lance la compilation
-    command: >
-      bash -lc "
-        mkdir -p /app/build &&
-        latexmk -pdf -xelatex main.tex &&
-        cp /app/build/main.pdf /app/main.pdf &&
-        chown ${UID:-1000}:${GID:-1000} /app/main.pdf
-      "
+    # Les fichiers produits appartiennent à l'utilisateur de l'hôte
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
 
-    # Montage de volume:
+    working_dir: /work
     volumes:
-      # Sources LaTeX minimales
-      - ./main.tex:/app/main.tex:ro
-      - ./latexmkrc:/app/latexmkrc:ro
-      - ./bibliographies:/app/bibliographies:ro
-      - ./scripts:/app/scripts:ro
+      - .:/work
 
-      # Sorties et fichiers auxiliaires (volume nommé, pas de dossier créé sur l'hôte)
-      - build-cache:/app/build
+    environment:
+      HOME: /tmp
+      # Caches conservés d'un conteneur à l'autre (polices, puis biber)
+      XDG_CACHE_HOME: /work/build/.cache
+      PAR_GLOBAL_TMPDIR: /work/build/.cache/par
 
-      # PDF exporté directement à la racine du projet
-      - ./main.pdf:/app/main.pdf
-
-      # Style biblatex SciencesPo directement visible par LaTeX/Biber
-      - ./style/sciencespo.cbx:/app/texmf/tex/latex/biblatex/cbx/sciencespo.cbx:ro
-      - ./style/sciencespo.bbx:/app/texmf/tex/latex/biblatex/bbx/sciencespo.bbx:ro
-      - ./style/sciencespo-common.def:/app/texmf/tex/latex/biblatex/sciencespo-common.def:ro
-      - ./style/biblatex-dm.cfg:/app/texmf/tex/latex/biblatex/biblatex-dm.cfg:ro
-
-volumes:
-  build-cache:
+    # Par défaut, le conteneur reste en attente sans compiler (docker compose up -d) ;
+    # les cibles du Makefile passent leur propre commande via `docker compose run`.
+    command: sh -c 'mkdir -p "$$PAR_GLOBAL_TMPDIR" && exec sleep infinity'

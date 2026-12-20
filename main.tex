@@ -299,7 +299,7 @@ Respectez la convention de Berne : guillemets pour les citations littérales, me
 	\item Copier \texttt{style/sciencespo.bbx} dans \texttt{\$TEXMFHOME/tex/latex/biblatex/bbx/}.
 	\item Copier \texttt{style/biblatex-dm.cfg} dans \texttt{\$TEXMFHOME/tex/latex/biblatex/}.
 \end{enumerate}
-Avec Docker/Makefile, ces montages sont faits automatiquement (voir \texttt{docker-compose.yml}).
+Pour compiler ce dépôt, aucune copie n'est nécessaire : \texttt{latexmkrc} ajoute le dossier \texttt{style/} aux chemins de recherche de \LaTeX.
 
 \subsection{Charger \texttt{biblatex}}
 \begin{verbatim}
@@ -1149,16 +1149,19 @@ Structure : \textsc{Nom}, Prénom. \textit{Titre du document}. Niveau de la thè
 
 \subsection{Commande locale}
 \begin{verbatim}
-latexmk -pdf -xelatex main.tex
+latexmk main.tex
 \end{verbatim}
-Cette commande enchaîne XeLaTeX et \texttt{biber}, nettoie automatiquement et produit \texttt{build/main.pdf}.
+Cette commande enchaîne XeLaTeX et \texttt{biber} selon \texttt{latexmkrc} et produit \texttt{build/main.pdf}.
 
 \subsection{Avec Docker/Makefile}
 \begin{verbatim}
-make pdf        % lance docker compose run latex
-make clean      % nettoie via latexmk -C
+make pdf        % compile dans build/main.pdf
+make demo       % bibliographie complète, met à jour main.pdf
+make watch      % recompile à chaque sauvegarde
+make clean      % vide build/ (conserve les caches)
+make update     % récupère la dernière image TeX Live
 \end{verbatim}
-Le \texttt{docker-compose.yml} monte automatiquement les fichiers de style dans \texttt{\$TEXMFHOME}.
+La compilation utilise l'image \texttt{texlive/texlive:latest}. Pour utiliser la distribution \TeX{} Live de la machine : \texttt{make clean pdf USE\_DOCKER=0}.
 
 \newpage
 \ifdefined\demobib
