@@ -6,8 +6,6 @@ services:
     # `latest` n'est pas rafraîchi automatiquement : lancer `make update`.
     # Pour figer ou changer de version : TEXLIVE_IMAGE=texlive/texlive:<tag> make pdf
     image: ${TEXLIVE_IMAGE:-texlive/texlive:latest}
-    # Nom fixe pour s'y attacher : docker exec -ti latex-sciencespo bash
-    container_name: latex-sciencespo
     init: true
 
     # Les fichiers produits appartiennent à l'utilisateur de l'hôte
@@ -23,6 +21,8 @@ services:
       XDG_CACHE_HOME: /work/build/.cache
       PAR_GLOBAL_TMPDIR: /work/build/.cache/par
 
-    # Par défaut, le conteneur reste en attente sans compiler (docker compose up -d) ;
-    # les cibles du Makefile passent leur propre commande via `docker compose run`.
+    # Par défaut, le conteneur reste en attente sans compiler (make up), pour
+    # `docker compose exec latex bash`. Pas de container_name : chaque worktree
+    # a ainsi son propre conteneur (le projet Compose prend le nom du dossier).
+    # Les cibles du Makefile passent leur propre commande via `docker compose run`.
     command: sh -c 'mkdir -p "$$PAR_GLOBAL_TMPDIR" && exec sleep infinity'

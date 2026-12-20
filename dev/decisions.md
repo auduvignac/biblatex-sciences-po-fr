@@ -1,0 +1,92 @@
+# Décisions du mainteneur
+
+Réponses aux points ouverts de `cartographie/12-points-ouverts.md`, recueillies le 2026-12-20.
+Ces décisions font foi pour tous les agents : un test ou une modification du style qui les contredit est une erreur.
+
+## Points sans décision nécessaire
+
+| Point | Statut |
+|---|---|
+| P-08 | Tranché par le guide 2026 (p. 3) : « Quelle que soit la langue des documents cités, le style bibliographique doit correspondre aux usages de la langue de rédaction ». |
+| P-34 | Le guide 2026 fait foi. `citer-sources-rediger-bibliographie-fr.pdf` est désormais l'édition de septembre 2026 ; les éditions 2024 et non datée sont retirées. |
+| P-30, P-31, P-32, P-33 | Obsolètes : `Makefile`, `latexmkrc` et Docker ont été refaits (branche `build/texlive-latest-docker`). |
+| P-37, P-47, P-48 | Constats sans question. |
+
+## Lot 1 — Sources et principes
+
+| Points | Décision |
+|---|---|
+| P-02, P-35 | **La CSL Zotero `note-french` fait autorité pour les citations en note** (*Ibid.*, *Op. cit.*). Ce qu'elle ne prévoit pas (*Idem*, *Loc. cit.*) devient optionnel ou disparaît (voir lot 2). |
+| P-36 | **En cas de contradiction dans le guide, les exemples l'emportent sur les gabarits.** |
+| P-18 | **Corriger la ponctuation orpheline** : un champ absent ne laisse aucune trace (ponctuation conditionnelle `\setunit`/`\newunit`). |
+| — | **Langue** : v1 en français ; chaînes et formats organisés par langue pour ajouter l'anglais (guide EN 2026) en v2. |
+
+## Lot 2 — Locutions latines
+
+| Points | Décision |
+|---|---|
+| P-03, P-40, P-41 | ***Idem* désactivé par défaut** (rendu Zotero : *Op. cit.*). Une option du style le réactive (*Idem*/*Eadem*…). |
+| P-20 | ***Op. cit.* toujours imprimé**, même si une autre œuvre du même auteur a été citée entre-temps (comme la CSL). |
+| P-21, P-07 | ***Loc. cit.* désactivé par défaut** (rendu Zotero : *Op. cit.* + page). Une option le réactive, avec le titre. |
+| P-35, P-19 | ***Ibid.*** seul si même page ; « *Ibid.*, p. 46 » si autre page ; virgule partout, rapports compris. |
+| P-20, P-35 | **Forme d'*Op. cit.*** (CSL) : « DUPONT, Jean. *Premier livre*. *Op. cit.* », points entre les éléments ; titre court (`shorttitle`) s'il existe, rapports compris. Avec page : « *Op. cit.*, p. 45 » — virgule, comme *Ibid.* |
+| P-06 | Conséquence de la CSL (qui ignore la mise en page) : *Ibid.* reste autorisé sur une nouvelle page. |
+| P-04 | `gender` ne sert qu'à l'option *Idem* : non obligatoire ; valeur invalide à signaler dans le manuel. |
+
+## Lot 3 — Noms
+
+| Points | Décision |
+|---|---|
+| P-16 | **Petites capitales par défaut**, institutions comprises (« EUROPEAN COMMISSION ») ; une option passe en MAJUSCULES comme le guide imprimé. |
+| P-16 | **Seul le premier nom est inversé** : « RINDE, Erik et Stein ROKKAN ». |
+| P-15 | **3 noms puis *et al.*** (comme la CSL) ; corriger le réglage inopérant (`\ExecuteBibliographyOptions{maxnames=3,minnames=3}`), qui reste modifiable par l'utilisateur. |
+| P-14 | Ouvrage sans auteur avec directeurs : **« BONIN, Hubert et Bertrand BLANCHETON (dir.). Titre… »**. |
+
+## Lot 4 — Périmètre et champs
+
+| Points | Décision |
+|---|---|
+| P-26 | **v1 : tous les types du guide 2026** — presse (gabarit propre), dictionnaires/encyclopédies (`@inreference`), prompts d'IA, cartes, brevets. Citations secondaires : non retenues pour la v1 (le guide les exclut de la bibliographie). |
+| P-25, P-10 | **Types biblatex hors guide** (`@misc`, `@inproceedings`, `@collection`, `@unpublished`, `@inbook`…) : rattachés à la forme Sciences Po la plus proche, avec les mêmes formats de champ. |
+| P-09 | **Films** : déclarer `director` dans le modèle de données (nom en tête) ; `author` accepté en repli. |
+| P-12 | **Thèses** : `discipline` imprimé s'il est présent (« Thèse de doctorat : Science politique ») ; corriger le manuel. |
+
+## Lot 5 — Bibliographie et typographie
+
+| Points | Décision |
+|---|---|
+| P-27 | Œuvres d'un même auteur : **années croissantes**. |
+| P-27 | Entrées sans auteur : **classées sur l'élément imprimé en tête** (institution, sinon titre), jamais sur un champ non imprimé. |
+| P-38, P-44 | **Titres étrangers** : ponctuation d'origine dans le titre quand `langid` est renseigné (« *Policy Mix…: Evidence…* ») ; typographie et chaînes françaises pour tout le reste (« London : … », « consulté le »). Aucune boucle « Please rerun LaTeX » tolérée. |
+| P-24 | `\fullcite` dans le texte : **pas de point final** (la ponctuation appartient à la phrase) ; `\footfullcite` : point final. À documenter. |
+
+## Lot 6 — Projet et publication
+
+| Points | Décision |
+|---|---|
+| — | **Nom CTAN : `biblatex-sciencespo`** ; option de chargement inchangée (`style=sciencespo`). Licence LPPL 1.3c. |
+| — | **Style non officiel**, dit clairement dans le README et le manuel (« conforme au guide de la bibliothèque de Sciences Po, éd. 2026 ») ; pas de démarche préalable auprès de Sciences Po. |
+| P-01 | **Guides PDF (FR et EN 2026) versionnés** dans le dépôt, **exclus du paquet CTAN**. |
+| P-32 | Image `texlive/texlive:latest` ; une CI hebdomadaire détecte les régressions dues à TeX Live. |
+
+## Correctifs techniques validés d'office
+
+| Points | Correctif |
+|---|---|
+| P-11 | `organization` est une liste : `\iflistundef`/`\printlist` ; l'organisation est imprimée. |
+| P-23 | `\fullcite`/`\footfullcite` enregistrent l'ancre (`cite:save`) : plus de lien *Ibid.* cassé. |
+| P-22 | Exemples du manuel (`doc/biblatex-sciencespo.tex`, ex-`main.tex`) isolés (`\citereset` après chaque `refsection`). |
+| P-28 | Articles : « p. 7 » (et non « pp. ») ; ponctuation après la revue et entre « vol. » et « nº » selon le guide. |
+| P-46 | `online` + `journaltitle` : majuscule au mois après un point ; `monthtext` ne masque plus l'année. |
+| P-45 | Suppression du code mort ou inatteignable. |
+| P-43 | Dates et versions harmonisées dans les trois fichiers du style. |
+| P-39 | Coquille `acces--distant` corrigée dans `online.bib`. |
+| P-05, P-29 | Manuel corrigé : valeurs réelles des trackers, procédure d'installation complète. |
+| P-42 | `\supercite` documenté comme non fourni. |
+
+## Conséquences du lot 1 (règle « les exemples l'emportent »)
+
+| Points | Décision |
+|---|---|
+| P-17 | Dates en toutes lettres : « [consulté le 4 avril 2023] » (exemples du guide). |
+| P-13 | `subtitle` imprimé : « Titre : sous-titre » (exemple « *Le surréalisme : et autres textes* »). |

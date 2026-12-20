@@ -20,3 +20,9 @@ build/
 
 
 
+
+# Paquet CTAN produit par `make ctan`
+*.zip
+
+# Fichiers ajoutés par Windows aux téléchargements
+*:Zone.Identifier
