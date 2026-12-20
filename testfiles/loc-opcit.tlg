@@ -1,0 +1,58 @@
+% Références de loc-opcit.lvt, écrites d'après dev/decisions.md (lot 2), et
+% non d'après le rendu actuel. Ne pas régénérer par `l3build save`.
+%
+% Forme d'Op. cit. (P-20, P-35) : « DUPONT, Jean. Premier livre. Op. cit. »,
+% points entre les éléments ; titre court (shorttitle) s'il existe ; avec page :
+% « Op. cit., p. 45 ». Toujours imprimé (P-20). Idem désactivé par défaut
+% (P-03) ; Loc. cit. désactivé par défaut (P-21) : Op. cit. + page.
+% Noms en petites capitales (P-16). Citation complète : guide 2026, p. 4
+% (« Paris : Payot. [1927] 2018. »).
+
+== seq06 | A, A2 (même auteur, autre œuvre) : citation complète de A2
+note 2: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002.
+
+== seq07 | GSF1, GSF2 (même auteure, gender=sf) : citation complète
+note 2: <sc>Martin</sc>, Claire. <i>Second essai</i>. Paris~: Seuil. 2011.
+
+== seq08 | A, A2, A : Op. cit. (Idem désactivé par défaut)
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>
+
+== seq09 | GSF1, GSF2, GSF1 (gender=sf) : Op. cit. (Eadem désactivé par défaut)
+note 3: <sc>Martin</sc>, Claire. <i>Premier essai</i>. <i>Op. cit.</i>
+
+== seq10 | A, B, A : forme d'Op. cit.
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>
+
+== seq10b | A, B, A, A : Ibid. après Op. cit.
+note 4: <i>Ibid.</i>
+
+== seq11 | A[45], B, A[45] : Op. cit., p. 45 (Loc. cit. désactivé par défaut)
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>, p.~45.
+
+== seq11b | A, B, A[45] : Op. cit., p. 45
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>, p.~45.
+
+== seq12 | A, B, nouvelle page, A : Op. cit.
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>
+
+== seq14 | citation A et B, puis B : Op. cit. (et non Idem)
+% La note précédente cite deux œuvres : pas d'Ibid. (CSL) ; pas de titre court :
+% titre complet.
+note 2: <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. <i>Op. cit.</i>
+
+== seq21 | A, B, A2, B, A : Op. cit. malgré A2 cité entre-temps
+note 5: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>
+
+== seq22 | AST, B, AST : Op. cit. avec le titre court
+note 3: <sc>Dupont</sc>, Jean. <i>Troisième</i>. <i>Op. cit.</i>
+
+== seq25a | ENG (langid=english), B, ENG : Op. cit. à la française (P-08)
+note 3: <sc>Smith</sc>, John. <i>English book</i>. <i>Op. cit.</i>
+
+== seq25b | ENG, ENG[5] : Ibid., p. 5
+note 2: <i>Ibid.</i>, p.~5.
+
+== seq25c | ENG[5], B, ENG[5] : Op. cit., p. 5
+note 3: <sc>Smith</sc>, John. <i>English book</i>. <i>Op. cit.</i>, p.~5.
+
+% Cas à décider (non comparés) : seq17-opcit, seq19.

@@ -1,0 +1,48 @@
+% Locutions : Ibid. (dev/cartographie/04-locutions-latines.md, § 8)
+% Attendu : dev/decisions.md, lot 2 (P-19, P-35, P-06) ; CSL note-french.
+\documentclass{article}
+\input{scpo-test}
+\begin{document}
+
+\CAS{seq02}{A, A sans postnote : Ibid.}
+x\footcite{A} y\VERIFIER\footcite{A}
+
+\CAS{seq03}{A[45], A[45] : Ibid. seul (même page)}
+\ECART{P-19}
+x\footcite[45]{A} y\VERIFIER\footcite[45]{A}
+
+\CAS{seq04}{A[45], A[46] : Ibid., p. 46}
+x\footcite[45]{A} y\VERIFIER\footcite[46]{A}
+
+\CAS{seq04b}{A, A[46] : Ibid., p. 46}
+x\footcite{A} y\VERIFIER\footcite[46]{A}
+
+\CAS{seq05}{A, nouvelle page, A : Ibid. (P-06)}
+x\footcite{A}
+\newpage
+y\VERIFIER\footcite{A}
+
+\CAS{seq13}{A, note sans citation, A}
+\ADECIDER{une note sans citation intercalée empêche-t-elle Ibid. ? (CSL muette)}
+x\footcite{A} y\footnote{Note libre.} z\VERIFIER\footcite{A}
+
+\CAS{seq16b}{footfullcite A, puis footcite A : Ibid.}
+x\footfullcite{A} y\VERIFIER\footcite{A}
+
+\CAS{seq17-ibid}{rapport R, puis R[12] : Ibid., p. 12, virgule comprise (P-19)}
+\ECART{P-19}
+x\footcite{R} y\VERIFIER\footcite[12]{R}
+
+\CAS{seq26}{trois citations de A dans une même note}
+\ADECIDER{Ibid. en milieu de note : majuscule après « ; » ? (CSL muette)}
+x\VERIFIER\footnote{\cite{A} ; \cite{A} ; \cite[45]{A}.}
+
+\CAS{seq27}{A ; refsection contenant A ; A}
+\ADECIDER{Ibid. après la fin d'une refsection qui a cité la même œuvre ?}
+x\footcite{A}
+\begin{refsection}
+y\footcite{A}
+\end{refsection}
+z\VERIFIER\footcite{A}
+
+\end{document}

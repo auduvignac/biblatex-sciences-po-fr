@@ -1,0 +1,26 @@
+% Locutions : citations dans le texte, citation complète, sigle
+% (dev/cartographie/04-locutions-latines.md, § 8). Aucune source ne tranche
+% encore ces cas : ils sont tous « à décider » et montrent le rendu actuel.
+\documentclass{article}
+\input{scpo-test}
+\begin{document}
+
+\CAS{seq15}{A dans le texte, puis A en note}
+\ADECIDER{une citation dans le texte compte-t-elle pour les locutions des notes ? (CSL de notes muette)}
+x \cite{A} y\VERIFIER\footcite{A}
+
+\CAS{seq16}{fullcite A dans le texte, puis A en note}
+\ADECIDER{une \fullcite dans le texte compte-t-elle pour les locutions des notes ?}
+x \fullcite{A} y\VERIFIER\footcite{A}
+
+\CAS{seq23}{suite de citations dans le texte}
+\ADECIDER{locutions dans le corps du texte (Ibid., Op. cit.) : à produire, et sous quelle forme ?}
+a \VERIFIERTEXTE{\cite{A}} b \VERIFIERTEXTE{\cite{A}} c \VERIFIERTEXTE{\cite{A2}}
+d \VERIFIERTEXTE{\cite{B}} e \VERIFIERTEXTE{\cite{A}} f \VERIFIERTEXTE{\cite[45]{A}}
+g \VERIFIERTEXTE{\cite{B}} h \VERIFIERTEXTE{\cite[45]{A}}
+
+\CAS{seq24}{sigle (shorthand) SH, SH}
+\ADECIDER{forme du sigle à la première citation (« ci-après ») et ensuite ? (guide et CSL muets)}
+x\VERIFIER\footcite{SH} y\VERIFIER\footcite{SH}
+
+\end{document}
