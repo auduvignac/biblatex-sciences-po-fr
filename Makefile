@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := pdf
-.PHONY: pdf demo watch clean update versions shell up down ctan
+.PHONY: pdf demo watch clean update versions shell up down ctan check
 
 # 1 : image Docker texlive/texlive:latest ; 0 : TeX Live installé sur la machine.
 # En passant de l'un à l'autre, nettoyer d'abord : make clean pdf USE_DOCKER=0
@@ -50,6 +50,11 @@ up:
 # Arrête et supprime le conteneur démarré par `make up`
 down:
 	docker compose down
+
+# Lance les tests de non-régression (testfiles/, voir testfiles/README.md).
+# Un seul test : make check T=loc-ibid ; détail des écarts : SCPO_VERBOSE=1 make check
+check:
+	$(RUN) $(if $(SCPO_VERBOSE),env SCPO_VERBOSE=1) l3build check $(T)
 
 # Construit le zip CTAN (biblatex-sciencespo-ctan.zip) à partir de tex/, doc/ et README.md.
 # Le PDF du manuel n'est pas recompilé : lancer `make demo` avant une publication.

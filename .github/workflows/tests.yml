@@ -1,0 +1,62 @@
+# Tests de non-régression du style (testfiles/, voir testfiles/README.md).
+# Chaque lundi, la dernière image TeX Live détecte les régressions venues de
+# TeX Live lui-même (biblatex, Biber, babel...) : décision P-32.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 5 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    container: texlive/texlive:latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Versions
+        run: |
+          xelatex --version | head -n 1
+          biber --version
+          l3build --version | grep Release
+          grep -m 2 -E 'def.abx@(date|version)' "$(kpsewhich biblatex.sty)"
+
+      - name: Tests
+        env:
+          SCPO_VERBOSE: "1"
+        run: l3build check
+
+      - name: Résumé
+        if: always()
+        run: |
+          {
+            echo "## Tests de non-régression"
+            for f in build/l3build/test/*.xetex.diff build/l3build/test/*.xetex.rapport; do
+              [ -s "$f" ] || continue
+              echo "### $(basename "$f")"
+              echo '```'
+              cat "$f"
+              echo '```'
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Résultats
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultats-tests
+          path: |
+            build/l3build/test/*.xetex.log
+            build/l3build/test/*.xetex.diff
+            build/l3build/test/*.xetex.rapport
+            build/l3build/test/*.log
+            build/l3build/test/*.blg
+          if-no-files-found: ignore
