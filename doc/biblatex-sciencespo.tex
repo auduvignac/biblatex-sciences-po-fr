@@ -21,7 +21,7 @@
 % Flag pour afficher toute la bibliographie (mode demonstration)
 % --------------------------------------------------------------------
 % Activation via ligne de commande :
-% xelatex "\def\demobib{1}\input{main.tex}"
+% xelatex "\def\demobib{1}\input{biblatex-sciencespo.tex}" (ou : make demo)
 
 % --------------------------------------------------------------------
 % Configuration biblatex (style Sciences Po)
@@ -39,12 +39,12 @@
 ]{biblatex}
 
 % Fichiers bibliographiques
-\addbibresource{bibliographies/articles.bib}
-\addbibresource{bibliographies/livres.bib}
-\addbibresource{bibliographies/theses.bib}
-\addbibresource{bibliographies/films.bib}
-\addbibresource{bibliographies/rapports.bib}
-\addbibresource{bibliographies/online.bib}
+\addbibresource{articles.bib}
+\addbibresource{livres.bib}
+\addbibresource{theses.bib}
+\addbibresource{films.bib}
+\addbibresource{rapports.bib}
+\addbibresource{online.bib}
 
 % --------------------------------------------------------------------
 % Commandes pédagogiques pour les exemples de citation
@@ -272,11 +272,12 @@ apparition et d'en vérifier le comportement effectif.
 
 \section{Pourquoi un style \texttt{sciencespo} ?}
 
-Ce style reprend les exigences du mémorandum Sciences Po\footnote{Voir \texttt{documentation/citer-sources-rediger-bibliographie-fr.pdf}.} et s'appuie sur trois fichiers :
+Ce style reprend les exigences du mémorandum Sciences Po\footnote{Voir \texttt{references/citer-sources-rediger-bibliographie-fr.pdf} dans le dépôt.} et s'appuie sur quatre fichiers :
 \begin{itemize}
 	\item \texttt{sciencespo.cbx} : gestion des citations en notes (ibid./op. cit., ajout du \texttt{shorttitle}).
 	\item \texttt{sciencespo.bbx} : format de la bibliographie (noms en majuscules, ordre des éléments).
-	\item \texttt{biblatex-dm.cfg} : déclaration des champs additionnels (mois textuel, plateforme vidéo, discipline, etc.).
+	\item \texttt{sciencespo.dbx} : déclaration des champs additionnels (mois textuel, plateforme vidéo, discipline, etc.), chargée automatiquement avec le style.
+	\item \texttt{sciencespo-common.def} : chaînes et réglages communs aux deux fichiers précédents.
 \end{itemize}
 Ils sont basés sur \texttt{biblatex} avec \texttt{biber} et couvrent tous les exemples du mémo : livres, rapports, chapitres, articles, thèses, films, vidéos en ligne, articles en ligne et sites web.
 
@@ -295,11 +296,9 @@ Respectez la convention de Berne : guillemets pour les citations littérales, me
 
 \subsection{Placer les fichiers}
 \begin{enumerate}
-	\item Copier \texttt{style/sciencespo.cbx} dans \texttt{\$TEXMFHOME/tex/latex/biblatex/cbx/}.
-	\item Copier \texttt{style/sciencespo.bbx} dans \texttt{\$TEXMFHOME/tex/latex/biblatex/bbx/}.
-	\item Copier \texttt{style/biblatex-dm.cfg} dans \texttt{\$TEXMFHOME/tex/latex/biblatex/}.
+	\item Copier les quatre fichiers du dossier \texttt{tex/} (\texttt{sciencespo.bbx}, \texttt{sciencespo.cbx}, \texttt{sciencespo.dbx}, \texttt{sciencespo-common.def}) dans \texttt{\$TEXMFHOME/tex/latex/biblatex-sciencespo/}.
 \end{enumerate}
-Avec Docker/Makefile, ces montages sont faits automatiquement (voir \texttt{docker-compose.yml}).
+Pour compiler ce dépôt, aucune copie n'est nécessaire : \texttt{latexmkrc} ajoute le dossier \texttt{tex/} aux chemins de recherche de \LaTeX.
 
 \subsection{Charger \texttt{biblatex}}
 \begin{verbatim}
@@ -1149,16 +1148,19 @@ Structure : \textsc{Nom}, Prénom. \textit{Titre du document}. Niveau de la thè
 
 \subsection{Commande locale}
 \begin{verbatim}
-latexmk -pdf -xelatex main.tex
+latexmk doc/biblatex-sciencespo.tex
 \end{verbatim}
-Cette commande enchaîne XeLaTeX et \texttt{biber}, nettoie automatiquement et produit \texttt{build/main.pdf}.
+Cette commande, lancée à la racine du dépôt, enchaîne XeLaTeX et \texttt{biber} selon \texttt{latexmkrc} et produit \texttt{build/biblatex-sciencespo.pdf}.
 
 \subsection{Avec Docker/Makefile}
 \begin{verbatim}
-make pdf        % lance docker compose run latex
-make clean      % nettoie via latexmk -C
+make pdf        % compile dans build/biblatex-sciencespo.pdf
+make demo       % bibliographie complète, met à jour doc/biblatex-sciencespo.pdf
+make watch      % recompile à chaque sauvegarde
+make clean      % vide build/ (conserve les caches)
+make update     % récupère la dernière image TeX Live
 \end{verbatim}
-Le \texttt{docker-compose.yml} monte automatiquement les fichiers de style dans \texttt{\$TEXMFHOME}.
+La compilation utilise l'image \texttt{texlive/texlive:latest}. Pour utiliser la distribution \TeX{} Live de la machine : \texttt{make clean pdf USE\_DOCKER=0}.
 
 \newpage
 \ifdefined\demobib

@@ -1,59 +1,57 @@
-.PHONY: pdf pdf-demo clean
+.DEFAULT_GOAL := pdf
+.PHONY: pdf demo watch clean update versions shell up down ctan
 
-DEMO ?= 0
-USE_DOCKER ?= 0
-UID := $(shell id -u)
-GID := $(shell id -g)
+# 1 : image Docker texlive/texlive:latest ; 0 : TeX Live installé sur la machine.
+# En passant de l'un à l'autre, nettoyer d'abord : make clean pdf USE_DOCKER=0
+USE_DOCKER ?= 1
 
-DOCKER = docker compose run --rm -e UID=$(UID) -e GID=$(GID) -e DEMO_TEX -e LATEXMK -e LATEXMK_CLEAN latex
-DEMO_TEX = build/demo.tex
-export DEMO_TEX
+ifeq ($(USE_DOCKER),1)
+export HOST_UID := $(shell id -u)
+export HOST_GID := $(shell id -g)
+RUN = mkdir -p build/.cache/par && docker compose run --rm latex
+else
+RUN = env
+endif
 
-DEMO_SCRIPT = scripts/pdf-demo.sh
-LATEXMK = latexmk -r latexmkrc -pdf -xelatex
-LATEXMK_CLEAN = latexmk -r latexmkrc -C
-TEXINPUTS := .:./style//$(if $(TEXINPUTS),:$(TEXINPUTS),:)
-BIBINPUTS := .:./bibliographies//$(if $(BIBINPUTS),:$(BIBINPUTS),:)
-BSTINPUTS := .:./style//$(if $(BSTINPUTS),:$(BSTINPUTS),:)
-LATEX_ENV = TEXINPUTS=$(TEXINPUTS) BIBINPUTS=$(BIBINPUTS) BSTINPUTS=$(BSTINPUTS)
-export LATEXMK LATEXMK_CLEAN
-define prepare_main_pdf_mount
-	@if [ -d main.pdf ]; then \
-		rm -rf main.pdf; \
-	else \
-		rm -f -- main.pdf; \
-	fi
-	@touch main.pdf
-endef
+DOC = doc/biblatex-sciencespo.tex
 
+# Compile le manuel dans build/biblatex-sciencespo.pdf
 pdf:
-ifeq ($(DEMO),1)
-	$(MAKE) pdf-demo
-else
-ifeq ($(USE_DOCKER),1)
-	$(prepare_main_pdf_mount)
-	$(DOCKER)
-else
-	$(LATEX_ENV) $(LATEXMK_CLEAN) main.tex
-	$(LATEX_ENV) $(LATEXMK) main.tex
-	@if [ -d main.pdf ]; then rm -rf main.pdf; fi
-	cp build/main.pdf main.pdf
-endif
-endif
+	$(RUN) latexmk $(DOC)
 
-pdf-demo:
-ifeq ($(USE_DOCKER),1)
-	$(prepare_main_pdf_mount)
-	$(DOCKER) bash -lc "/app/$(DEMO_SCRIPT)"
-else
-	$(LATEX_ENV) BASE_DIR="$(CURDIR)" DEMO_TEX="$(DEMO_TEX)" ./$(DEMO_SCRIPT)
-endif
+# Compile avec toute la bibliographie et met à jour doc/biblatex-sciencespo.pdf (versionné)
+demo:
+	$(RUN) latexmk -jobname=demo -pretex='\def\demobib{1}' $(DOC)
+	cp build/demo.pdf doc/biblatex-sciencespo.pdf
 
+# Recompile build/biblatex-sciencespo.pdf à chaque sauvegarde (Ctrl+C pour arrêter)
+watch:
+	$(RUN) latexmk -pvc -view=none $(DOC)
+
+# Vide build/ en conservant les caches de build/.cache
 clean:
-ifeq ($(USE_DOCKER),1)
-	$(DOCKER) bash -lc "$$LATEXMK_CLEAN && rm -f /app/$$DEMO_TEX /app/$${DEMO_TEX%.tex}.*"
-else
-	$(LATEX_ENV) $(LATEXMK_CLEAN)
-	rm -f $(DEMO_TEX) $(basename $(DEMO_TEX)).*
-	rm -f main.pdf
-endif
+	rm -rf build/*
+
+# Récupère la dernière image TeX Live
+update:
+	docker compose pull latex
+
+versions:
+	$(RUN) sh -c 'xelatex --version | head -n 1; biber --version; latexmk --version'
+
+shell:
+	$(RUN) bash
+
+# Démarre le conteneur en arrière-plan, sans compiler ;
+# s'y attacher ensuite avec : docker compose exec latex bash
+up:
+	docker compose up -d latex
+
+# Arrête et supprime le conteneur démarré par `make up`
+down:
+	docker compose down
+
+# Construit le zip CTAN (biblatex-sciencespo-ctan.zip) à partir de tex/, doc/ et README.md.
+# Le PDF du manuel n'est pas recompilé : lancer `make demo` avant une publication.
+ctan:
+	$(RUN) l3build ctan

@@ -1,26 +1,24 @@
-# Fichier de configuration pour latexmk (latexmkrc)
+# Configuration de latexmk : XeLaTeX + Biber, sorties dans build/
+# À lancer depuis la racine du dépôt (make pdf, make demo...).
 
-# 1. Utiliser le compilateur Pdflatex
-$pdflatex = 'pdflatex -interaction=nonstopmode %O %S';
+use Cwd;
+my $root = getcwd();
 
-# 2. Utiliser Biber au lieu de BibTeX
-$bibtex = 'biber %O %S';
-$biber = 'biber';
+# 5 = PDF produit par XeLaTeX
+$pdf_mode = 5;
 
-# 3. Spécifier le format de sortie (PDF)
-$pdf_mode = 1;
+# S'arrêter à la première erreur, avec un message « fichier:ligne: erreur ».
+# %P (et non %S) transmet le code de l'option -pretex, utilisée par `make demo`.
+$xelatex = 'xelatex -interaction=nonstopmode -halt-on-error -file-line-error -synctex=1 %O %P';
 
-# 3bis. Répertoires de sortie/auxiliaires
-$out_dir = 'build';
-$aux_dir = 'build';
+# Compiler dans le dossier du document (comme -cd) : les .bib qui l'accompagnent
+# sont alors trouvés directement. Sinon Biber les cherche avec kpsewhich, une fois
+# par fichier et par refsection, ce qui multiplie par cinq la durée du manuel.
+$do_cd = 1;
 
-# 4. Forcer la compilation jusqu'à ce que le fichier soit stable
-$force_mode = 1;
+# Chemins absolus, puisque la compilation se fait dans le dossier du document
+$out_dir = "$root/build";
+$aux_dir = "$root/build";
 
-# 5. Biber control file extension
-$biber_aux_ext = 'bcf';
-
-# 6. FIX CRITIQUE : DÉFINITION EXPLICITE DES FICHIERS À SUPPRIMER POUR LA COMMANDE -C
-# Nous utilisons la variable dédiée au nettoyage complet et y ajoutons les fichiers Biber.
-# (Notez l'espace au début de la chaîne pour la séparation des extensions)
-$clean_full_ext .= ' bbl bcf run.xml';
+# Rendre visible le style Sciences Po (bbx, cbx, dbx, def)
+ensure_path('TEXINPUTS', "$root/tex//");

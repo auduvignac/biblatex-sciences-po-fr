@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(make pdf)",
+      "Bash(make demo)",
+      "Bash(make versions)",
+      "Bash(make ctan)",
+      "Bash(make clean)",
+      "Bash(make up)",
+      "Bash(make down)",
+      "Bash(docker compose run *)",
+      "Bash(docker compose exec *)",
+      "Bash(docker compose config *)",
+      "Bash(pdftotext *)",
+      "Bash(pdftoppm *)",
+      "Bash(pdfinfo *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)"
+    ],
+    "deny": [
+      "Bash(xelatex *)",
+      "Bash(lualatex *)",
+      "Bash(pdflatex *)",
+      "Bash(latexmk *)",
+      "Bash(biber *)",
+      "Bash(l3build *)",
+      "Bash(make * USE_DOCKER=0*)",
+      "Edit(references/**)"
+    ]
+  }
+}
