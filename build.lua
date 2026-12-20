@@ -26,7 +26,49 @@ ctanreadme    = "README.md"
 -- Ne jamais effacer de PDF ou de journal hors de builddir
 cleanfiles    = {"*.zip"}
 
--- Tests : à définir par l'agent testeur (testfiles/). XeLaTeX, comme le manuel.
+typesetexe    = "xelatex"
+
+------------------------------------------------------------------------------
+-- Tests de non-régression (testfiles/, voir testfiles/README.md)
+-- `make check`, ou `make check T=loc-ibid` pour un seul test.
+------------------------------------------------------------------------------
+
+-- XeLaTeX, comme le manuel
 stdengine     = "xetex"
 checkengines  = {"xetex"}
-typesetexe    = "xelatex"
+
+-- testfiles/*.lvt ; testfiles/support/ (préambule, fixtures.bib) est copié
+-- dans le dossier de test par l3build
+testfiledir   = "./testfiles"
+
+-- Passe 1 : LaTeX écrit le .bcf ; Biber ; passes 2 et 3 : rendu.
+-- Toujours trois passes : sans bibliographie (passe 1), un test qui ne
+-- contient que des écarts connus serait jugé « stable » trop tôt.
+checkruns      = 3
+forcecheckruns = true
+function runtest_tasks(name, run)
+  if run == 1 then
+    return "biber --quiet " .. name
+  end
+  return ""
+end
+
+-- Lignes du .log non coupées (URL, titres longs)
+maxprintline  = 9999
+
+-- Le .log est réduit aux notes vérifiées, rendues en une ligne lisible, puis
+-- comparé au .tlg cas par cas (écarts connus, cas à décider)
+-- (build.lua est lu avant les valeurs par défaut d'l3build : le type « log »
+-- est donc déclaré en entier)
+local harnais = dofile(testfiledir .. "/harnais.lua")
+test_types = {
+  log = {
+    test        = ".lvt",
+    generated   = ".log",
+    reference   = ".tlg",
+    expectation = ".lve",
+    rewrite     = harnais.rewrite,
+    compare     = harnais.compare,
+  },
+}
+test_order = {"log"}

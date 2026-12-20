@@ -1,0 +1,96 @@
+% Préambule commun des tests du style sciencespo.
+%
+% Chaque .lvt contient :
+%   \documentclass{article}
+%   % facultatif, avant \input : options de chargement supplémentaires
+%   % \def\SCPOoptions{ibidpage=true}
+%   \input{scpo-test}
+%   \begin{document}
+%   \CAS{id}{description}  [\ECART{P-xx}] [\ADECIDER{question}]
+%   x\footcite{A} y\VERIFIER\footcite{A}
+%   ...
+%   \end{document}
+%
+% Seules les notes précédées de \VERIFIER (et les textes passés à
+% \VERIFIERTEXTE) sont écrites dans le .log ; testfiles/harnais.lua les
+% réduit à une ligne lisible et les compare au .tlg, cas par cas.
+% Conventions et procédure : testfiles/README.md.
+
+\usepackage[english,french]{babel}
+\usepackage{csquotes}
+\usepackage{fontspec}
+\usepackage{hyperref}
+
+% Le style est chargé SANS options : les tests portent sur les défauts
+% fixés par dev/decisions.md. Un .lvt peut en ajouter par \SCPOoptions.
+\providecommand*\SCPOoptions{}
+\edef\SCPO@load{\noexpand\usepackage[style=sciencespo%
+  \ifx\SCPOoptions\empty\else,\SCPOoptions\fi]{biblatex}}
+\SCPO@load
+\addbibresource{fixtures.bib}
+
+% Contenu complet des boîtes dans le .log, sans coupure de ligne
+\showboxdepth=\maxdimen
+\showboxbreadth=\maxdimen
+\errorcontextlines=-1
+
+\makeatletter
+
+% --- Cas -------------------------------------------------------------------
+% \CAS{id}{description} : nouvelle page, trackers et numéros de note remis à
+% zéro. L'id est la clé de comparaison avec le .tlg.
+\newcommand*\CAS[2]{%
+  \clearpage
+  \citereset
+  \setcounter{footnote}{0}%
+  \global\SCPO@verifierfalse
+  \typeout{SCPO-CAS #1 | #2}}
+
+% \ECART{P-xx} : le cas échoue aujourd'hui ; P-xx est le point de
+% dev/decisions.md qui le corrigera. Un cas marqué qui passe fait échouer la
+% suite : le testeur retire alors la marque.
+\newcommand*\ECART[1]{\typeout{SCPO-ECART #1}}
+
+% \ADECIDER{question} : aucune source ne tranche ; le rendu est affiché, non
+% comparé, en attendant la décision du mainteneur.
+\newcommand\ADECIDER[1]{\typeout{SCPO-ADECIDER #1}}
+
+% --- Capture -----------------------------------------------------------------
+\newif\ifSCPO@verifier
+
+% \VERIFIER : la prochaine note de bas de page est vérifiée.
+\newcommand*\VERIFIER{\global\SCPO@verifiertrue}
+
+% \VERIFIERTEXTE{...} : le rendu de l'argument, dans le corps du texte, est
+% vérifié (\cite, \fullcite...).
+\newcommand\VERIFIERTEXTE[1]{%
+  \setbox\z@\hbox{#1}%
+  \SCPO@montrer{texte}%
+  \unhcopy\z@}
+
+\def\SCPO@montrer#1{%
+  \typeout{SCPO-DEBUT #1}%
+  \showbox\z@
+  \typeout{SCPO-FIN}}
+
+% La note passe par le vrai \footnote (numérotation intacte, ce qui compte
+% pour les trackers constrict) ; seul son texte est composé une fois dans une
+% \hbox, montrée dans le .log, puis restituée.
+\AddToHook{begindocument/end}{%
+  % \url compose l'URL en mode mathématique : le .log n'en montre que des
+  % numéros de glyphes. L'URL est une donnée, pas une règle du style : elle est
+  % composée ici comme du texte (police à chasse fixe, sans lien).
+  \def\url#1{{\ttfamily\detokenize{#1}}}%
+  \let\SCPO@footnotetext\@footnotetext
+  \long\def\@footnotetext#1{%
+    \ifSCPO@verifier
+      \global\SCPO@verifierfalse
+      \SCPO@footnotetext{%
+        \setbox\z@\hbox{#1}%
+        \SCPO@montrer{note \the\c@footnote}%
+        \unhcopy\z@}%
+    \else
+      \SCPO@footnotetext{#1}%
+    \fi}}
+
+\makeatother

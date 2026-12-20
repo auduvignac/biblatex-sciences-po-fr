@@ -11,6 +11,7 @@ La machine hôte a un vieux TeX Live 2022 (biblatex 3.17, Biber 2.17). **Ne lanc
 | `make pdf` | compile le manuel dans `build/biblatex-sciencespo.pdf` |
 | `make demo` | compile avec toute la bibliographie et met à jour `doc/biblatex-sciencespo.pdf` (versionné) |
 | `make versions` | versions de XeTeX, Biber, latexmk dans l'image |
+| `make check` | tests de non-régression (`l3build check`, voir `testfiles/README.md`) ; `make check T=loc-ibid` pour un seul test |
 | `make ctan` | construit le zip CTAN (`l3build ctan`) |
 | `make up` / `make down` | conteneur en attente, pour `docker compose exec latex bash` |
 | `docker compose run --rm latex <commande>` | toute autre commande TeX (par exemple `latexmk` sur un document de test) |
@@ -25,7 +26,7 @@ Pour observer un PDF : `pdftotext`, `pdftoppm` et `pdfinfo` sont installés sur 
 |---|---|---|
 | `tex/` | le style : `sciencespo.bbx`, `sciencespo.cbx`, `sciencespo.dbx` (modèle de données), `sciencespo-common.def` | oui |
 | `doc/` | le manuel `biblatex-sciencespo.tex`, son PDF, les `.bib` d'exemple | oui |
-| `testfiles/` | tests de non-régression (à créer par l'agent testeur) | non |
+| `testfiles/` | tests de non-régression (`l3build check`) : harnais, fixtures, `.lvt`/`.tlg` | non |
 | `references/` | guides PDF FR et EN 2026, CSL Zotero de Sciences Po (propriété de Sciences Po) | **jamais** |
 | `dev/` | `decisions.md`, cartographie, diagrammes, anciens prompts | non |
 | `build/` | sorties de compilation et caches (ignoré par git) | non |
