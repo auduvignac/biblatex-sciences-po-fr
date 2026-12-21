@@ -23,6 +23,7 @@
 
 % Le style est chargé SANS options : les tests portent sur les défauts
 % fixés par dev/decisions.md. Un .lvt peut en ajouter par \SCPOoptions.
+\makeatletter
 \providecommand*\SCPOoptions{}
 \edef\SCPO@load{\noexpand\usepackage[style=sciencespo%
   \ifx\SCPOoptions\empty\else,\SCPOoptions\fi]{biblatex}}
@@ -33,8 +34,6 @@
 \showboxdepth=\maxdimen
 \showboxbreadth=\maxdimen
 \errorcontextlines=-1
-
-\makeatletter
 
 % --- Cas -------------------------------------------------------------------
 % \CAS{id}{description} : nouvelle page, trackers et numéros de note remis à
