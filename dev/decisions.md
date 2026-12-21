@@ -90,3 +90,12 @@ Ces décisions font foi pour tous les agents : un test ou une modification du st
 |---|---|
 | P-17 | Dates en toutes lettres : « [consulté le 4 avril 2023] » (exemples du guide). |
 | P-13 | `subtitle` imprimé : « Titre : sous-titre » (exemple « *Le surréalisme : et autres textes* »). |
+
+## Lot 7 — Questions du harnais de tests
+
+Questions soulevées par les cas « à décider » des tests de locutions (PR #45), recueillies à partir du 2026-12-21. Les identifiants `seqNN` renvoient à `cartographie/04-locutions-latines.md` § 8 et aux tests de `testfiles/`.
+
+| Point | Décision |
+|---|---|
+| T-01 (seq13) | **Une note sans citation interrompt *Ibid.*** : A, note libre, A donne « DUPONT, Jean. *Premier livre*. *Op. cit.* » (*Ibid.* renvoie à la note précédente). |
+| T-02 (seq26) | ***Ibid.* avec majuscule partout**, y compris au milieu d'une note après « ; » (CSL : `capitalize-first` sans condition) : « … 100 p. ; *Ibid.* ; *Ibid.*, p. 45. » |

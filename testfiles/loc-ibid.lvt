@@ -22,8 +22,8 @@ x\footcite{A}
 \newpage
 y\VERIFIER\footcite{A}
 
-\CAS{seq13}{A, note sans citation, A}
-\ADECIDER{une note sans citation intercalée empêche-t-elle Ibid. ? (CSL muette)}
+\CAS{seq13}{A, note sans citation, A : Op. cit. (T-01)}
+\ECART{P-35}
 x\footcite{A} y\footnote{Note libre.} z\VERIFIER\footcite{A}
 
 \CAS{seq16b}{footfullcite A, puis footcite A : Ibid.}
@@ -33,8 +33,7 @@ x\footfullcite{A} y\VERIFIER\footcite{A}
 \ECART{P-19}
 x\footcite{R} y\VERIFIER\footcite[12]{R}
 
-\CAS{seq26}{trois citations de A dans une même note}
-\ADECIDER{Ibid. en milieu de note : majuscule après « ; » ? (CSL muette)}
+\CAS{seq26}{trois citations de A dans une même note : Ibid. avec majuscule (T-02)}
 x\VERIFIER\footnote{\cite{A} ; \cite{A} ; \cite[45]{A}.}
 
 \CAS{seq27}{A ; refsection contenant A ; A}
