@@ -3,8 +3,7 @@
 %
 % Forme d'Ibid. (P-19, P-35) : « Ibid. » seul si même page ; « Ibid., p. 46 »
 % si autre page ; virgule partout, rapports compris.
-% Point final des notes : celui que biblatex ajoute à toute note (cf. P-24 pour
-% \footfullcite) ; la CSL n'en met pas. Interprétation à confirmer.
+% Point final : toute note se termine par un point (T-09).
 
 == seq02 | A, A sans postnote : Ibid.
 note 2: <i>Ibid.</i>
