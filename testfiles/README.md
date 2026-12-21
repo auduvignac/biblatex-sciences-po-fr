@@ -132,7 +132,7 @@ Le styliste ne modifie jamais `testfiles/`, pas même pour retirer une marque
 |---|---|
 | `loc-ibid` | *Ibid.* : même page, autre page, nouvelle page, rapport, note libre, plusieurs citations dans une note |
 | `loc-opcit` | *Op. cit.* (forme, page, titre court, langue) ; *Idem* et *Loc. cit.* désactivés par défaut |
-| `loc-contextes` | citations dans le texte et mémoire commune avec les notes (T-05, T-06), sigle |
+| `loc-contextes` | citations dans le texte et leurs liens avec les notes (T-05 à T-07), sigle (T-08) |
 
 Les identifiants `seqNN` renvoient au tableau des séquences de
 `dev/cartographie/04-locutions-latines.md`, § 8.

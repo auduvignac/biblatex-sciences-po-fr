@@ -1,18 +1,22 @@
 % Références de loc-contextes.lvt, écrites d'après dev/decisions.md, et non
 % d'après le rendu actuel. Ne pas régénérer par `l3build save`.
 %
-% T-05 : texte et notes forment une seule suite de citations ; dans le texte,
-% mêmes locutions et mêmes formes qu'en note (P-19, P-20, P-21, P-35, T-02).
+% T-05 : « déjà cité » commun au texte et aux notes ; Ibid. ne renvoie qu'à
+% la note précédente. T-07 : pas d'Ibid. dans le texte. Formes : lot 2.
 % T-06 : pas de point final pour une citation dans le texte.
 
-== seq15 | A dans le texte, puis A en note : Ibid. (T-05)
-note 1: <i>Ibid.</i>
+== seq15 | A dans le texte, puis A en note : Op. cit. (T-05)
+note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>
 
-== seq15b | A en note, puis A dans le texte : Ibid. (T-05)
-texte: <i>Ibid.</i>
+== seq15b | A en note, puis A dans le texte : Op. cit. (T-05, T-07)
+texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>
 
-== seq16 | fullcite A dans le texte, puis A en note : Ibid. (T-05)
-note 1: <i>Ibid.</i>
+== seq15c | A en note, B dans le texte, A en note : Ibid. (T-05)
+% la citation du texte n'interrompt pas le fil des notes
+note 2: <i>Ibid.</i>
+
+== seq16 | fullcite A dans le texte, puis A en note : Op. cit. (T-05)
+note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>
 
 == seq23 | suite de citations dans le texte : Op. cit., jamais Ibid., sans point final (T-06, T-07)
 % A, A, A2, B, A, A[45], B, A[45] ; « 100 p. » et « 318 p. » finissent par

@@ -1,21 +1,24 @@
 % Locutions : citations dans le texte, citation complète, sigle
 % (dev/cartographie/04-locutions-latines.md, § 8).
-% Attendu : dev/decisions.md, lot 7 (T-05 mémoire commune au texte et aux
-% notes, T-06 pas de point final dans le texte, T-07 pas d'Ibid. dans le
+% Attendu : dev/decisions.md, lot 7 (T-05 « déjà cité » commun au texte et
+% aux notes, Ibid. renvoyant à la note précédente, T-06 pas de point final dans le texte, T-07 pas d'Ibid. dans le
 % texte, T-08 sigle) ; lot 2 pour les formes.
 \documentclass{article}
 \input{scpo-test}
 \begin{document}
 
-\CAS{seq15}{A dans le texte, puis A en note : Ibid. (T-05)}
+\CAS{seq15}{A dans le texte, puis A en note : Op. cit. (T-05)}
 \ECART{T-05}
 x \cite{A} y\VERIFIER\footcite{A}
 
-\CAS{seq15b}{A en note, puis A dans le texte : Ibid. (T-05)}
+\CAS{seq15b}{A en note, puis A dans le texte : Op. cit. (T-05, T-07)}
 \ECART{T-05}
 x\footcite{A} y \VERIFIERTEXTE{\cite{A}}
 
-\CAS{seq16}{fullcite A dans le texte, puis A en note : Ibid. (T-05)}
+\CAS{seq15c}{A en note, B dans le texte, A en note : Ibid. (T-05)}
+x\footcite{A} y \cite{B} z\VERIFIER\footcite{A}
+
+\CAS{seq16}{fullcite A dans le texte, puis A en note : Op. cit. (T-05)}
 \ECART{T-05}
 x \fullcite{A} y\VERIFIER\footcite{A}
 
