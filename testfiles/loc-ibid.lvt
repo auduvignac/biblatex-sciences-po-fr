@@ -1,5 +1,6 @@
 % Locutions : Ibid. (dev/cartographie/04-locutions-latines.md, § 8)
-% Attendu : dev/decisions.md, lot 2 (P-19, P-35, P-06) ; CSL note-french.
+% Attendu : dev/decisions.md, lot 2 (P-19, P-35, P-06), lot 7 (T-01, T-02) ;
+% CSL note-french. seq27 (refsection) : sans objet (T-03).
 \documentclass{article}
 \input{scpo-test}
 \begin{document}
@@ -35,13 +36,5 @@ x\footcite{R} y\VERIFIER\footcite[12]{R}
 
 \CAS{seq26}{trois citations de A dans une même note : Ibid. avec majuscule (T-02)}
 x\VERIFIER\footnote{\cite{A} ; \cite{A} ; \cite[45]{A}.}
-
-\CAS{seq27}{A ; refsection contenant A ; A}
-\ADECIDER{Ibid. après la fin d'une refsection qui a cité la même œuvre ?}
-x\footcite{A}
-\begin{refsection}
-y\footcite{A}
-\end{refsection}
-z\VERIFIER\footcite{A}
 
 \end{document}

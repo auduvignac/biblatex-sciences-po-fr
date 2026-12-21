@@ -38,9 +38,3 @@ note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>
 == seq26 | trois citations de A dans une même note : Ibid. avec majuscule (T-02)
 % T-02 : majuscule partout ; citation complète : guide 2026, p. 4
 note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p.\,; <i>Ibid.</i>\,; <i>Ibid.</i>, p.~45.
-
-% Cas à décider : rendu non comparé, mais le cas doit exister dans le .lvt
-% avec \ADECIDER (sinon le test échoue).
-
-== seq27 | A ; refsection contenant A ; A
-@adecider

@@ -55,11 +55,11 @@ note 2: <i>Ibid.</i>, p.~5.
 == seq25c | ENG[5], B, ENG[5] : Op. cit., p. 5
 note 3: <sc>Smith</sc>, John. <i>English book</i>. <i>Op. cit.</i>, p.~5.
 
-% Cas à décider : rendu non comparé, mais le cas doit exister dans le .lvt
-% avec \ADECIDER (sinon le test échoue).
+== seq17-opcit | rapport R sans auteur, B, R : tête de la citation, titre, Op. cit. (T-04)
+% T-04 : élément de tête de la citation complète (sigle shortinstitution),
+% petites capitales (P-16), points (P-35) ; rapport : titre en italique (CSL)
+note 3: <sc>Insee</sc>. <i>Démographie</i>. <i>Op. cit.</i>
 
-== seq17-opcit | rapport R sans auteur, B, R
-@adecider
-
-== seq19 | page web W sans auteur, B, W
-@adecider
+== seq19 | page web W sans auteur, B, W : tête de la citation, titre, Op. cit. (T-04)
+% T-04 ; page web : titre entre guillemets (CSL, comme la citation complète)
+note 3: <sc>Présidence de la République</sc>. «~Entrez dans la boutique~». <i>Op. cit.</i>

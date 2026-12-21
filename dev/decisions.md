@@ -99,3 +99,5 @@ Questions soulevées par les cas « à décider » des tests de locutions (PR #4
 |---|---|
 | T-01 (seq13) | **Une note sans citation interrompt *Ibid.*** : A, note libre, A donne « DUPONT, Jean. *Premier livre*. *Op. cit.* » (*Ibid.* renvoie à la note précédente). |
 | T-02 (seq26) | ***Ibid.* avec majuscule partout**, y compris au milieu d'une note après « ; » (CSL : `capitalize-first` sans condition) : « … 100 p. ; *Ibid.* ; *Ibid.*, p. 45. » |
+| T-03 (seq27) | **Sans objet** : `refsection` sert à mutualiser le code du manuel et ne relève pas du gabarit bibliographique ; l'isolement des exemples est réglé par P-22. Cas retiré des tests. |
+| T-04 (seq17, seq19) | ***Op. cit.* d'un rapport ou d'une page web sans auteur personne** : comme pour un auteur, l'élément de tête de la citation complète, puis le titre court et *Op. cit.* (petites capitales P-16, points P-35) : « INSEE. *Démographie*. *Op. cit.* » (sigle `shortinstitution` s'il existe) ; « PRÉSIDENCE DE LA RÉPUBLIQUE. « Entrez dans la boutique ». *Op. cit.* » |

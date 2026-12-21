@@ -1,6 +1,7 @@
 % Locutions : Op. cit., Idem, Loc. cit. avec les options par défaut
 % (dev/cartographie/04-locutions-latines.md, § 8).
-% Attendu : dev/decisions.md, lot 2 (P-03, P-20, P-21, P-35) ; CSL note-french.
+% Attendu : dev/decisions.md, lot 2 (P-03, P-20, P-21, P-35), lot 7 (T-04) ;
+% CSL note-french.
 \documentclass{article}
 \input{scpo-test}
 \begin{document}
@@ -63,12 +64,12 @@ x\footcite{ENG} y\VERIFIER\footcite[5]{ENG}
 \ECART{P-21}
 x\footcite[5]{ENG} y\footcite{B} z\VERIFIER\footcite[5]{ENG}
 
-\CAS{seq17-opcit}{rapport R sans auteur, B, R}
-\ADECIDER{préfixe d'Op. cit. pour un rapport sans auteur : sigle (shortinstitution) ou institution complète ?}
+\CAS{seq17-opcit}{rapport R sans auteur, B, R : tête de la citation, titre, Op. cit. (T-04)}
+\ECART{T-04}
 x\footcite{R} y\footcite{B} z\VERIFIER\footcite{R}
 
-\CAS{seq19}{page web W sans auteur, B, W}
-\ADECIDER{préfixe d'Op. cit. pour une page web sans auteur : institution ? titre entre guillemets ?}
+\CAS{seq19}{page web W sans auteur, B, W : tête de la citation, titre, Op. cit. (T-04)}
+\ECART{T-04}
 x\footcite{W} y\footcite{B} z\VERIFIER\footcite{W}
 
 \end{document}
