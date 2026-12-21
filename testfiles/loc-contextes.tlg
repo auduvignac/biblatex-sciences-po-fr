@@ -1,2 +1,15 @@
-% Références de loc-contextes.lvt. Tous les cas sont à décider : aucune
-% référence tant que le mainteneur n'a pas tranché (voir le rapport du test).
+% Références de loc-contextes.lvt. Tous les cas sont à décider : rendu non
+% comparé (voir le rapport du test), mais chaque cas doit exister dans le
+% .lvt avec \ADECIDER, sinon le test échoue.
+
+== seq15 | A dans le texte, puis A en note
+@adecider
+
+== seq16 | fullcite A dans le texte, puis A en note
+@adecider
+
+== seq23 | suite de citations dans le texte
+@adecider
+
+== seq24 | sigle (shorthand) SH, SH
+@adecider

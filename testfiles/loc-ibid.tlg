@@ -31,4 +31,14 @@ note 2: <i>Ibid.</i>
 % P-19 : « virgule partout, rapports compris »
 note 2: <i>Ibid.</i>, p.~12.
 
-% Cas à décider (non comparés) : seq13, seq26, seq27.
+% Cas à décider : rendu non comparé, mais le cas doit exister dans le .lvt
+% avec \ADECIDER (sinon le test échoue).
+
+== seq13 | A, note sans citation, A
+@adecider
+
+== seq26 | trois citations de A dans une même note
+@adecider
+
+== seq27 | A ; refsection contenant A ; A
+@adecider

@@ -45,6 +45,7 @@ note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>, p.~45.
 | espace | espace sécable |
 | `~` | espace insécable |
 | `\,` | espace fine insécable (avant « ; », « ! », « ? ») |
+| `\:` | espace fine sécable (rare : une fine devrait être insécable) |
 
 Ne sont pas montrés : liens et ancres `hyperref`, crénages, corrections
 d'italique, numéro d'appel de la note.
@@ -80,7 +81,16 @@ Le `.tlg` est **écrit à la main** :
 note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>
 ```
 
+Un cas à décider a lui aussi son bloc, sans rendu attendu :
+
+```
+== seq13 | A, note sans citation, A
+@adecider
+```
+
 Seul l'`id` de la ligne `==` compte ; les lignes vides et `%` sont ignorées.
+Chaque cas du `.lvt` doit avoir son bloc dans le `.tlg`, et inversement : un
+cas retiré par erreur, même à décider, fait échouer le test.
 **Ne jamais lancer `l3build save`** : il remplacerait l'attendu par le rendu
 actuel, écarts compris.
 
@@ -100,7 +110,8 @@ Règles :
 | écart connu | rendu ≠ attendu, cas marqué `\ECART` | succès (listé dans le rapport) |
 | XPASS | rendu = attendu, cas marqué `\ECART` | **échec** : la marque doit être retirée |
 | à décider | cas marqué `\ADECIDER` | jamais comparé (rendu dans le rapport) |
-| erreur | erreur TeX ou citation indéfinie | une ligne `erreur:` dans le rendu, donc échec |
+| erreur | erreur TeX ou citation indéfinie dans le cas | **échec**, quel que soit le statut (même `\ECART` ou `\ADECIDER`) |
+| incohérence | identifiant en double ; cas présent d'un seul côté ; `\ADECIDER` d'un côté, `@adecider` absent de l'autre | **échec** |
 
 ## Protocole quand le styliste corrige un écart
 

@@ -10,7 +10,8 @@
 -- Le rendu est le contenu de la boîte, en une ligne : <i>…</i> italique,
 -- <sc>…</sc> petites capitales, <b>…</b> gras, <sup>…</sup> exposant,
 -- <tt>…</tt> chasse fixe (URL) ;
--- espace sécable « », insécable « ~ », fine insécable « \, ».
+-- espace sécable « », insécable « ~ », fine insécable « \, », fine
+-- sécable « \: » (rare : une fine devrait être insécable).
 --
 -- compare : compare le .log réduit au .tlg (écrit à la main) cas par cas.
 -- Conventions complètes : testfiles/README.md.
@@ -69,12 +70,16 @@ local function render_box(lines)
     return false
   end
 
-  local function add_space(width)
+  -- Un \kern n'est jamais un point de coupure : insécable par nature. Un
+  -- ressort (\glue) l'est, sauf s'il suit \penalty10000. Deux espaces
+  -- consécutives n'en font qu'une, insécable seulement si les deux le sont.
+  local function add_space(width, is_kern)
     if width <= 0.01 then return end
     local thin = width < 0.2 * size
+    nobreak = nobreak or is_kern
     local last = tokens[#tokens]
     if last and last.kind == "space" then
-      last.nobreak = last.nobreak or nobreak
+      last.nobreak = last.nobreak and nobreak
       last.thin = last.thin and thin
     else
       tokens[#tokens + 1] = { kind = "space", nobreak = nobreak, thin = thin }
@@ -105,7 +110,7 @@ local function render_box(lines)
       -- deçà, c'est une correction d'italique (\/ de \emph). Les crénages de
       -- police (« \kern-0.2 », sans espace) sont ignorés.
       local w = tonumber(content:match("^\\kern ?(%-?[%d.]+)")) or 0
-      if w >= 0.12 * size then add_space(w) end
+      if w >= 0.12 * size then add_space(w, true) end
     elseif content:match("^\\kern") then
       -- crénage de police
     elseif ignored(content) then
@@ -132,7 +137,12 @@ local function render_box(lines)
       segs[#segs + 1] = { key = style_key(tok.style), text = tok.text }
     else
       local prev, nxt = tokens[i - 1], tokens[i + 1]
-      local s = (tok.nobreak and (tok.thin and "\\," or "~")) or " "
+      local s
+      if tok.thin then
+        s = tok.nobreak and "\\," or "\\:"
+      else
+        s = tok.nobreak and "~" or " "
+      end
       local key = ""
       if prev and nxt and prev.kind == "text" and nxt.kind == "text"
         and style_key(prev.style) == style_key(nxt.style) then
@@ -203,7 +213,9 @@ function harnais.reduce(lines)
       out[#out + 1] = label .. ": " .. render_box(box)
     elseif l:match("^! ") and not l:match("^! OK%.") then
       out[#out + 1] = "erreur: " .. l:sub(3)
-    elseif l:match("Citation `[^']*' .*undefined") then
+    elseif l:match("Citation [`'][^']*' .*undefined")
+      or l:match("^Package biblatex Error") then
+      -- LaTeX : Citation `X' ... ; biblatex : Citation 'X' ...
       out[#out + 1] = "erreur: " .. l
     end
     i = i + 1
@@ -223,28 +235,32 @@ end
 ------------------------------------------------------------------------------
 
 -- Découpe en cas ; lignes avant le premier cas : cas « (préambule) »
+-- Un identifiant en double est noté dans `dups` (et fera échouer le test).
 local function parse_cases(lines)
-  local cases, order = {}, {}
-  local cur = { id = "(préambule)", lines = {} }
+  local cases, order, dups = {}, {}, {}
+  local cur = { id = "(préambule)", lines = {}, errors = {} }
   cases[cur.id] = cur
   order[1] = cur.id
   for _, l in ipairs(lines) do
     local id = l:match("^== (%S+)")
     if id then
-      cur = { id = id, lines = {}, header = l }
+      if cases[id] then dups[#dups + 1] = id end
+      cur = { id = id, lines = {}, errors = {}, header = l }
       if not cases[id] then order[#order + 1] = id end
       cases[id] = cur
-    elseif l:match("^@ecart ") then
-      cur.ecart = l:match("^@ecart (.*)$")
-    elseif l:match("^@adecider ") then
-      cur.adecider = l:match("^@adecider (.*)$")
+    elseif l:match("^erreur: ") then
+      cur.errors[#cur.errors + 1] = l
+    elseif l:match("^@ecart%f[%s%z]") then
+      cur.ecart = l:match("^@ecart%s*(.-)%s*$")
+    elseif l:match("^@adecider%f[%s%z]") then
+      cur.adecider = l:match("^@adecider%s*(.-)%s*$")  -- "" est vrai en Lua
     elseif l:match("^%%") or l:match("^%s*$") then
       -- commentaire ou ligne vide du .tlg
     else
       cur.lines[#cur.lines + 1] = l
     end
   end
-  return cases, order
+  return cases, order, dups
 end
 
 local function same(a, b)
@@ -261,8 +277,8 @@ local function block(title, lines)
 end
 
 function harnais.compare(difffile, tlgfile, logfile, cleanup, name, engine)
-  local got_cases, got_order = parse_cases(assert(read_lines(logfile)))
-  local exp_cases, exp_order = parse_cases(assert(read_lines(tlgfile)))
+  local got_cases, got_order, got_dups = parse_cases(assert(read_lines(logfile)))
+  local exp_cases, exp_order, exp_dups = parse_cases(assert(read_lines(tlgfile)))
   local report, failures = {}, {}
   local counts = { ok = 0, xfail = 0, adecider = 0, fail = 0 }
 
@@ -273,16 +289,35 @@ function harnais.compare(difffile, tlgfile, logfile, cleanup, name, engine)
       .. block("obtenu :", got or {})
   end
 
+  for _, id in ipairs(got_dups) do
+    fail(id, "identifiant de cas en double dans le .lvt", {}, {})
+  end
+  for _, id in ipairs(exp_dups) do
+    fail(id, "identifiant de cas en double dans le .tlg", {}, {})
+  end
+
   for _, id in ipairs(got_order) do
     local got, exp = got_cases[id], exp_cases[id]
-    if got.adecider then
+    if #got.errors > 0 then
+      -- une erreur fait échouer le cas, quel que soit son statut
+      local all = {}
+      for _, l in ipairs(got.errors) do all[#all + 1] = l end
+      for _, l in ipairs(got.lines) do all[#all + 1] = l end
+      fail(id, "erreur pendant la compilation", exp and exp.lines or {}, all)
+    elseif id ~= "(préambule)" and not exp then
+      fail(id, "aucun bloc « == " .. id .. " » dans le .tlg"
+        .. (got.adecider and " (même à décider : `== id` puis `@adecider`)" or ""),
+        {}, got.lines)
+    elseif got.adecider and not exp.adecider then
+      fail(id, "marqué \\ADECIDER dans le .lvt mais pas dans le .tlg", exp.lines, got.lines)
+    elseif exp.adecider and not got.adecider then
+      fail(id, "marqué @adecider dans le .tlg mais pas dans le .lvt", exp.lines, got.lines)
+    elseif got.adecider then
       counts.adecider = counts.adecider + 1
       report[#report + 1] = "  À DÉCIDER " .. id .. " (" .. got.adecider .. ")\n"
         .. block("rendu actuel :", got.lines)
     elseif id == "(préambule)" then
       if #got.lines > 0 then fail(id, "sortie avant le premier cas", {}, got.lines) end
-    elseif not exp then
-      fail(id, "aucune référence dans le .tlg", {}, got.lines)
     elseif same(exp.lines, got.lines) then
       if got.ecart then
         fail(id, "XPASS : l'écart " .. got.ecart

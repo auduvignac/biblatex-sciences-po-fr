@@ -55,4 +55,11 @@ note 2: <i>Ibid.</i>, p.~5.
 == seq25c | ENG[5], B, ENG[5] : Op. cit., p. 5
 note 3: <sc>Smith</sc>, John. <i>English book</i>. <i>Op. cit.</i>, p.~5.
 
-% Cas à décider (non comparés) : seq17-opcit, seq19.
+% Cas à décider : rendu non comparé, mais le cas doit exister dans le .lvt
+% avec \ADECIDER (sinon le test échoue).
+
+== seq17-opcit | rapport R sans auteur, B, R
+@adecider
+
+== seq19 | page web W sans auteur, B, W
+@adecider
