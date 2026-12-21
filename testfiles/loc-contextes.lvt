@@ -1,20 +1,25 @@
 % Locutions : citations dans le texte, citation complète, sigle
-% (dev/cartographie/04-locutions-latines.md, § 8). Aucune source ne tranche
-% encore ces cas : ils sont tous « à décider » et montrent le rendu actuel.
+% (dev/cartographie/04-locutions-latines.md, § 8).
+% Attendu : dev/decisions.md, lot 7 (T-05 mémoire commune au texte et aux
+% notes, T-06 pas de point final dans le texte) ; lot 2 pour les formes.
 \documentclass{article}
 \input{scpo-test}
 \begin{document}
 
-\CAS{seq15}{A dans le texte, puis A en note}
-\ADECIDER{une citation dans le texte compte-t-elle pour les locutions des notes ? (CSL de notes muette)}
+\CAS{seq15}{A dans le texte, puis A en note : Ibid. (T-05)}
+\ECART{T-05}
 x \cite{A} y\VERIFIER\footcite{A}
 
-\CAS{seq16}{fullcite A dans le texte, puis A en note}
-\ADECIDER{une \fullcite dans le texte compte-t-elle pour les locutions des notes ?}
+\CAS{seq15b}{A en note, puis A dans le texte : Ibid. (T-05)}
+\ECART{T-05}
+x\footcite{A} y \VERIFIERTEXTE{\cite{A}}
+
+\CAS{seq16}{fullcite A dans le texte, puis A en note : Ibid. (T-05)}
+\ECART{T-05}
 x \fullcite{A} y\VERIFIER\footcite{A}
 
-\CAS{seq23}{suite de citations dans le texte}
-\ADECIDER{locutions dans le corps du texte (Ibid., Op. cit.) : à produire, et sous quelle forme ?}
+\CAS{seq23}{suite de citations dans le texte : locutions des notes, sans point final (T-05, T-06)}
+\ECART{T-06, P-20, P-21, P-35}
 a \VERIFIERTEXTE{\cite{A}} b \VERIFIERTEXTE{\cite{A}} c \VERIFIERTEXTE{\cite{A2}}
 d \VERIFIERTEXTE{\cite{B}} e \VERIFIERTEXTE{\cite{A}} f \VERIFIERTEXTE{\cite[45]{A}}
 g \VERIFIERTEXTE{\cite{B}} h \VERIFIERTEXTE{\cite[45]{A}}
