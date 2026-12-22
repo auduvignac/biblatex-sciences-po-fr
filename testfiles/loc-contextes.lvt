@@ -28,6 +28,14 @@ a \VERIFIERTEXTE{\cite{A}} b \VERIFIERTEXTE{\cite{A}} c \VERIFIERTEXTE{\cite{A2}
 d \VERIFIERTEXTE{\cite{B}} e \VERIFIERTEXTE{\cite{A}} f \VERIFIERTEXTE{\cite[45]{A}}
 g \VERIFIERTEXTE{\cite{B}} h \VERIFIERTEXTE{\cite[45]{A}}
 
+\CAS{seq23b}{fullcite A2 dans le texte : sans point final (T-06, P-24)}
+\ECART{P-24}
+x \VERIFIERTEXTE{\fullcite{A2}}
+
+\CAS{seq23c}{parencite A2 dans le texte : sans point final (T-06)}
+\ECART{T-06}
+x \VERIFIERTEXTE{\parencite{A2}}
+
 \CAS{seq24}{sigle (shorthand) SH, SH : « (ci-après DPT) » avant le point, puis DPT (T-08)}
 \ECART{T-08}
 x\VERIFIER\footcite{SH} y\VERIFIER\footcite{SH}

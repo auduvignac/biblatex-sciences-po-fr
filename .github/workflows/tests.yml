@@ -38,6 +38,9 @@ jobs:
             ecarts: tolerer
     steps:
       - uses: actions/checkout@v4
+        with:
+          # build.lua est exécuté : le code d'une PR n'a pas accès au jeton
+          persist-credentials: false
 
       - name: Versions
         run: |
@@ -58,10 +61,12 @@ jobs:
           {
             echo "## ${{ matrix.job }}"
             echo
-            echo "Écarts connus restants, par point de dev/decisions.md :"
+            echo "Écarts connus restants : $(grep -h '^  ÉCART CONNU' build/l3build/test/*.xetex.rapport 2>/dev/null | wc -l) cas."
+            echo "Par point de dev/decisions.md (un cas peut relever de plusieurs points) :"
             echo '```'
             grep -h '^  ÉCART CONNU' build/l3build/test/*.xetex.rapport 2>/dev/null \
-              | sed 's/.*(\(.*\))$/\1/' | sort | uniq -c | sort -rn || true
+              | sed 's/.*(\(.*\))$/\1/' | tr ',' '\n' | sed 's/^ *//' \
+              | sort | uniq -c | sort -rn || true
             echo '```'
             for f in build/l3build/test/*.xetex.diff; do
               [ -s "$f" ] || continue
