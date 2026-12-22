@@ -112,6 +112,8 @@ Règles :
 - une seule question par cas ; ne vérifier que la note qui porte la règle
   testée (les notes qui préparent la situation ne sont pas vérifiées) ;
 - ajouter une fixture à `fixtures.bib` plutôt que d'en modifier une ;
+- tout ajout ou retrait d'une marque `\ECART` s'accompagne de la mise à jour
+  de `dev/ecarts-connus.md` (explication lisible des écarts restants) ;
 - un `.tlg` existant ne se modifie qu'avec une justification dans la PR et
   l'accord du mainteneur (`CLAUDE.md`).
 
@@ -135,7 +137,8 @@ Le styliste ne modifie jamais `testfiles/`, pas même pour retirer une marque
 1. Le styliste ouvre sa PR de correction. Le job `non-regression` échoue avec
    `XPASS : l'écart P-xx est corrigé ; le testeur doit retirer \ECART{P-xx}`.
 2. Le testeur vérifie que le cas passe pour la bonne raison, puis ajoute
-   **dans la même PR** un commit qui retire la marque :
+   **dans la même PR** un commit qui retire la marque et met à jour
+   `dev/ecarts-connus.md` :
    `[test] [testfiles] remove known-gap mark for P-xx`.
 3. `non-regression` repasse au vert, et `conformite` compte un écart de
    moins ; la PR contient la correction et la levée de la marque, chacune
