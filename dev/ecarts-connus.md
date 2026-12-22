@@ -1,6 +1,6 @@
 # Écarts connus du style
 
-*Dernière mise à jour : 2026-12-22, 31 écarts.*
+*Dernière mise à jour : 2026-12-22, 32 écarts.*
 
 Ce document explique les écarts connus que la CI signale (job `conformite` rouge tant qu'il en reste, décision T-11). Il est **tenu à jour par le testeur** : chaque fois qu'il ajoute une marque `\ECART` ou en retire une (protocole de `testfiles/README.md`), il met ce fichier à jour dans le même commit. En cas de désaccord, la suite de tests fait foi : `make check SCPO_VERBOSE=1` et le rapport `build/l3build/test/<test>.xetex.rapport` donnent l'état exact.
 
@@ -33,7 +33,7 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
 | [T-05](#t-05--une-citation-dans-le-texte-compte-pour-les-notes) | une citation dans le texte n'est pas « déjà citée » pour les notes | seq15, 15b, 16 | 3 |
 | [P-19](#p-19--forme-dibid) | *Ibid.* : page répétée inutilement | seq03 | 1 |
 | [T-15](#t-15--ibid-avec-page--pas-de-virgule) | « *Ibid.*, p. 46 » au lieu d'« *Ibid.* p. 46 » | seq04, 04b, 25b, 26 | 4 |
-| [T-16](#t-16--citation-complète--la-ponctuation-de-la-csl) | citation complète : « Seuil. 2002 » au lieu de « Seuil, 2002 », « 100 p. » au lieu de « 100 p » | seq06, 06p, 07, 23d (et 6 cas qui cumulent d'autres points) | 4 |
+| [T-16](#t-16--citation-complète--la-ponctuation-de-la-csl) | citation complète : « Seuil. 2002 » au lieu de « Seuil, 2002 », « 100 p. » au lieu de « 100 p » | seq06, 06p, 07, 23d, 23f (et 6 cas qui cumulent d'autres points) | 5 |
 | [P-21](#p-21--loc-cit-doit-être-désactivé-par-défaut) | *Loc. cit.* imprimé au lieu d'« *Op. cit.* p. 45 » | seq11, 25c | 2 |
 | [T-04](#t-04--op-cit-dun-rapport-ou-dune-page-web-sans-auteur) | rapport ou page web sans auteur : ni petites capitales ni points | seq17-opcit, seq19 | 2 |
 | [P-20](#p-20--op-cit-toujours-imprimé) | *Op. cit.* omis après une autre œuvre du même auteur | seq21 | 1 |
@@ -153,6 +153,7 @@ seq17-ibid (rapport, « *Ibid.* p. 12. ») est conforme depuis T-15 : le style y
 | seq06p | note (A[45], première citation) | DUPONT, Jean. *Premier livre*. Paris : Seuil, 2001. p. 45. | … Paris : Seuil. 2001. 100 p. P. 45. |
 | seq07 | note (GSF1, GSF2) | MARTIN, Claire. *Second essai*. Paris : Seuil, 2011. | … Paris : Seuil. 2011. |
 | seq23d | note (`\autocite`) | DUPONT, Jean. *Second livre*. Paris : Seuil, 2002. | … Paris : Seuil. 2002. |
+| seq23f | texte (`\cite[45]{A}`) | DUPONT, Jean. *Premier livre*. Paris : Seuil, 2001. p. 45 | … Paris : Seuil. 2001. 100 p. P. 45 |
 | seq26 | note (A ; A ; A[45]) | DUPONT, Jean. *Premier livre*. Paris : Seuil, 2001. 100 p ; *Ibid.* ; *Ibid.* p. 45. | … Paris : Seuil. 2001. 100 p. ; … |
 
 Cumulent T-16 avec d'autres points : seq23 (lignes 1, 3 et 4), seq23b, seq23c, seq23e (la note), seq24.
@@ -280,7 +281,7 @@ Aux lignes 1 et 4, la CSL écrit « 100 p » et « 318 p », sans point (T-16) ;
 | seq03 | P-19 (`ibidpage`) |
 | seq04, 04b, 25b | T-15 |
 | seq26 | T-15 + T-16 |
-| seq06, 06p, 07, 23d | T-16 |
+| seq06, 06p, 07, 23d, 23f | T-16 |
 | seq24 | T-08 + T-16 |
 | seq23b | P-24 + T-16 |
 | seq23c | T-06 + T-16 |
@@ -298,7 +299,7 @@ Aux lignes 1 et 4, la CSL écrit « 100 p » et « 318 p », sans point (T-16) ;
 **Ordre suggéré pour le styliste** :
 1. P-35, T-13, T-14 et T-15 (forme d'*Op. cit.* et d'*Ibid.*, issue #46) : 9 cas passent, et 12 autres cas en dépendent. T-15 en fait partie parce que la ponctuation devant la page vient du même code (`postnotedelim` dans `scpo:postnote`).
 2. P-03, P-21 : de simples changements de réglage par défaut. Avec la forme d'*Op. cit.*, ils font passer 5 cas de plus.
-3. T-16 (ponctuation des citations complètes) : 4 cas passent, et seq26 avec T-15.
+3. T-16 (ponctuation des citations complètes) : 5 cas passent, et seq26 avec T-15.
 4. P-19, P-20, T-04, T-08, P-24, T-12 : des corrections ciblées.
 5. T-05, T-06, T-07 : la logique texte/notes, la plus délicate (réglage des trackers).
 

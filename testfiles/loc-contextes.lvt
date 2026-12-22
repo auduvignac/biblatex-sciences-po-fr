@@ -44,6 +44,10 @@ x\VERIFIER\autocite{A2}
 \ECART{T-12, T-16}
 x \VERIFIER\VERIFIERTEXTE{\textcite{A2}}
 
+\CAS{seq23f}{cite A[45] dans le texte : citation complète avec page, sans point final (T-16, T-06)}
+\ECART{T-16}
+x \VERIFIERTEXTE{\cite[45]{A}}
+
 \CAS{seq24}{sigle (shorthand) SH, SH : « (ci-après DPT) » avant le point, puis DPT (T-08)}
 \ECART{T-08, T-16}
 x\VERIFIER\footcite{SH} y\VERIFIER\footcite{SH}

@@ -66,6 +66,12 @@ texte: Jean Dupont\,<sup>1</sup>
 actuel: note 1: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002.
 actuel: texte: <sc>Dupont</sc>, Jean\,<sup>1</sup>\,
 
+== seq23f | cite A[45] dans le texte : citation complète avec page, sans point final (T-16, T-06)
+% T-16 : « 2001. p. 45 », espace fine insécable, pas de nombre de pages ;
+% T-06 : pas de point final dans le texte
+texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil, 2001. p.\,45
+actuel: texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p. P.~45
+
 == seq24 | sigle (shorthand) SH, SH : « (ci-après DPT) » avant le point, puis DPT (T-08)
 % T-08 : la parenthèse précède le point final ; ensuite le sigle seul, même à
 % la place d'Ibid.
