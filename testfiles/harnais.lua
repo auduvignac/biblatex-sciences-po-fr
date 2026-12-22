@@ -185,7 +185,10 @@ local function render_box(lines)
         and style_key(prev.style) == style_key(nxt.style) then
         key = style_key(prev.style)
       end
-      if prev and nxt then segs[#segs + 1] = { key = key, text = s } end
+      -- espace en tête ou en fin de capture : rendue visible (« ␣ » pour
+      -- une espace sécable, invisible sinon dans le .tlg)
+      if not (prev and nxt) then s = s:gsub(" ", "␣") end
+      segs[#segs + 1] = { key = key, text = s }
     end
   end
 
@@ -343,6 +346,9 @@ function harnais.compare(difffile, tlgfile, logfile, cleanup, name, engine)
       for _, l in ipairs(got.errors) do all[#all + 1] = l end
       for _, l in ipairs(got.lines) do all[#all + 1] = l end
       fail(id, "erreur pendant la compilation", exp and exp.lines or {}, all)
+    elseif got.adecider and got.ecart then
+      -- un cas à décider n'est pas comparé : il ne peut pas être un écart
+      fail(id, "marqué à la fois \\ADECIDER et \\ECART", exp and exp.lines or {}, got.lines)
     elseif id ~= "(préambule)" and #got.lines == 0 then
       -- un cas qui ne capture rien ne vérifie rien, quel que soit son statut
       fail(id, "aucune note ni aucun texte vérifié (\\VERIFIER manquant ?)",

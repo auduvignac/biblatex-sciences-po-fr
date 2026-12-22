@@ -49,14 +49,26 @@ checkruns      = 3
 forcecheckruns = true
 function runtest_tasks(name, run)
   if run == 1 then
-    return "biber --quiet " .. name
+    return 'biber --quiet "' .. name .. '"'  -- nom contrôlé par checkinit_hook
   end
   return ""
 end
 
--- Un .tlg sans .lvt (test supprimé ou renommé) ferait disparaître une
--- couverture sans bruit : la vérification échoue avant de compiler.
+-- Avant de compiler, la vérification échoue si l'inventaire des tests est
+-- suspect : aucun test (suite supprimée), un .tlg sans .lvt (test supprimé
+-- ou renommé), ou un nom de test hors [A-Za-z0-9._-] (passé à un shell).
 function checkinit_hook()
+  local lvt = filelist(testfiledir, "*.lvt")
+  if #lvt == 0 then
+    print("\n  Aucun test (.lvt) dans " .. testfiledir .. "\n")
+    return 1
+  end
+  for _, f in ipairs(lvt) do
+    if not f:match("^[%w._-]+$") then
+      print("\n  Nom de test refusé (caractères hors [A-Za-z0-9._-]) : " .. f .. "\n")
+      return 1
+    end
+  end
   local orphelins = {}
   for _, tlg in ipairs(filelist(testfiledir, "*.tlg")) do
     local nom = tlg:gsub("%.tlg$", "")

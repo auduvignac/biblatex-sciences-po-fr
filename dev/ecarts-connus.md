@@ -192,10 +192,10 @@ Seule la première note est fautive : il y a deux points, un avant et un après 
 
 | Cas | Commande dans le texte | Attendu | Obtenu |
 |---|---|---|---|
-| seq23b | `\fullcite{A2}` | DUPONT, Jean. *Second livre*. Paris : Seuil. 2002 | … Paris : Seuil. 2002. |
+| seq23b | `\fullcite{A2}` | DUPONT, Jean. *Second livre*. Paris : Seuil. 2002 | … Paris : Seuil. 2002.␣ |
 | seq23c | `\parencite{A2}` | (DUPONT, Jean. *Second livre*. Paris : Seuil. 2002) | (DUPONT, Jean. *Second livre*. Paris : Seuil. 2002. ) |
 
-seq23c montre un défaut de plus, visible dans le PDF : une **espace avant la parenthèse fermante**, en plus du point final.
+Un défaut de plus, visible dans le PDF : la citation se termine par une **espace** après le point final (notée `␣`). Dans seq23c, elle apparaît avant la parenthèse fermante ; dans seq23b et seq23 (`\cite`), elle précède la ponctuation de la phrase (« 2002. , »).
 
 **Où ça se joue** : les commandes `\fullcite`, `\cite` et `\parencite` de `sciencespo.cbx` mettent toutes `\finentrypunct` à `\addperiod` quand il n'y a pas de page (`postnote`).
 
@@ -223,7 +223,7 @@ Un seul cas, mais qui cumule cinq corrections. Huit `\cite` successifs **dans le
 |---|---|---|---|---|
 | 1 | A | DUPONT, Jean. *Premier livre*. Paris : Seuil. 2001. 100 p. | identique | — |
 | 2 | A | DUPONT, Jean. *Premier livre*. *Op. cit.* | *Ibid.* | T-07 : pas d'*Ibid.* dans le texte |
-| 3 | A2 | … Paris : Seuil. 2002 | … Paris : Seuil. 2002. | T-06 : pas de point final dans le texte |
+| 3 | A2 | … Paris : Seuil. 2002 | … Paris : Seuil. 2002.␣ | T-06 : pas de point final dans le texte, ni d'espace finale |
 | 4 | B | citation complète de B | identique | — |
 | 5 | A | DUPONT, Jean. *Premier livre*. *Op. cit.* | DUPONT, Jean, *Premier livre* | P-20 (*Op. cit.* omis après A2) et P-35 |
 | 6 | A[45] | DUPONT, Jean. *Premier livre*. *Op. cit.*, p. 45 | *Ibid.*, p. 45 | T-07 |

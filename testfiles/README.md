@@ -61,6 +61,7 @@ note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>, p.~45.
 | `\,` | espace fine insécable (avant « ; », « ! », « ? ») |
 | `\:` | espace fine sécable (rare : une fine devrait être insécable) |
 | `␣␣`, `~~` | espace doublée : espaces consécutives de plus de 0,55 em au total (défaut visible) |
+| `␣` en tête ou en fin | espace sécable au début ou à la fin du rendu capturé (sinon invisible dans le `.tlg`) |
 
 Ne sont pas montrés : liens et ancres `hyperref`, crénages, corrections
 d'italique, numéro d'appel de la note.
