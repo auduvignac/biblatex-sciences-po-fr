@@ -307,6 +307,34 @@ local function parse_cases(lines)
   return cases, order, dups
 end
 
+-- Points de dev/decisions.md : première colonne des tableaux (« | P-35, P-19 | »).
+-- Lu depuis le dossier principal (l3build y exécute compare).
+local function decision_points()
+  local f = io.open("dev/decisions.md", "r")
+  if not f then return nil end
+  local points = {}
+  for line in f:lines() do
+    local first = line:match("^|%s*([^|]-)%s*|")
+    if first then
+      for p in first:gmatch("[PT]%-%d+") do points[p] = true end
+    end
+  end
+  f:close()
+  return points
+end
+
+-- Points d'une marque \ECART (« P-03, P-35 ») qui n'existent pas dans
+-- decisions.md, ou liste mal formée
+local function unknown_points(ecart, points)
+  local bad = {}
+  for item in (ecart .. ","):gmatch("%s*([^,]*),") do
+    if not item:match("^[PT]%-%d+$") or not points[item] then
+      bad[#bad + 1] = item == "" and "(vide)" or item
+    end
+  end
+  return bad
+end
+
 local function same(a, b)
   if #a ~= #b then return false end
   for i = 1, #a do if a[i] ~= b[i] then return false end end
@@ -326,6 +354,7 @@ function harnais.compare(difffile, tlgfile, logfile, cleanup, name, engine)
   local exp_cases, exp_order, exp_dups = parse_cases(assert(read_lines(tlgfile)))
   local report, failures, gaps = {}, {}, {}
   local counts = { ok = 0, xfail = 0, adecider = 0, fail = 0 }
+  local points = decision_points()
 
   local function fail(id, why, exp, got, actuel)
     counts.fail = counts.fail + 1
@@ -350,6 +379,13 @@ function harnais.compare(difffile, tlgfile, logfile, cleanup, name, engine)
       for _, l in ipairs(got.errors) do all[#all + 1] = l end
       for _, l in ipairs(got.lines) do all[#all + 1] = l end
       fail(id, "erreur pendant la compilation", exp and exp.lines or {}, all)
+    elseif got.ecart and not points then
+      fail(id, "dev/decisions.md introuvable : points de \\ECART{" .. got.ecart
+        .. "} non vérifiables", exp and exp.lines or {}, got.lines)
+    elseif got.ecart and #unknown_points(got.ecart, points) > 0 then
+      fail(id, "\\ECART{" .. got.ecart .. "} : point(s) absent(s) de dev/decisions.md : "
+        .. table.concat(unknown_points(got.ecart, points), ", "),
+        exp and exp.lines or {}, got.lines)
     elseif got.adecider and got.ecart then
       -- un cas à décider n'est pas comparé : il ne peut pas être un écart
       fail(id, "marqué à la fois \\ADECIDER et \\ECART", exp and exp.lines or {}, got.lines)

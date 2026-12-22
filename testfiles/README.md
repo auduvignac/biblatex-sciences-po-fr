@@ -145,7 +145,7 @@ Règles :
 | XPASS | rendu = attendu, cas marqué `\ECART` | **échec** : la marque et les lignes `actuel:` doivent être retirées |
 | à décider | cas marqué `\ADECIDER` | jamais comparé (rendu dans le rapport) |
 | erreur | erreur TeX ou citation indéfinie dans le cas | **échec**, quel que soit le statut (même `\ECART` ou `\ADECIDER`) |
-| incohérence | identifiant en double ; cas présent d'un seul côté ; `\ADECIDER` d'un côté, `@adecider` absent de l'autre ; `\ECART` sans lignes `actuel:`, ou l'inverse ; `\ECART` et `\ADECIDER` ensemble | **échec** |
+| incohérence | identifiant en double ; cas présent d'un seul côté ; `\ADECIDER` d'un côté, `@adecider` absent de l'autre ; `\ECART` sans lignes `actuel:`, ou l'inverse ; `\ECART` et `\ADECIDER` ensemble ; point de `\ECART` absent de la première colonne des tableaux de `dev/decisions.md` | **échec** |
 
 ## Protocole quand le styliste corrige un écart
 
