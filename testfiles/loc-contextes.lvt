@@ -60,6 +60,14 @@ x\VERIFIER\smartcite{A2}
 \ECART{T-16}
 x\footnotemark\VERIFIER\footcitetext{A2}
 
+\CAS{seq23j}{footcites A[45] et B : deux citations complètes dans une note (T-16, P-44)}
+\ECART{T-16}
+x\VERIFIER\footcites[45]{A}{B}
+
+\CAS{seq23k}{cites A et B dans le texte : deux citations complètes, sans point final (T-16, T-06)}
+\ECART{T-16}
+x \VERIFIERTEXTE{\cites{A}{B}}
+
 \CAS{seq24}{sigle (shorthand) SH, SH : « (ci-après DPT) » avant le point, puis DPT (T-08)}
 \ECART{T-08, T-16}
 x\VERIFIER\footcite{SH} y\VERIFIER\footcite{SH}

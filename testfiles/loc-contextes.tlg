@@ -88,6 +88,19 @@ actuel: note 1: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002.
 note 1: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil, 2002.
 actuel: note 1: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002.
 
+== seq23j | footcites A[45] et B : deux citations complètes dans une note (T-16, P-44)
+% T-16 : chaque citation selon la CSL ; séparateur « ; » de la CSL, avec
+% l'espace fine insécable de la typographie française (P-44) ; point final
+% de note (T-09)
+note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil, 2001. p.\,45\,; <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa, 1995. 318~p.
+actuel: note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p. P.~45\,; <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa. 1995. 318 p.
+
+== seq23k | cites A et B dans le texte : deux citations complètes, sans point final (T-16, T-06)
+% T-16 : séparateur « ; » de la CSL (fine insécable, P-44) ; pas de point
+% final dans le texte (T-06)
+texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil, 2001. 100~p\,; <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa, 1995. 318~p
+actuel: texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p. <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa. 1995. 318 p.
+
 == seq24 | sigle (shorthand) SH, SH : « (ci-après DPT) » avant le point, puis DPT (T-08)
 % T-08 : la parenthèse précède le point final ; ensuite le sigle seul, même à
 % la place d'Ibid.
