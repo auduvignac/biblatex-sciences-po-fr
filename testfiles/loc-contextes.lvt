@@ -52,6 +52,10 @@ x \VERIFIERTEXTE{\cite[45]{A}}
 \ECART{T-16, P-24}
 x \VERIFIERTEXTE{\fullcite{A}}
 
+\CAS{seq23ip}{fullcite A[45] dans le texte : citation complète avec page, sans nombre de pages (T-16)}
+\ECART{T-16}
+x \VERIFIERTEXTE{\fullcite[45]{A}}
+
 \CAS{seq23g}{smartcite A2 dans le texte : citation complète en note (T-16, T-09)}
 \ECART{T-16}
 x\VERIFIER\smartcite{A2}

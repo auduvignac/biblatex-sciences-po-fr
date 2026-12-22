@@ -15,6 +15,11 @@
 note 2: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil, 2002.
 actuel: note 2: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002.
 
+== seq06fp | footfullcite A[45] : citation complète avec page en note, sans nombre de pages (T-16)
+% T-16 : comme seq06p (\footcite), « 2001. p. 45 » ; point final de note (T-09)
+note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil, 2001. p.\,45.
+actuel: note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p. P.~45.
+
 == seq06p | A[45] en première citation : citation complète avec page (T-16)
 % T-16 : CSL yearpage, « 2001. p. 45 » (point avant la page, espace fine
 % insécable entre « p. » et le numéro, pas de nombre de pages quand une page
