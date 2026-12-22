@@ -279,16 +279,19 @@ end
 -- Un identifiant en double est noté dans `dups` (et fera échouer le test).
 local function parse_cases(lines)
   local cases, order, dups = {}, {}, {}
-  local cur = { id = "(préambule)", lines = {}, errors = {} }
+  local cur = { id = "(préambule)", lines = {}, errors = {}, actuel = {} }
   cases[cur.id] = cur
   order[1] = cur.id
   for _, l in ipairs(lines) do
     local id = l:match("^== (%S+)")
     if id then
       if cases[id] then dups[#dups + 1] = id end
-      cur = { id = id, lines = {}, errors = {}, header = l }
+      cur = { id = id, lines = {}, errors = {}, actuel = {}, header = l }
       if not cases[id] then order[#order + 1] = id end
       cases[id] = cur
+    elseif l:match("^actuel: ") then
+      -- .tlg : rendu fautif enregistré d'un écart connu
+      cur.actuel[#cur.actuel + 1] = l:sub(#"actuel: " + 1)
     elseif l:match("^erreur: ") then
       cur.errors[#cur.errors + 1] = l
     elseif l:match("^@ecart%f[%s%z]") then
@@ -324,10 +327,11 @@ function harnais.compare(difffile, tlgfile, logfile, cleanup, name, engine)
   local report, failures, gaps = {}, {}, {}
   local counts = { ok = 0, xfail = 0, adecider = 0, fail = 0 }
 
-  local function fail(id, why, exp, got)
+  local function fail(id, why, exp, got, actuel)
     counts.fail = counts.fail + 1
     failures[#failures + 1] = "ÉCHEC " .. id .. " : " .. why .. "\n"
       .. block("attendu (.tlg) :", exp or {}) .. "\n"
+      .. (actuel and (block("rendu fautif enregistré (actuel:) :", actuel) .. "\n") or "")
       .. block("obtenu :", got or {})
   end
 
@@ -363,6 +367,11 @@ function harnais.compare(difffile, tlgfile, logfile, cleanup, name, engine)
       fail(id, "marqué @adecider dans le .tlg mais pas dans le .lvt", exp.lines, got.lines)
     elseif id ~= "(préambule)" and not got.adecider and #exp.lines == 0 then
       fail(id, "bloc du .tlg sans rendu attendu", {}, got.lines)
+    elseif got.ecart and #exp.actuel == 0 then
+      fail(id, "écart connu sans rendu fautif enregistré (lignes « actuel: » du .tlg)",
+        exp.lines, got.lines)
+    elseif not got.ecart and #exp.actuel > 0 then
+      fail(id, "lignes « actuel: » dans le .tlg pour un cas sans \\ECART", exp.lines, got.lines)
     elseif got.adecider then
       counts.adecider = counts.adecider + 1
       report[#report + 1] = "  À DÉCIDER " .. id .. " (" .. got.adecider .. ")\n"
@@ -372,11 +381,18 @@ function harnais.compare(difffile, tlgfile, logfile, cleanup, name, engine)
     elseif same(exp.lines, got.lines) then
       if got.ecart then
         fail(id, "XPASS : l'écart " .. got.ecart
-          .. " est corrigé ; le testeur doit retirer \\ECART{" .. got.ecart .. "}",
+          .. " est corrigé ; le testeur doit retirer \\ECART{" .. got.ecart
+          .. "} et les lignes « actuel: »",
           exp.lines, got.lines)
       else
         counts.ok = counts.ok + 1
       end
+    elseif got.ecart and not same(exp.actuel, got.lines) then
+      -- ni l'attendu ni le défaut connu : régression ou correction partielle,
+      -- toujours un échec (le testeur met à jour « actuel: » après examen)
+      fail(id, "écart modifié (" .. got.ecart .. ") : le rendu n'est ni l'attendu"
+        .. " ni le rendu fautif enregistré",
+        exp.lines, got.lines, exp.actuel)
     elseif got.ecart then
       counts.xfail = counts.xfail + 1
       gaps[#gaps + 1] = "ÉCART CONNU " .. id .. " (" .. got.ecart .. ")\n"

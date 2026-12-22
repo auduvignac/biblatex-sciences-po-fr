@@ -1,5 +1,7 @@
 % Références de loc-opcit.lvt, écrites d'après dev/decisions.md (lot 2), et
 % non d'après le rendu actuel. Ne pas régénérer par `l3build save`.
+% Seules les lignes « actuel: » (rendu fautif des écarts connus) reprennent
+% le rendu d'aujourd'hui : voir testfiles/README.md.
 %
 % Forme d'Op. cit. (P-20, P-35) : « DUPONT, Jean. Premier livre. Op. cit. »,
 % points entre les éléments ; titre court (shorttitle) s'il existe ; avec page :
@@ -16,50 +18,63 @@ note 2: <sc>Martin</sc>, Claire. <i>Second essai</i>. Paris~: Seuil. 2011.
 
 == seq08 | A, A2, A : Op. cit. (Idem désactivé par défaut)
 note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>
+actuel: note 3: <i>Idem</i>, <i>Premier livre</i>.
 
 == seq09 | GSF1, GSF2, GSF1 (gender=sf) : Op. cit. (Eadem désactivé par défaut)
 note 3: <sc>Martin</sc>, Claire. <i>Premier essai</i>. <i>Op. cit.</i>
+actuel: note 3: <i>Eadem</i>, <i>Premier essai</i>.
 
 == seq10 | A, B, A : forme d'Op. cit.
 note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>
+actuel: note 3: <sc>Dupont</sc>, Jean, <i>Premier livre</i>, <i>Op. cit.</i>
 
 == seq10b | A, B, A, A : Ibid. après Op. cit.
 note 4: <i>Ibid.</i>
 
 == seq11 | A[45], B, A[45] : Op. cit., p. 45 (Loc. cit. désactivé par défaut)
 note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>, p.~45.
+actuel: note 3: <sc>Dupont</sc>, Jean, <i>Loc. cit.</i>
 
 == seq11b | A, B, A[45] : Op. cit., p. 45
 note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>, p.~45.
+actuel: note 3: <sc>Dupont</sc>, Jean, <i>Premier livre</i>, <i>Op. cit.</i>, p.~45.
 
 == seq12 | A, B, nouvelle page, A : Op. cit.
 note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>
+actuel: note 3: <sc>Dupont</sc>, Jean, <i>Premier livre</i>, <i>Op. cit.</i>
 
 == seq14 | citation A et B, puis B : Op. cit. (et non Idem)
 % La note précédente cite deux œuvres : pas d'Ibid. (CSL) ; pas de titre court :
 % titre complet.
 note 2: <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. <i>Op. cit.</i>
+actuel: note 2: <i>Idem</i>, <i>Le débat interdit~: monnaie, Europe, pauvreté</i>.
 
 == seq21 | A, B, A2, B, A : Op. cit. malgré A2 cité entre-temps
 note 5: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>
+actuel: note 5: <sc>Dupont</sc>, Jean, <i>Premier livre</i>.
 
 == seq22 | AST, B, AST : Op. cit. avec le titre court
 note 3: <sc>Dupont</sc>, Jean. <i>Troisième</i>. <i>Op. cit.</i>
+actuel: note 3: <sc>Dupont</sc>, Jean, <i>Troisième</i>, <i>Op. cit.</i>
 
 == seq25a | ENG (langid=english), B, ENG : Op. cit. à la française (P-08)
 note 3: <sc>Smith</sc>, John. <i>English book</i>. <i>Op. cit.</i>
+actuel: note 3: <sc>Smith</sc>, John, <i>English book</i>, <i>Op. cit.</i>
 
 == seq25b | ENG, ENG[5] : Ibid., p. 5
 note 2: <i>Ibid.</i>, p.~5.
 
 == seq25c | ENG[5], B, ENG[5] : Op. cit., p. 5
 note 3: <sc>Smith</sc>, John. <i>English book</i>. <i>Op. cit.</i>, p.~5.
+actuel: note 3: <sc>Smith</sc>, John, <i>Loc. cit.</i>
 
 == seq17-opcit | rapport R sans auteur, B, R : tête de la citation, titre, Op. cit. (T-04)
 % T-04 : élément de tête de la citation complète (sigle shortinstitution),
 % petites capitales (P-16), points (P-35) ; rapport : titre en italique (CSL)
 note 3: <sc>Insee</sc>. <i>Démographie</i>. <i>Op. cit.</i>
+actuel: note 3: Insee, <i>Démographie</i>, <i>Op. cit.</i>
 
 == seq19 | page web W sans auteur, B, W : tête de la citation, titre, Op. cit. (T-04)
 % T-04 ; page web : titre entre guillemets (CSL, comme la citation complète)
 note 3: <sc>Présidence de la République</sc>. «~Entrez dans la boutique~». <i>Op. cit.</i>
+actuel: note 3: Présidence de la République, «~Entrez dans la boutique~», <i>Op. cit.</i>

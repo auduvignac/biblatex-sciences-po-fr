@@ -86,7 +86,7 @@ x\footcite{A} y\footcite{B} z\VERIFIER\footcite{A}
 | `\CAS{id}{description}` | nouveau cas : nouvelle page, `\citereset`, numéros de note remis à 1 ; `id` est la clé de comparaison |
 | `\VERIFIER` | la prochaine note de bas de page est vérifiée |
 | `\VERIFIERTEXTE{…}` | le rendu de l'argument dans le corps du texte est vérifié |
-| `\ECART{P-xx}` | le cas échoue aujourd'hui ; `P-xx` est le point de `dev/decisions.md` qui le corrigera |
+| `\ECART{P-xx, …}` | le cas échoue aujourd'hui ; liste des points de `dev/decisions.md` qui le corrigeront ; le `.tlg` enregistre aussi le rendu fautif (`actuel:`) |
 | `\ADECIDER{question}` | aucune source ne tranche : rendu affiché, non comparé |
 
 Le `.tlg` est **écrit à la main** :
@@ -96,6 +96,21 @@ Le `.tlg` est **écrit à la main** :
 == seq10 | A, B, A : forme d'Op. cit.
 note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>
 ```
+
+Un écart connu enregistre en plus le rendu fautif d'aujourd'hui, dans des
+lignes `actuel:`. Elles seules sont copiées du rendu (rapport ou log réduit),
+après avoir vérifié que la différence avec l'attendu est bien le défaut décrit
+par les points de `\ECART` :
+
+```
+== seq10 | A, B, A : forme d'Op. cit.
+% P-35 : points, et non virgules
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>
+actuel: note 3: <sc>Dupont</sc>, Jean, <i>Premier livre</i>, <i>Op. cit.</i>
+```
+
+Ainsi, une régression ailleurs dans le rendu d'un cas déjà fautif ne passe pas
+pour l'écart connu : elle fait échouer le test (« écart modifié »).
 
 Un cas à décider a lui aussi son bloc, sans rendu attendu :
 
@@ -108,7 +123,7 @@ Seul l'`id` de la ligne `==` compte ; les lignes vides et `%` sont ignorées.
 Chaque cas du `.lvt` doit avoir son bloc dans le `.tlg`, et inversement : un
 cas retiré par erreur, même à décider, fait échouer le test.
 **Ne jamais lancer `l3build save`** : il remplacerait l'attendu par le rendu
-actuel, écarts compris.
+actuel, écarts compris. Seules les lignes `actuel:` reprennent le rendu.
 
 Règles :
 - une seule question par cas ; ne vérifier que la note qui porte la règle
@@ -126,21 +141,29 @@ Règles :
 | conforme | rendu = attendu | succès |
 | échec | rendu ≠ attendu, cas non marqué | **échec** |
 | écart connu | rendu ≠ attendu, cas marqué `\ECART{…}`, qui liste **tous** les points de `decisions.md` nécessaires pour que le cas passe | **échec** par défaut (CI `conformite` rouge) ; toléré avec `SCPO_ECARTS=tolerer` (`non-regression`, `make ctan`) |
-| XPASS | rendu = attendu, cas marqué `\ECART` | **échec** : la marque doit être retirée |
+| écart modifié | cas marqué `\ECART`, rendu ≠ attendu et ≠ rendu fautif enregistré (`actuel:`) | **échec**, même avec `SCPO_ECARTS=tolerer` : régression, ou correction partielle à examiner |
+| XPASS | rendu = attendu, cas marqué `\ECART` | **échec** : la marque et les lignes `actuel:` doivent être retirées |
 | à décider | cas marqué `\ADECIDER` | jamais comparé (rendu dans le rapport) |
 | erreur | erreur TeX ou citation indéfinie dans le cas | **échec**, quel que soit le statut (même `\ECART` ou `\ADECIDER`) |
-| incohérence | identifiant en double ; cas présent d'un seul côté ; `\ADECIDER` d'un côté, `@adecider` absent de l'autre | **échec** |
+| incohérence | identifiant en double ; cas présent d'un seul côté ; `\ADECIDER` d'un côté, `@adecider` absent de l'autre ; `\ECART` sans lignes `actuel:`, ou l'inverse ; `\ECART` et `\ADECIDER` ensemble | **échec** |
 
 ## Protocole quand le styliste corrige un écart
 
 Le styliste ne modifie jamais `testfiles/`, pas même pour retirer une marque
 (décision du mainteneur, 2026-12-20).
 
-1. Le styliste ouvre sa PR de correction. Le job `non-regression` échoue avec
-   `XPASS : l'écart P-xx est corrigé ; le testeur doit retirer \ECART{P-xx}`.
-2. Le testeur vérifie que le cas passe pour la bonne raison, puis ajoute
-   **dans la même PR** un commit qui retire la marque et met à jour
-   `dev/ecarts-connus.md` :
+1. Le styliste ouvre sa PR de correction. Le job `non-regression` échoue :
+   - `XPASS` pour chaque cas désormais conforme ;
+   - `écart modifié` pour chaque cas encore fautif dont le rendu a changé
+     (une correction qui n'en lève qu'une partie, par exemple P-35 sur un cas
+     `\ECART{P-03, P-35}`) ;
+   - échec simple si un cas conforme a régressé : c'est au styliste de
+     corriger.
+2. Le testeur vérifie chaque cas : un XPASS doit passer pour la bonne raison,
+   et un écart modifié ne doit plus différer de l'attendu que par les points
+   restants. Puis il ajoute **dans la même PR** un commit qui retire les
+   marques levées (et leurs lignes `actuel:`), met à jour les lignes `actuel:`
+   des écarts modifiés et le fichier `dev/ecarts-connus.md` :
    `[test] [testfiles] remove known-gap mark for P-xx`.
 3. `non-regression` repasse au vert, et `conformite` compte un écart de
    moins ; la PR contient la correction et la levée de la marque, chacune

@@ -1,5 +1,7 @@
 % Références de loc-contextes.lvt, écrites d'après dev/decisions.md, et non
 % d'après le rendu actuel. Ne pas régénérer par `l3build save`.
+% Seules les lignes « actuel: » (rendu fautif des écarts connus) reprennent
+% le rendu d'aujourd'hui : voir testfiles/README.md.
 %
 % T-05 : « déjà cité » commun au texte et aux notes ; Ibid. ne renvoie qu'à
 % la note précédente. T-07 : pas d'Ibid. dans le texte. Formes : lot 2.
@@ -7,9 +9,11 @@
 
 == seq15 | A dans le texte, puis A en note : Op. cit. (T-05)
 note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>
+actuel: note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p.
 
 == seq15b | A en note, puis A dans le texte : Op. cit. (T-05, T-07)
 texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>
+actuel: texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p.
 
 == seq15c | A en note, B dans le texte, A en note : Ibid. (T-05)
 % la citation du texte n'interrompt pas le fil des notes
@@ -17,6 +21,7 @@ note 2: <i>Ibid.</i>
 
 == seq16 | fullcite A dans le texte, puis A en note : Op. cit. (T-05)
 note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>
+actuel: note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p.
 
 == seq23 | suite de citations dans le texte : Op. cit., jamais Ibid., sans point final (T-06, T-07)
 % A, A, A2, B, A, A[45], B, A[45] ; « 100 p. » et « 318 p. » finissent par
@@ -30,14 +35,24 @@ texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>
 texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>, p.~45
 texte: <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. <i>Op. cit.</i>
 texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>, p.~45
+actuel: texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p.
+actuel: texte: <i>Ibid.</i>
+actuel: texte: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002.␣
+actuel: texte: <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa. 1995. 318 p.
+actuel: texte: <sc>Dupont</sc>, Jean, <i>Premier livre</i>
+actuel: texte: <i>Ibid.</i>, p.~45
+actuel: texte: <sc>Fitoussi</sc>, Jean-Paul, <i>Le débat interdit~: monnaie, Europe, pauvreté</i>, <i>Op. cit.</i>
+actuel: texte: <sc>Dupont</sc>, Jean, <i>Loc. cit.</i>
 
 == seq23b | fullcite A2 dans le texte : sans point final (T-06, P-24)
 % P-24 : \fullcite dans le texte, pas de point final
 texte: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002
+actuel: texte: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002.␣
 
 == seq23c | parencite A2 dans le texte : sans point final (T-06)
 % T-06 : quelle que soit la commande ; les parenthèses viennent de \parencite
 texte: (<sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002)
+actuel: texte: (<sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002. )
 
 == seq23d | autocite A2 dans le texte : note terminée par un point (T-09)
 % \autocite (comme \smartcite) place la citation en note dans le texte
@@ -47,9 +62,13 @@ note 1: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002.
 % T-12 : « Jean Dupont¹ » dans la phrase ; la note est celle de \footcite
 note 1: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002.
 texte: Jean Dupont\,<sup>1</sup>
+actuel: note 1: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002.
+actuel: texte: <sc>Dupont</sc>, Jean\,<sup>1</sup>\,
 
 == seq24 | sigle (shorthand) SH, SH : « (ci-après DPT) » avant le point, puis DPT (T-08)
 % T-08 : la parenthèse précède le point final ; ensuite le sigle seul, même à
 % la place d'Ibid.
 note 1: <sc>Dupont</sc>, Jean. <i>Dictionnaire de la politique</i>. Paris~: Seuil. 2004 (ci-après DPT).
 note 2: DPT.
+actuel: note 1: <sc>Dupont</sc>, Jean. <i>Dictionnaire de la politique</i>. Paris~: Seuil. 2004. (ci-après DPT).
+actuel: note 2: DPT.
