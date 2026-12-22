@@ -65,7 +65,7 @@ x\footnotemark\VERIFIER\footcitetext{A2}
 x\VERIFIER\footcites[45]{A}{B}
 
 \CAS{seq23k}{cites A et B dans le texte : deux citations complètes, sans point final (T-16, T-06)}
-\ECART{T-16}
+\ECART{T-16, T-06}
 x \VERIFIERTEXTE{\cites{A}{B}}
 
 \CAS{seq24}{sigle (shorthand) SH, SH : « (ci-après DPT) » avant le point, puis DPT (T-08)}

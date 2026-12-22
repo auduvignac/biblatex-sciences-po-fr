@@ -68,7 +68,8 @@ actuel: texte: <sc>Dupont</sc>, Jean\,<sup>1</sup>\,
 
 == seq23f | cite A[45] dans le texte : citation complète avec page, sans point final (T-16, T-06)
 % T-16 : « 2001. p. 45 », espace fine insécable, pas de nombre de pages ;
-% T-06 : pas de point final dans le texte
+% T-06 : pas de point final dans le texte (déjà le cas avec une page : le style
+% n'en ajoute pas après une postnote, voir seq23 ligne 6), d'où la seule marque T-16
 texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil, 2001. p.\,45
 actuel: texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p. P.~45
 

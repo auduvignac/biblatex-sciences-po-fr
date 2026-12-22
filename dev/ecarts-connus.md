@@ -33,7 +33,7 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
 | [T-05](#t-05--une-citation-dans-le-texte-compte-pour-les-notes) | une citation dans le texte n'est pas « déjà citée » pour les notes | seq15, 15b, 16 | 3 |
 | [P-19](#p-19--forme-dibid) | *Ibid.* : page répétée inutilement | seq03 | 1 |
 | [T-15](#t-15--ibid-avec-page--pas-de-virgule) | « *Ibid.*, p. 46 » au lieu d'« *Ibid.* p. 46 » | seq04, 04b, 25b, 26 | 4 |
-| [T-16](#t-16--citation-complète--la-ponctuation-de-la-csl) | citation complète : « Seuil. 2002 » au lieu de « Seuil, 2002 », « 100 p. » au lieu de « 100 p » | seq06, 06f, 06p, 07, 23d, 23f, 23g, 23h, 23j, 23k (et 7 cas qui cumulent d'autres points) | 10 |
+| [T-16](#t-16--citation-complète--la-ponctuation-de-la-csl) | citation complète : « Seuil. 2002 » au lieu de « Seuil, 2002 », « 100 p. » au lieu de « 100 p » | seq06, 06f, 06p, 07, 23d, 23f, 23g, 23h, 23j (et 8 cas qui cumulent d'autres points) | 9 |
 | [P-21](#p-21--loc-cit-doit-être-désactivé-par-défaut) | *Loc. cit.* imprimé au lieu d'« *Op. cit.* p. 45 » | seq11, 25c | 2 |
 | [T-04](#t-04--op-cit-dun-rapport-ou-dune-page-web-sans-auteur) | rapport ou page web sans auteur : ni petites capitales ni points | seq17-opcit, seq19 | 2 |
 | [P-20](#p-20--op-cit-toujours-imprimé) | *Op. cit.* omis après une autre œuvre du même auteur | seq21 | 1 |
@@ -165,7 +165,7 @@ Chaque commande de citation simple du style est couverte : `\footcite` (seq06, s
 
 Le nombre de pages (« 100 p ») est vérifié sur les deux chemins du style : citations (`\cite`, `\footcite` : seq23, seq26) et pilotes de la bibliographie (`\fullcite`, `\footfullcite` : seq23i, seq06f).
 
-Cumulent T-16 avec d'autres points : seq23 (lignes 1, 3 et 4), seq23b, seq23i, seq23c, seq23e (la note), seq24.
+Cumulent T-16 avec d'autres points : seq23 (lignes 1, 3 et 4), seq23b, seq23i, seq23k (T-06 : sans page, le style ajoutera un point final dans le texte une fois « 318 p » corrigé ; avec une page, comme seq23f, il n'en ajoute pas), seq23c, seq23e (la note), seq24.
 
 **Où ça se joue** : la citation complète réutilise les pilotes de la bibliographie (`sciencespo.bbx`), par `\usedriver` pour `\fullcite` et `\footfullcite` ; il faut une ponctuation propre aux citations (par exemple selon `\ifcitation`) entre l'éditeur et l'année, et pour le nombre de pages (`pagetotal`).
 
@@ -290,7 +290,8 @@ Aux lignes 1 et 4, la CSL écrit « 100 p » et « 318 p », sans point (T-16) ;
 | seq03 | P-19 (`ibidpage`) |
 | seq04, 04b, 25b | T-15 |
 | seq26 | T-15 + T-16 |
-| seq06, 06f, 06p, 07, 23d, 23f, 23g, 23h, 23j, 23k | T-16 |
+| seq06, 06f, 06p, 07, 23d, 23f, 23g, 23h, 23j | T-16 |
+| seq23k | T-06 + T-16 |
 | seq24 | T-08 + T-16 |
 | seq23b, 23i | P-24 + T-16 |
 | seq23c | T-06 + T-16 |
@@ -308,7 +309,7 @@ Aux lignes 1 et 4, la CSL écrit « 100 p » et « 318 p », sans point (T-16) ;
 **Ordre suggéré pour le styliste** :
 1. P-35, T-13, T-14 et T-15 (forme d'*Op. cit.* et d'*Ibid.*, issue #46) : 9 cas passent, et 12 autres cas en dépendent. T-15 en fait partie parce que la ponctuation devant la page vient du même code (`postnotedelim` dans `scpo:postnote`).
 2. P-03, P-21 : de simples changements de réglage par défaut. Avec la forme d'*Op. cit.*, ils font passer 5 cas de plus.
-3. T-16 (ponctuation des citations complètes) : 10 cas passent, et seq26 avec T-15.
+3. T-16 (ponctuation des citations complètes) : 9 cas passent, et seq26 avec T-15.
 4. P-19, P-20, T-04, T-08, P-24, T-12 : des corrections ciblées.
 5. T-05, T-06, T-07 : la logique texte/notes, la plus délicate (réglage des trackers).
 
