@@ -38,8 +38,9 @@ stdengine     = "xetex"
 checkengines  = {"xetex"}
 
 -- testfiles/*.lvt ; testfiles/support/ (préambule, fixtures.bib) est copié
--- dans le dossier de test par l3build
+-- dans le dossier de test par l3build (valeur par défaut, rendue explicite)
 testfiledir   = "./testfiles"
+testsuppdir   = testfiledir .. "/support"
 
 -- Passe 1 : LaTeX écrit le .bcf ; Biber ; passes 2 et 3 : rendu.
 -- Toujours trois passes : sans bibliographie (passe 1), un test qui ne

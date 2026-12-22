@@ -213,9 +213,10 @@ function harnais.reduce(lines)
       out[#out + 1] = label .. ": " .. render_box(box)
     elseif l:match("^! ") and not l:match("^! OK%.") then
       out[#out + 1] = "erreur: " .. l:sub(3)
-    elseif l:match("Citation [`'][^']*' .*undefined")
+    elseif l:match("Warning: Citation .+ undefined")
       or l:match("^Package biblatex Error") then
-      -- LaTeX : Citation `X' ... ; biblatex : Citation 'X' ...
+      -- « Citation `X' » ou « Citation 'X' » : la clé peut contenir une
+      -- apostrophe (O'Neil), d'où un motif sur la phrase entière
       out[#out + 1] = "erreur: " .. l
     end
     i = i + 1
@@ -304,6 +305,10 @@ function harnais.compare(difffile, tlgfile, logfile, cleanup, name, engine)
       for _, l in ipairs(got.errors) do all[#all + 1] = l end
       for _, l in ipairs(got.lines) do all[#all + 1] = l end
       fail(id, "erreur pendant la compilation", exp and exp.lines or {}, all)
+    elseif id ~= "(préambule)" and #got.lines == 0 then
+      -- un cas qui ne capture rien ne vérifie rien, quel que soit son statut
+      fail(id, "aucune note ni aucun texte vérifié (\\VERIFIER manquant ?)",
+        exp and exp.lines or {}, {})
     elseif id ~= "(préambule)" and not exp then
       fail(id, "aucun bloc « == " .. id .. " » dans le .tlg"
         .. (got.adecider and " (même à décider : `== id` puis `@adecider`)" or ""),
@@ -312,6 +317,8 @@ function harnais.compare(difffile, tlgfile, logfile, cleanup, name, engine)
       fail(id, "marqué \\ADECIDER dans le .lvt mais pas dans le .tlg", exp.lines, got.lines)
     elseif exp.adecider and not got.adecider then
       fail(id, "marqué @adecider dans le .tlg mais pas dans le .lvt", exp.lines, got.lines)
+    elseif id ~= "(préambule)" and not got.adecider and #exp.lines == 0 then
+      fail(id, "bloc du .tlg sans rendu attendu", {}, got.lines)
     elseif got.adecider then
       counts.adecider = counts.adecider + 1
       report[#report + 1] = "  À DÉCIDER " .. id .. " (" .. got.adecider .. ")\n"
