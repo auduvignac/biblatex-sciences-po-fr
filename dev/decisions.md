@@ -90,3 +90,22 @@ Ces décisions font foi pour tous les agents : un test ou une modification du st
 |---|---|
 | P-17 | Dates en toutes lettres : « [consulté le 4 avril 2023] » (exemples du guide). |
 | P-13 | `subtitle` imprimé : « Titre : sous-titre » (exemple « *Le surréalisme : et autres textes* »). |
+
+## Lot 7 — Questions du harnais de tests
+
+Questions soulevées par les cas « à décider » des tests de locutions (PR #45), recueillies à partir du 2026-12-21. Les identifiants `seqNN` renvoient à `cartographie/04-locutions-latines.md` § 8 et aux tests de `testfiles/`.
+
+| Point | Décision |
+|---|---|
+| T-01 (seq13) | **Une note sans citation interrompt *Ibid.*** : A, note libre, A donne « DUPONT, Jean. *Premier livre*. *Op. cit.* » (*Ibid.* renvoie à la note précédente). |
+| T-02 (seq26) | ***Ibid.* avec majuscule partout**, y compris au milieu d'une note après « ; » (CSL : `capitalize-first` sans condition) : « … 100 p. ; *Ibid.* ; *Ibid.*, p. 45. » |
+| T-03 (seq27) | **Sans objet** : `refsection` sert à mutualiser le code du manuel et ne relève pas du gabarit bibliographique ; l'isolement des exemples est réglé par P-22. Cas retiré des tests. |
+| T-04 (seq17, seq19) | ***Op. cit.* d'un rapport ou d'une page web sans auteur personne** : comme pour un auteur, l'élément de tête de la citation complète, puis le titre court et *Op. cit.* (petites capitales P-16, points P-35) : « INSEE. *Démographie*. *Op. cit.* » (sigle `shortinstitution` s'il existe) ; « PRÉSIDENCE DE LA RÉPUBLIQUE. « Entrez dans la boutique ». *Op. cit.* » |
+| T-05 (seq15, seq16) | **« Déjà cité » commun au texte et aux notes, mais *Ibid.* ne renvoie qu'à la note précédente** : une œuvre citée en entier dans le texte (`\cite`, `\fullcite`) ne l'est pas de nouveau en note, et inversement. `\cite{A}` dans le texte puis `\footcite{A}` donne « DUPONT, Jean. *Premier livre*. *Op. cit.* » en note ; `\footcite{A}` puis `\cite{A}` donne la même chose dans le texte (T-07). Une citation du texte entre deux notes citant A n'interrompt pas *Ibid.* |
+| T-06 (seq23) | **Pas de point final pour une citation dans le corps du texte**, quelle que soit la commande (extension de P-24 à `\cite`) : la ponctuation appartient à la phrase. |
+| T-07 (seq23) | **Pas d'*Ibid.* dans le corps du texte** : deux `\cite{A}` successifs dans le texte donnent « DUPONT, Jean. *Premier livre*. *Op. cit.* » ; *Ibid.* est réservé aux notes. |
+| T-08 (seq24) | **Sigle (`shorthand`) conservé** : première citation complète suivie de « (ci-après DPT) », **avant** le point final (« … Paris : Seuil. 2004 (ci-après DPT). ») ; ensuite « DPT » seul, y compris à la place d'*Ibid.* |
+| T-09 | **Toute note se termine par un point**, y compris après une locution suivie d'une page : « *Ibid.*, p. 46. », « DUPONT, Jean. *Premier livre*. *Op. cit.*, p. 45. » (comme `\footfullcite`, P-24 ; la CSL n'a pas de suffixe de note). |
+| T-10 | **Options du style `idem` et `loccit`** (booléens, `false` par défaut) pour réactiver *Idem* (P-03) et *Loc. cit.* (P-21) : `\usepackage[style=sciencespo,idem=true]{biblatex}`. Elles règlent les trackers en interne ; `idemtracker` et `loccittracker` de biblatex restent utilisables. |
+| T-11 | **Les écarts connus font échouer la CI** tant qu'il en reste (job `conformite` rouge) : on les réduit au fur et à mesure. La fusion reste possible (`main` sans statut obligatoire) et l'archive CTAN se construit (`make ctan` tolère les écarts connus, jamais les régressions ni les erreurs ; job `non-regression`). |
+| T-12 | **`\textcite` est pris en charge** : le nom de l'auteur s'imprime dans la phrase **dans l'ordre naturel, sans petites capitales** (« Jean Dupont¹ montre que… »), suivi de l'appel de note ; la note contient la citation, comme avec `\footcite`. |

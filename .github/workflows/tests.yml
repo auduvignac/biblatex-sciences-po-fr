@@ -1,0 +1,93 @@
+# Tests de non-régression du style (testfiles/, voir testfiles/README.md).
+# Chaque lundi, la dernière image TeX Live détecte les régressions venues de
+# TeX Live lui-même (biblatex, Biber, babel...) : décision P-32.
+#
+# Deux jobs (décision T-11) :
+#   conformite     : rouge tant qu'il reste un écart connu (\ECART) ; on les
+#                    réduit au fur et à mesure ;
+#   non-regression : rouge seulement si un cas conforme change, si un écart
+#                    est corrigé sans que sa marque soit retirée (XPASS), ou en
+#                    cas d'erreur. C'est le seul qui puisse servir de statut
+#                    obligatoire pour fusionner.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 5 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: ${{ matrix.job }}
+    runs-on: ubuntu-latest
+    container: texlive/texlive:latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - job: conformite
+            ecarts: echec
+          - job: non-regression
+            ecarts: tolerer
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # build.lua est exécuté : le code d'une PR n'a pas accès au jeton
+          persist-credentials: false
+
+      # Diagnostic seulement : ne doit jamais empêcher les tests de tourner
+      - name: Versions
+        continue-on-error: true
+        run: |
+          xelatex --version | head -n 1
+          biber --version
+          l3build --version | sed -n '/[0-9]\{4\}-[0-9][0-9]-[0-9][0-9]/p'
+          grep -m 2 -E 'def.abx@(date|version)' "$(kpsewhich biblatex.sty)" || true
+
+      - name: Tests
+        env:
+          SCPO_ECARTS: ${{ matrix.ecarts }}
+          SCPO_VERBOSE: "1"
+        run: l3build check
+
+      - name: Résumé
+        if: always()
+        run: |
+          {
+            echo "## ${{ matrix.job }}"
+            echo
+            echo "Écarts connus restants : $(grep -h '^  ÉCART CONNU' build/l3build/test/*.xetex.rapport 2>/dev/null | wc -l) cas."
+            echo "Par point de dev/decisions.md (un cas peut relever de plusieurs points) :"
+            echo '```'
+            grep -h '^  ÉCART CONNU' build/l3build/test/*.xetex.rapport 2>/dev/null \
+              | sed 's/.*(\(.*\))$/\1/' | tr ',' '\n' | sed 's/^ *//' \
+              | sort | uniq -c | sort -rn || true
+            echo '```'
+            for f in build/l3build/test/*.xetex.diff; do
+              [ -s "$f" ] || continue
+              echo "### $(basename "$f")"
+              echo '```'
+              cat "$f"
+              echo '```'
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Résultats
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultats-${{ matrix.job }}
+          path: |
+            build/l3build/test/*.xetex.log
+            build/l3build/test/*.xetex.diff
+            build/l3build/test/*.xetex.rapport
+            build/l3build/test/*.log
+            build/l3build/test/*.blg
+          if-no-files-found: ignore

@@ -1,0 +1,181 @@
+# Tests de non-régression du style `sciencespo`
+
+Les tests disent, pour chaque règle, si le style la respecte. Leurs références
+expriment **le rendu attendu** (`dev/decisions.md`, guide 2026, CSL
+`note-french`), jamais le rendu actuel : un écart connu est un test qui échoue,
+marqué comme tel.
+
+## Lancer les tests
+
+| Commande | Effet |
+|---|---|
+| `make check` | tous les tests (`l3build check` dans l'image TeX Live) ; les écarts connus font échouer la suite |
+| `make check ECARTS=tolerer` | régressions seules : les écarts connus ne font pas échouer |
+| `make check T=loc-ibid` | un seul test |
+| `make check SCPO_VERBOSE=1` | affiche aussi les écarts connus et le rendu des cas à décider |
+| `make ctan` | l'archive CTAN ; ses tests préalables tolèrent les écarts connus, pas les régressions |
+
+Sorties dans `build/l3build/test/` : `<test>.xetex.log` (rendu réduit),
+`<test>.xetex.diff` (échecs), `<test>.xetex.rapport` (écarts connus, cas à
+décider).
+
+La CI (`.github/workflows/tests.yml`) tourne à chaque PR, à chaque push sur
+`main` et chaque lundi avec la dernière image TeX Live, en deux jobs
+(décision T-11) :
+
+| Job | Rouge si | Rôle |
+|---|---|---|
+| `conformite` | il reste au moins un écart connu, ou une régression | état d'avancement : on réduit les écarts au fur et à mesure |
+| `non-regression` | un cas conforme change, XPASS, erreur ou incohérence | garde-fou : une PR ne doit jamais le faire passer au rouge |
+
+`main` n'exige aucun statut : on peut fusionner avec `conformite` rouge. Le
+résumé de chaque job compte les écarts restants par point de
+`dev/decisions.md`.
+
+## Fonctionnement
+
+1. Un test `<nom>.lvt` charge `support/scpo-test.tex` : XeLaTeX, babel
+   français, `csquotes`, `hyperref` et `\usepackage[style=sciencespo]{biblatex}`
+   **sans options** (les défauts sont ceux de `dev/decisions.md`). Les données
+   viennent de `support/fixtures.bib`.
+2. l3build compile trois fois, Biber après la première passe (`build.lua`).
+3. Chaque note précédée de `\VERIFIER` est composée dans une `\hbox` (pas de
+   coupure de ligne), montrée dans le `.log` (`\showbox`) puis restituée telle
+   quelle dans la vraie note.
+4. `harnais.lua` réduit le `.log` à une ligne par note vérifiée et compare
+   le résultat au `.tlg`, **cas par cas**.
+
+### Forme du rendu
+
+```
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>, p.~45.
+```
+
+| Notation | Sens |
+|---|---|
+| `<i>…</i>`, `<sc>…</sc>`, `<b>…</b>` | italique, petites capitales, gras |
+| `<sup>…</sup>` | exposant (« n<sup>o</sup> ») |
+| `<tt>…</tt>` | chasse fixe : URL (dans les tests, `\url` est composé comme du texte, sans lien) |
+| espace | espace sécable |
+| `~` | espace insécable |
+| `\,` | espace fine insécable (avant « ; », « ! », « ? ») |
+| `\:` | espace fine sécable (rare : une fine devrait être insécable) |
+| `␣␣`, `~~` | espace doublée : espaces consécutives de plus de 0,55 em au total (défaut visible) |
+| `␣` en tête ou en fin | espace sécable au début ou à la fin du rendu capturé (sinon invisible dans le `.tlg`) |
+
+Ne sont pas montrés : liens et ancres `hyperref`, crénages, corrections
+d'italique, numéro d'appel de la note.
+
+## Écrire un test
+
+```latex
+\documentclass{article}
+% \def\SCPOoptions{ibidpage=true} % options de chargement supplémentaires
+\input{scpo-test}
+\begin{document}
+
+\CAS{seq10}{A, B, A : forme d'Op. cit.}
+\ECART{P-35}
+x\footcite{A} y\footcite{B} z\VERIFIER\footcite{A}
+
+\end{document}
+```
+
+| Macro | Effet |
+|---|---|
+| `\CAS{id}{description}` | nouveau cas : nouvelle page, `\citereset`, numéros de note remis à 1 ; `id` est la clé de comparaison |
+| `\VERIFIER` | la prochaine note de bas de page est vérifiée |
+| `\VERIFIERTEXTE{…}` | le rendu de l'argument dans le corps du texte est vérifié |
+| `\ECART{P-xx, …}` | le cas échoue aujourd'hui ; liste des points de `dev/decisions.md` qui le corrigeront ; le `.tlg` enregistre aussi le rendu fautif (`actuel:`) |
+| `\ADECIDER{question}` | aucune source ne tranche : rendu affiché, non comparé |
+
+Le `.tlg` est **écrit à la main** :
+
+```
+% commentaire : source de l'attendu (decisions.md, page du guide, CSL)
+== seq10 | A, B, A : forme d'Op. cit.
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>
+```
+
+Un écart connu enregistre en plus le rendu fautif d'aujourd'hui, dans des
+lignes `actuel:`. Elles seules sont copiées du rendu (rapport ou log réduit),
+après avoir vérifié que la différence avec l'attendu est bien le défaut décrit
+par les points de `\ECART` :
+
+```
+== seq10 | A, B, A : forme d'Op. cit.
+% P-35 : points, et non virgules
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>
+actuel: note 3: <sc>Dupont</sc>, Jean, <i>Premier livre</i>, <i>Op. cit.</i>
+```
+
+Ainsi, une régression ailleurs dans le rendu d'un cas déjà fautif ne passe pas
+pour l'écart connu : elle fait échouer le test (« écart modifié »).
+
+Un cas à décider a lui aussi son bloc, sans rendu attendu :
+
+```
+== seq13 | A, note sans citation, A
+@adecider
+```
+
+Seul l'`id` de la ligne `==` compte ; les lignes vides et `%` sont ignorées.
+Chaque cas du `.lvt` doit avoir son bloc dans le `.tlg`, et inversement : un
+cas retiré par erreur, même à décider, fait échouer le test.
+**Ne jamais lancer `l3build save`** : il remplacerait l'attendu par le rendu
+actuel, écarts compris. Seules les lignes `actuel:` reprennent le rendu.
+
+Règles :
+- une seule question par cas ; ne vérifier que la note qui porte la règle
+  testée (les notes qui préparent la situation ne sont pas vérifiées) ;
+- ajouter une fixture à `fixtures.bib` plutôt que d'en modifier une ;
+- tout ajout ou retrait d'une marque `\ECART` s'accompagne de la mise à jour
+  de `dev/ecarts-connus.md` (explication lisible des écarts restants) ;
+- un `.tlg` existant ne se modifie qu'avec une justification dans la PR et
+  l'accord du mainteneur (`CLAUDE.md`).
+
+## Statuts
+
+| Statut | Condition | Résultat |
+|---|---|---|
+| conforme | rendu = attendu | succès |
+| échec | rendu ≠ attendu, cas non marqué | **échec** |
+| écart connu | rendu ≠ attendu, cas marqué `\ECART{…}`, qui liste **tous** les points de `decisions.md` nécessaires pour que le cas passe | **échec** par défaut (CI `conformite` rouge) ; toléré avec `SCPO_ECARTS=tolerer` (`non-regression`, `make ctan`) |
+| écart modifié | cas marqué `\ECART`, rendu ≠ attendu et ≠ rendu fautif enregistré (`actuel:`) | **échec**, même avec `SCPO_ECARTS=tolerer` : régression, ou correction partielle à examiner |
+| XPASS | rendu = attendu, cas marqué `\ECART` | **échec** : la marque et les lignes `actuel:` doivent être retirées |
+| à décider | cas marqué `\ADECIDER` | jamais comparé (rendu dans le rapport) |
+| erreur | erreur TeX ou citation indéfinie dans le cas | **échec**, quel que soit le statut (même `\ECART` ou `\ADECIDER`) |
+| incohérence | identifiant en double ; cas présent d'un seul côté ; `\ADECIDER` d'un côté, `@adecider` absent de l'autre ; `\ECART` sans lignes `actuel:`, ou l'inverse ; `\ECART` et `\ADECIDER` ensemble ; point de `\ECART` absent de la première colonne des tableaux de `dev/decisions.md` | **échec** |
+
+## Protocole quand le styliste corrige un écart
+
+Le styliste ne modifie jamais `testfiles/`, pas même pour retirer une marque
+(décision du mainteneur, 2026-12-20).
+
+1. Le styliste ouvre sa PR de correction. Le job `non-regression` échoue :
+   - `XPASS` pour chaque cas désormais conforme ;
+   - `écart modifié` pour chaque cas encore fautif dont le rendu a changé
+     (une correction qui n'en lève qu'une partie, par exemple P-35 sur un cas
+     `\ECART{P-03, P-35}`) ;
+   - échec simple si un cas conforme a régressé : c'est au styliste de
+     corriger.
+2. Le testeur vérifie chaque cas : un XPASS doit passer pour la bonne raison,
+   et un écart modifié ne doit plus différer de l'attendu que par les points
+   restants. Puis il ajoute **dans la même PR** un commit qui retire les
+   marques levées (et leurs lignes `actuel:`), met à jour les lignes `actuel:`
+   des écarts modifiés et le fichier `dev/ecarts-connus.md` :
+   `[test] [testfiles] remove known-gap mark for P-xx`.
+3. `non-regression` repasse au vert, et `conformite` compte un écart de
+   moins ; la PR contient la correction et la levée de la marque, chacune
+   faite par son rôle.
+
+## Tests
+
+| Test | Contenu |
+|---|---|
+| `loc-ibid` | *Ibid.* : même page, autre page, nouvelle page, rapport, note libre, plusieurs citations dans une note |
+| `loc-opcit` | *Op. cit.* (forme, page, titre court, langue) ; *Idem* et *Loc. cit.* désactivés par défaut |
+| `loc-contextes` | citations dans le texte et leurs liens avec les notes (T-05 à T-07), sigle (T-08) |
+
+Les identifiants `seqNN` renvoient au tableau des séquences de
+`dev/cartographie/04-locutions-latines.md`, § 8.

@@ -1,0 +1,44 @@
+% Références de loc-ibid.lvt, écrites d'après dev/decisions.md (lot 2), et
+% non d'après le rendu actuel. Ne pas régénérer par `l3build save`.
+% Seules les lignes « actuel: » (rendu fautif des écarts connus) reprennent
+% le rendu d'aujourd'hui : voir testfiles/README.md.
+%
+% Forme d'Ibid. (P-19, P-35) : « Ibid. » seul si même page ; « Ibid., p. 46 »
+% si autre page ; virgule partout, rapports compris.
+% Point final : toute note se termine par un point (T-09).
+
+== seq02 | A, A sans postnote : Ibid.
+note 2: <i>Ibid.</i>
+
+== seq03 | A[45], A[45] : Ibid. seul (même page)
+% P-19 : « Ibid. seul si même page »
+note 2: <i>Ibid.</i>
+actuel: note 2: <i>Ibid.</i>, p.~45.
+
+== seq04 | A[45], A[46] : Ibid., p. 46
+note 2: <i>Ibid.</i>, p.~46.
+
+== seq04b | A, A[46] : Ibid., p. 46
+note 2: <i>Ibid.</i>, p.~46.
+
+== seq05 | A, nouvelle page, A : Ibid. (P-06)
+% P-06 : Ibid. reste autorisé sur une nouvelle page
+note 2: <i>Ibid.</i>
+
+== seq16b | footfullcite A, puis footcite A : Ibid.
+% Texte seulement ; le lien vers l'ancre (P-23) sera testé à part.
+note 2: <i>Ibid.</i>
+
+== seq17-ibid | rapport R, puis R[12] : Ibid., p. 12, virgule comprise (P-19)
+% P-19 : « virgule partout, rapports compris »
+note 2: <i>Ibid.</i>, p.~12.
+actuel: note 2: <i>Ibid.</i> p.~12.
+
+== seq13 | A, note sans citation, A : Op. cit. (T-01)
+% T-01 : une note sans citation interrompt Ibid. ; forme d'Op. cit. : P-35
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>
+actuel: note 3: <sc>Dupont</sc>, Jean, <i>Premier livre</i>, <i>Op. cit.</i>
+
+== seq26 | trois citations de A dans une même note : Ibid. avec majuscule (T-02)
+% T-02 : majuscule partout ; citation complète : guide 2026, p. 4
+note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p.\,; <i>Ibid.</i>\,; <i>Ibid.</i>, p.~45.
