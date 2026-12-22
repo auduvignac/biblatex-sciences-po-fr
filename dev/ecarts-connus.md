@@ -1,6 +1,6 @@
 # Écarts connus du style
 
-*Dernière mise à jour : 2026-12-22, 23 écarts.*
+*Dernière mise à jour : 2026-12-22, 24 écarts.*
 
 Ce document explique les écarts connus que la CI signale (job `conformite` rouge tant qu'il en reste, décision T-11). Il est **tenu à jour par le testeur** : chaque fois qu'il ajoute une marque `\ECART` ou en retire une (protocole de `testfiles/README.md`), il met ce fichier à jour dans le même commit. En cas de désaccord, la suite de tests fait foi : `make check SCPO_VERBOSE=1` et le rapport `build/l3build/test/<test>.xetex.rapport` donnent l'état exact.
 
@@ -37,6 +37,7 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
 | [P-20](#p-20--op-cit-toujours-imprimé) | *Op. cit.* omis après une autre œuvre du même auteur | seq21 | 1 |
 | [T-08](#t-08--sigle--la-parenthèse-avant-le-point) | sigle : « 2004. (ci-après DPT) » au lieu de « 2004 (ci-après DPT) » | seq24 | 1 |
 | [P-24, T-06](#p-24-t-06--pas-de-point-final-dans-le-corps-du-texte) | `\fullcite` et `\parencite` dans le texte : point final en trop | seq23b, seq23c | 2 |
+| [T-12](#t-12--textcite--le-nom-dans-lordre-naturel) | `\textcite` : « DUPONT, Jean¹ » au lieu de « Jean Dupont¹ » | seq23e | 1 |
 | [T-06, T-07…](#seq23--citations-dans-le-corps-du-texte-t-06-t-07) | citations dans le texte : *Ibid.*, *Loc. cit.*, point final | seq23 | 1 |
 
 **Attention aux dépendances** : beaucoup de cas ne passeront qu'après **plusieurs** corrections. Désactiver *Idem* (P-03) ne suffit pas pour seq08 : on obtiendra alors *Op. cit.*, mais encore avec des virgules, tant que P-35 n'est pas corrigé. Le [tableau final](#ce-quil-faut-pour-que-chaque-cas-passe) indique, pour chaque cas, toutes les corrections nécessaires.
@@ -200,6 +201,20 @@ seq23c montre un défaut de plus, visible dans le PDF : une **espace avant la pa
 
 ---
 
+## T-12 — `\textcite` : le nom dans l'ordre naturel
+
+**Règle** (`decisions.md`, T-12) : `\textcite` imprime le nom de l'auteur dans la phrase, dans l'ordre naturel et sans petites capitales, suivi de l'appel de note ; la note contient la citation, comme avec `\footcite`.
+
+| Cas | Source | Attendu | Obtenu |
+|---|---|---|---|
+| seq23e | `x \textcite{A2}` | texte : « Jean Dupont¹ » ; note 1 : DUPONT, Jean. *Second livre*. Paris : Seuil. 2002. | texte : « DUPONT, Jean¹ » ; note identique |
+
+La note est déjà conforme ; seul le nom dans la phrase est en cause.
+
+**Où ça se joue** : `sciencespo.cbx` ne définit pas `\textcite`, hérité tel quel de `verbose-trad1`. Le nom y prend le format de la bibliographie (nom inversé, petites capitales).
+
+---
+
 ## seq23 — Citations dans le corps du texte (T-06, T-07…)
 
 Un seul cas, mais qui cumule cinq corrections. Huit `\cite` successifs **dans le texte** : A, A, A2, B, A, A[45], B, A[45].
@@ -228,6 +243,7 @@ Aux lignes 1 et 4, « 100 p. » et « 318 p. » finissent par le point de l'abr�
 | seq24 | T-08 |
 | seq23b | P-24 |
 | seq23c | T-06 |
+| seq23e | T-12 |
 | seq10, 11b, 12, 13, 22, 25a | P-35 |
 | seq08, 09, 14 | P-03 + P-35 |
 | seq11, 25c | P-21 + P-35 |
@@ -240,15 +256,11 @@ Aux lignes 1 et 4, « 100 p. » et « 318 p. » finissent par le point de l'abr�
 **Ordre suggéré pour le styliste** :
 1. P-35 : 6 cas passent, et 12 autres cas en dépendent.
 2. P-03, P-21 : de simples changements de réglage par défaut. Avec P-35, ils font passer 5 cas de plus.
-3. P-19, P-20, T-04, T-08, P-24 : des corrections ciblées.
+3. P-19, P-20, T-04, T-08, P-24, T-12 : des corrections ciblées.
 4. T-05, T-06, T-07 : la logique texte/notes, la plus délicate (réglage des trackers).
 
 Les options `idem` et `loccit` (T-10) ne sont pas encore testées : leurs tests s'écriront quand elles existeront.
 
 ## Cas à décider
 
-Ces cas ne sont pas comparés (ni écart ni conforme) : ils attendent une décision du mainteneur.
-
-| Cas | Question | Rendu actuel |
-|---|---|---|
-| seq23e | Forme de `\textcite{A2}` : le nom est imprimé inversé dans la phrase, avec la citation complète en note. Est-ce voulu ? | texte : « DUPONT, Jean¹ » ; note 1 : DUPONT, Jean. *Second livre*. Paris : Seuil. 2002. |
+Aucun pour le moment. Un cas marqué `\ADECIDER` attend une décision du mainteneur ; il n'est ni comparé ni compté parmi les écarts.

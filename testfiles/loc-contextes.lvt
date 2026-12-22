@@ -39,8 +39,8 @@ x \VERIFIERTEXTE{\parencite{A2}}
 \CAS{seq23d}{autocite A2 dans le texte : note terminée par un point (T-09)}
 x\VERIFIER\autocite{A2}
 
-\CAS{seq23e}{textcite A2 dans le texte}
-\ADECIDER{forme de \textcite : nom inversé dans la phrase (« DUPONT, Jean¹ ») et citation complète en note ?}
+\CAS{seq23e}{textcite A2 dans le texte : nom dans l'ordre naturel, sans petites capitales (T-12)}
+\ECART{T-12}
 x \VERIFIER\VERIFIERTEXTE{\textcite{A2}}
 
 \CAS{seq24}{sigle (shorthand) SH, SH : « (ci-après DPT) » avant le point, puis DPT (T-08)}
