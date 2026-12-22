@@ -14,6 +14,10 @@ x\footcite{A} y\VERIFIER\footcite{A2}
 \ECART{T-16}
 x\VERIFIER\footcite[45]{A}
 
+\CAS{seq06f}{footfullcite A2 : citation complète en note, ponctuation de T-16}
+\ECART{T-16}
+x\VERIFIER\footfullcite{A2}
+
 \CAS{seq07}{GSF1, GSF2 (même auteure, gender=sf) : citation complète}
 \ECART{T-16}
 x\footcite{GSF1} y\VERIFIER\footcite{GSF2}
