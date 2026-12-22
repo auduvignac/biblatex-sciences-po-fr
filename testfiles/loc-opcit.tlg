@@ -5,16 +5,19 @@
 %
 % Forme d'Op. cit. (P-20, P-35) : « DUPONT, Jean. Premier livre. Op. cit. »,
 % points entre les éléments ; titre court (shorttitle) s'il existe ; avec page :
-% « Op. cit., p. 45 ». Toujours imprimé (P-20). Idem désactivé par défaut
+% « Op. cit. p. 45 », sans virgule (T-14). Toujours imprimé (P-20). Idem désactivé par défaut
 % (P-03) ; Loc. cit. désactivé par défaut (P-21) : Op. cit. + page.
-% Point final de note (T-09). Noms en petites capitales (P-16). Citation complète : guide 2026, p. 4
-% (« Paris : Payot. [1927] 2018. »).
+% Point final de note (T-09). Noms en petites capitales (P-16). Citation complète en
+% note : ponctuation de la CSL (T-16), « Paris : Seuil, 2002. », et non celle de
+% la bibliographie (« Paris : Seuil. 2002. »).
 
 == seq06 | A, A2 (même auteur, autre œuvre) : citation complète de A2
-note 2: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002.
+note 2: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil, 2002.
+actuel: note 2: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002.
 
 == seq07 | GSF1, GSF2 (même auteure, gender=sf) : citation complète
-note 2: <sc>Martin</sc>, Claire. <i>Second essai</i>. Paris~: Seuil. 2011.
+note 2: <sc>Martin</sc>, Claire. <i>Second essai</i>. Paris~: Seuil, 2011.
+actuel: note 2: <sc>Martin</sc>, Claire. <i>Second essai</i>. Paris~: Seuil. 2011.
 
 == seq08 | A, A2, A : Op. cit. (Idem désactivé par défaut)
 note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
@@ -31,12 +34,12 @@ actuel: note 3: <sc>Dupont</sc>, Jean, <i>Premier livre</i>, <i>Op. cit.</i>
 == seq10b | A, B, A, A : Ibid. après Op. cit.
 note 4: <i>Ibid.</i>
 
-== seq11 | A[45], B, A[45] : Op. cit., p. 45 (Loc. cit. désactivé par défaut)
-note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>, p.~45.
+== seq11 | A[45], B, A[45] : Op. cit. p. 45 (Loc. cit. désactivé par défaut)
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i> p.~45.
 actuel: note 3: <sc>Dupont</sc>, Jean, <i>Loc. cit.</i>
 
-== seq11b | A, B, A[45] : Op. cit., p. 45
-note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>, p.~45.
+== seq11b | A, B, A[45] : Op. cit. p. 45
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i> p.~45.
 actuel: note 3: <sc>Dupont</sc>, Jean, <i>Premier livre</i>, <i>Op. cit.</i>, p.~45.
 
 == seq12 | A, B, nouvelle page, A : Op. cit.
@@ -61,11 +64,12 @@ actuel: note 3: <sc>Dupont</sc>, Jean, <i>Troisième</i>, <i>Op. cit.</i>
 note 3: <sc>Smith</sc>, John. <i>English book</i>. <i>Op.~cit.</i>
 actuel: note 3: <sc>Smith</sc>, John, <i>English book</i>, <i>Op. cit.</i>
 
-== seq25b | ENG, ENG[5] : Ibid., p. 5
-note 2: <i>Ibid.</i>, p.~5.
+== seq25b | ENG, ENG[5] : Ibid. p. 5
+note 2: <i>Ibid.</i> p.~5.
+actuel: note 2: <i>Ibid.</i>, p.~5.
 
-== seq25c | ENG[5], B, ENG[5] : Op. cit., p. 5
-note 3: <sc>Smith</sc>, John. <i>English book</i>. <i>Op.~cit.</i>, p.~5.
+== seq25c | ENG[5], B, ENG[5] : Op. cit. p. 5
+note 3: <sc>Smith</sc>, John. <i>English book</i>. <i>Op.~cit.</i> p.~5.
 actuel: note 3: <sc>Smith</sc>, John, <i>Loc. cit.</i>
 
 == seq17-opcit | rapport R sans auteur, B, R : tête de la citation, titre, Op. cit. (T-04)
