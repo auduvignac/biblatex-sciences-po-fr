@@ -72,6 +72,16 @@ actuel: texte: <sc>Dupont</sc>, Jean\,<sup>1</sup>\,
 texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil, 2001. p.\,45
 actuel: texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p. P.~45
 
+== seq23g | smartcite A2 dans le texte : citation complète en note (T-16, T-09)
+% \smartcite place la citation en note dans le texte, comme \autocite (seq23d)
+note 1: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil, 2002.
+actuel: note 1: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002.
+
+== seq23h | footnotemark et footcitetext A2 : citation complète en note (T-16, T-09)
+% \footcitetext : texte de la note appelée par \footnotemark
+note 1: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil, 2002.
+actuel: note 1: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002.
+
 == seq24 | sigle (shorthand) SH, SH : « (ci-après DPT) » avant le point, puis DPT (T-08)
 % T-08 : la parenthèse précède le point final ; ensuite le sigle seul, même à
 % la place d'Ibid.

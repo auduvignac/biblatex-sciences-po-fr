@@ -48,6 +48,14 @@ x \VERIFIER\VERIFIERTEXTE{\textcite{A2}}
 \ECART{T-16}
 x \VERIFIERTEXTE{\cite[45]{A}}
 
+\CAS{seq23g}{smartcite A2 dans le texte : citation complète en note (T-16, T-09)}
+\ECART{T-16}
+x\VERIFIER\smartcite{A2}
+
+\CAS{seq23h}{footnotemark et footcitetext A2 : citation complète en note (T-16, T-09)}
+\ECART{T-16}
+x\footnotemark\VERIFIER\footcitetext{A2}
+
 \CAS{seq24}{sigle (shorthand) SH, SH : « (ci-après DPT) » avant le point, puis DPT (T-08)}
 \ECART{T-08, T-16}
 x\VERIFIER\footcite{SH} y\VERIFIER\footcite{SH}
