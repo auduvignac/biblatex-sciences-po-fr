@@ -13,63 +13,63 @@ x\footcite{A} y\VERIFIER\footcite{A2}
 x\footcite{GSF1} y\VERIFIER\footcite{GSF2}
 
 \CAS{seq08}{A, A2, A : Op. cit. (Idem désactivé par défaut)}
-\ECART{P-03, P-35}
+\ECART{P-03, P-35, T-13}
 x\footcite{A} y\footcite{A2} z\VERIFIER\footcite{A}
 
 \CAS{seq09}{GSF1, GSF2, GSF1 (gender=sf) : Op. cit. (Eadem désactivé par défaut)}
-\ECART{P-03, P-35}
+\ECART{P-03, P-35, T-13}
 x\footcite{GSF1} y\footcite{GSF2} z\VERIFIER\footcite{GSF1}
 
 \CAS{seq10}{A, B, A : forme d'Op. cit.}
-\ECART{P-35}
+\ECART{P-35, T-13}
 x\footcite{A} y\footcite{B} z\VERIFIER\footcite{A}
 
 \CAS{seq10b}{A, B, A, A : Ibid. après Op. cit.}
 x\footcite{A} y\footcite{B} z\footcite{A} w\VERIFIER\footcite{A}
 
 \CAS{seq11}{A[45], B, A[45] : Op. cit., p. 45 (Loc. cit. désactivé par défaut)}
-\ECART{P-21, P-35}
+\ECART{P-21, P-35, T-13}
 x\footcite[45]{A} y\footcite{B} z\VERIFIER\footcite[45]{A}
 
 \CAS{seq11b}{A, B, A[45] : Op. cit., p. 45}
-\ECART{P-35}
+\ECART{P-35, T-13}
 x\footcite{A} y\footcite{B} z\VERIFIER\footcite[45]{A}
 
 \CAS{seq12}{A, B, nouvelle page, A : Op. cit.}
-\ECART{P-35}
+\ECART{P-35, T-13}
 x\footcite{A} y\footcite{B}
 \newpage
 z\VERIFIER\footcite{A}
 
 \CAS{seq14}{citation A et B, puis B : Op. cit. (et non Idem)}
-\ECART{P-03, P-35}
+\ECART{P-03, P-35, T-13}
 x\footcite{A,B} y\VERIFIER\footcite{B}
 
 \CAS{seq21}{A, B, A2, B, A : Op. cit. malgré A2 cité entre-temps}
-\ECART{P-20, P-35}
+\ECART{P-20, P-35, T-13}
 x\footcite{A} y\footcite{B} z\footcite{A2} w\footcite{B} v\VERIFIER\footcite{A}
 
 \CAS{seq22}{AST, B, AST : Op. cit. avec le titre court}
-\ECART{P-35}
+\ECART{P-35, T-13}
 x\footcite{AST} y\footcite{B} z\VERIFIER\footcite{AST}
 
 \CAS{seq25a}{ENG (langid=english), B, ENG : Op. cit. à la française (P-08)}
-\ECART{P-35}
+\ECART{P-35, T-13}
 x\footcite{ENG} y\footcite{B} z\VERIFIER\footcite{ENG}
 
 \CAS{seq25b}{ENG, ENG[5] : Ibid., p. 5}
 x\footcite{ENG} y\VERIFIER\footcite[5]{ENG}
 
 \CAS{seq25c}{ENG[5], B, ENG[5] : Op. cit., p. 5}
-\ECART{P-21, P-35}
+\ECART{P-21, P-35, T-13}
 x\footcite[5]{ENG} y\footcite{B} z\VERIFIER\footcite[5]{ENG}
 
 \CAS{seq17-opcit}{rapport R sans auteur, B, R : tête de la citation, titre, Op. cit. (T-04)}
-\ECART{T-04, P-16, P-35}
+\ECART{T-04, P-16, P-35, T-13}
 x\footcite{R} y\footcite{B} z\VERIFIER\footcite{R}
 
 \CAS{seq19}{page web W sans auteur, B, W : tête de la citation, titre, Op. cit. (T-04)}
-\ECART{T-04, P-16, P-35}
+\ECART{T-04, P-16, P-35, T-13}
 x\footcite{W} y\footcite{B} z\VERIFIER\footcite{W}
 
 \end{document}

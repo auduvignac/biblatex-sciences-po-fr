@@ -28,7 +28,7 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
 
 | Cause | Ce qui ne va pas | Cas | Nombre |
 |---|---|---|---|
-| [P-35](#p-35--forme-dop-cit--des-points-pas-des-virgules) | *Op. cit.* : virgules entre les éléments au lieu de points | seq10, 11b, 12, 13, 22, 25a | 6 |
+| [P-35, T-13](#p-35--forme-dop-cit--des-points-pas-des-virgules) | *Op. cit.* : virgules entre les éléments au lieu de points, espace sécable dans la locution | seq10, 11b, 12, 13, 22, 25a | 6 |
 | [P-03](#p-03--idem-doit-être-désactivé-par-défaut) | *Idem* / *Eadem* imprimé au lieu d'*Op. cit.* | seq08, 09, 14 | 3 |
 | [T-05](#t-05--une-citation-dans-le-texte-compte-pour-les-notes) | une citation dans le texte n'est pas « déjà citée » pour les notes | seq15, 15b, 16 | 3 |
 | [P-19](#p-19--forme-dibid) | *Ibid.* : page répétée inutilement ; virgule manquante pour un rapport | seq03, seq17-ibid | 2 |
@@ -48,7 +48,9 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
 
 **Règle** (`decisions.md`, lot 2, d'après la CSL Zotero) : « DUPONT, Jean. *Premier livre*. *Op. cit.* », avec un **point** entre l'auteur, le titre court et *Op. cit.* ; avec une page, « *Op. cit.*, p. 45 ».
 
-**Ce que fait le style** : il sépare les éléments par des **virgules**.
+**T-13** : l'espace de « *Op. cit.* » est **insécable**, comme dans la CSL (`Op.&#160;cit.`) ; la virgule devant la page est un écart voulu à la CSL. Dans la notation du harnais, l'attendu s'écrit `<i>Op.~cit.</i>`. T-13 concerne les 18 cas dont l'attendu contient *Op. cit.*, tous déjà marqués pour P-35 : les deux points se corrigent ensemble.
+
+**Ce que fait le style** : il sépare les éléments par des **virgules**, et l'espace de « Op. cit. » est sécable (`Op\adddotspace cit\adddot`, `tex/sciencespo-common.def`). Les tableaux de ce document ne montrent pas cette espace : elle ne se voit que dans les `.tlg` et le rapport.
 
 | Cas | Séquence | Attendu | Obtenu |
 |---|---|---|---|
@@ -244,18 +246,18 @@ Aux lignes 1 et 4, « 100 p. » et « 318 p. » finissent par le point de l'abr�
 | seq23b | P-24 |
 | seq23c | T-06 |
 | seq23e | T-12 |
-| seq10, 11b, 12, 13, 22, 25a | P-35 |
-| seq08, 09, 14 | P-03 + P-35 |
-| seq11, 25c | P-21 + P-35 |
-| seq21 | P-20 + P-35 |
-| seq17-opcit, seq19 | T-04 (avec P-16 et P-35) |
-| seq15, 16 | T-05 + P-35 |
-| seq15b | T-05 + T-07 + P-35 |
-| seq23 | T-06 + T-07 + P-20 + P-21 + P-35 |
+| seq10, 11b, 12, 13, 22, 25a | P-35 + T-13 |
+| seq08, 09, 14 | P-03 + P-35 + T-13 |
+| seq11, 25c | P-21 + P-35 + T-13 |
+| seq21 | P-20 + P-35 + T-13 |
+| seq17-opcit, seq19 | T-04 (avec P-16, P-35 et T-13) |
+| seq15, 16 | T-05 + P-35 + T-13 |
+| seq15b | T-05 + T-07 + P-35 + T-13 |
+| seq23 | T-06 + T-07 + P-20 + P-21 + P-35 + T-13 |
 
 **Ordre suggéré pour le styliste** :
-1. P-35 : 6 cas passent, et 12 autres cas en dépendent.
-2. P-03, P-21 : de simples changements de réglage par défaut. Avec P-35, ils font passer 5 cas de plus.
+1. P-35 et T-13 (forme d'*Op. cit.*, une seule issue) : 6 cas passent, et 12 autres cas en dépendent.
+2. P-03, P-21 : de simples changements de réglage par défaut. Avec P-35 et T-13, ils font passer 5 cas de plus.
 3. P-19, P-20, T-04, T-08, P-24, T-12 : des corrections ciblées.
 4. T-05, T-06, T-07 : la logique texte/notes, la plus délicate (réglage des trackers).
 

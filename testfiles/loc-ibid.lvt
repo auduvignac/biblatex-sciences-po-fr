@@ -24,7 +24,7 @@ x\footcite{A}
 y\VERIFIER\footcite{A}
 
 \CAS{seq13}{A, note sans citation, A : Op. cit. (T-01)}
-\ECART{P-35}
+\ECART{P-35, T-13}
 x\footcite{A} y\footnote{Note libre.} z\VERIFIER\footcite{A}
 
 \CAS{seq16b}{footfullcite A, puis footcite A : Ibid.}

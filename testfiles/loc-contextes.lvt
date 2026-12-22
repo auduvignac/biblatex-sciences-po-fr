@@ -8,22 +8,22 @@
 \begin{document}
 
 \CAS{seq15}{A dans le texte, puis A en note : Op. cit. (T-05)}
-\ECART{T-05, P-35}
+\ECART{T-05, P-35, T-13}
 x \cite{A} y\VERIFIER\footcite{A}
 
 \CAS{seq15b}{A en note, puis A dans le texte : Op. cit. (T-05, T-07)}
-\ECART{T-05, T-07, P-35}
+\ECART{T-05, T-07, P-35, T-13}
 x\footcite{A} y \VERIFIERTEXTE{\cite{A}}
 
 \CAS{seq15c}{A en note, B dans le texte, A en note : Ibid. (T-05)}
 x\footcite{A} y \cite{B} z\VERIFIER\footcite{A}
 
 \CAS{seq16}{fullcite A dans le texte, puis A en note : Op. cit. (T-05)}
-\ECART{T-05, P-35}
+\ECART{T-05, P-35, T-13}
 x \fullcite{A} y\VERIFIER\footcite{A}
 
 \CAS{seq23}{suite de citations dans le texte : Op. cit., jamais Ibid., sans point final (T-06, T-07)}
-\ECART{T-06, T-07, P-20, P-21, P-35}
+\ECART{T-06, T-07, P-20, P-21, P-35, T-13}
 a \VERIFIERTEXTE{\cite{A}} b \VERIFIERTEXTE{\cite{A}} c \VERIFIERTEXTE{\cite{A2}}
 d \VERIFIERTEXTE{\cite{B}} e \VERIFIERTEXTE{\cite{A}} f \VERIFIERTEXTE{\cite[45]{A}}
 g \VERIFIERTEXTE{\cite{B}} h \VERIFIERTEXTE{\cite[45]{A}}
