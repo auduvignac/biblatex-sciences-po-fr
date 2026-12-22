@@ -9,14 +9,28 @@ marqué comme tel.
 
 | Commande | Effet |
 |---|---|
-| `make check` | tous les tests (`l3build check` dans l'image TeX Live) |
+| `make check` | tous les tests (`l3build check` dans l'image TeX Live) ; les écarts connus font échouer la suite |
+| `make check ECARTS=tolerer` | régressions seules : les écarts connus ne font pas échouer |
 | `make check T=loc-ibid` | un seul test |
-| `SCPO_VERBOSE=1 make check` | affiche aussi les écarts connus et le rendu des cas à décider |
+| `make check SCPO_VERBOSE=1` | affiche aussi les écarts connus et le rendu des cas à décider |
+| `make ctan` | l'archive CTAN ; ses tests préalables tolèrent les écarts connus, pas les régressions |
 
 Sorties dans `build/l3build/test/` : `<test>.xetex.log` (rendu réduit),
 `<test>.xetex.diff` (échecs), `<test>.xetex.rapport` (écarts connus, cas à
-décider). La CI (`.github/workflows/tests.yml`) lance la même commande à chaque
-PR, à chaque push sur `main` et chaque lundi avec la dernière image TeX Live.
+décider).
+
+La CI (`.github/workflows/tests.yml`) tourne à chaque PR, à chaque push sur
+`main` et chaque lundi avec la dernière image TeX Live, en deux jobs
+(décision T-11) :
+
+| Job | Rouge si | Rôle |
+|---|---|---|
+| `conformite` | il reste au moins un écart connu, ou une régression | état d'avancement : on réduit les écarts au fur et à mesure |
+| `non-regression` | un cas conforme change, XPASS, erreur ou incohérence | garde-fou : une PR ne doit jamais le faire passer au rouge |
+
+`main` n'exige aucun statut : on peut fusionner avec `conformite` rouge. Le
+résumé de chaque job compte les écarts restants par point de
+`dev/decisions.md`.
 
 ## Fonctionnement
 
@@ -107,7 +121,7 @@ Règles :
 |---|---|---|
 | conforme | rendu = attendu | succès |
 | échec | rendu ≠ attendu, cas non marqué | **échec** |
-| écart connu | rendu ≠ attendu, cas marqué `\ECART` | succès (listé dans le rapport) |
+| écart connu | rendu ≠ attendu, cas marqué `\ECART` | **échec** par défaut (CI `conformite` rouge) ; toléré avec `SCPO_ECARTS=tolerer` (`non-regression`, `make ctan`) |
 | XPASS | rendu = attendu, cas marqué `\ECART` | **échec** : la marque doit être retirée |
 | à décider | cas marqué `\ADECIDER` | jamais comparé (rendu dans le rapport) |
 | erreur | erreur TeX ou citation indéfinie dans le cas | **échec**, quel que soit le statut (même `\ECART` ou `\ADECIDER`) |
@@ -118,13 +132,14 @@ Règles :
 Le styliste ne modifie jamais `testfiles/`, pas même pour retirer une marque
 (décision du mainteneur, 2026-12-20).
 
-1. Le styliste ouvre sa PR de correction. La CI échoue avec
+1. Le styliste ouvre sa PR de correction. Le job `non-regression` échoue avec
    `XPASS : l'écart P-xx est corrigé ; le testeur doit retirer \ECART{P-xx}`.
 2. Le testeur vérifie que le cas passe pour la bonne raison, puis ajoute
    **dans la même PR** un commit qui retire la marque :
    `[test] [testfiles] remove known-gap mark for P-xx`.
-3. La CI repasse au vert ; la PR contient la correction et la levée de la
-   marque, chacune faite par son rôle.
+3. `non-regression` repasse au vert, et `conformite` compte un écart de
+   moins ; la PR contient la correction et la levée de la marque, chacune
+   faite par son rôle.
 
 ## Tests
 

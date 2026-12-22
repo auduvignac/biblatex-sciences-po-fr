@@ -14,6 +14,11 @@
 -- sécable « \: » (rare : une fine devrait être insécable).
 --
 -- compare : compare le .log réduit au .tlg (écrit à la main) cas par cas.
+-- Variable d'environnement SCPO_ECARTS (décision T-11) :
+--   echec (défaut) : les écarts connus font échouer la suite (CI rouge tant
+--                    qu'il en reste) ;
+--   tolerer        : seuls les régressions, XPASS et erreurs font échouer
+--                    (make ctan, make check ECARTS=tolerer).
 -- Conventions complètes : testfiles/README.md.
 
 local harnais = {}
@@ -278,9 +283,10 @@ local function block(title, lines)
 end
 
 function harnais.compare(difffile, tlgfile, logfile, cleanup, name, engine)
+  local tolerer = os.getenv("SCPO_ECARTS") == "tolerer"
   local got_cases, got_order, got_dups = parse_cases(assert(read_lines(logfile)))
   local exp_cases, exp_order, exp_dups = parse_cases(assert(read_lines(tlgfile)))
-  local report, failures = {}, {}
+  local report, failures, gaps = {}, {}, {}
   local counts = { ok = 0, xfail = 0, adecider = 0, fail = 0 }
 
   local function fail(id, why, exp, got)
@@ -335,8 +341,8 @@ function harnais.compare(difffile, tlgfile, logfile, cleanup, name, engine)
       end
     elseif got.ecart then
       counts.xfail = counts.xfail + 1
-      report[#report + 1] = "  ÉCART CONNU " .. id .. " (" .. got.ecart .. ")\n"
-        .. block("attendu :", exp.lines) .. "\n" .. block("obtenu :", got.lines)
+      gaps[#gaps + 1] = "ÉCART CONNU " .. id .. " (" .. got.ecart .. ")\n"
+        .. block("attendu (.tlg) :", exp.lines) .. "\n" .. block("obtenu :", got.lines)
     else
       fail(id, "rendu différent de l'attendu", exp.lines, got.lines)
     end
@@ -348,25 +354,37 @@ function harnais.compare(difffile, tlgfile, logfile, cleanup, name, engine)
   end
 
   if not cleanup then
-    print(string.format("  %s : %d conformes, %d écarts connus, %d à décider, %d échecs",
-      name, counts.ok, counts.xfail, counts.adecider, counts.fail))
+    print(string.format("  %s : %d conformes, %d écarts connus%s, %d à décider, %d régressions ou erreurs",
+      name, counts.ok, counts.xfail, tolerer and " (tolérés)" or "",
+      counts.adecider, counts.fail))
     if os.getenv("SCPO_VERBOSE") then
+      for _, g in ipairs(gaps) do print("  " .. g) end
       for _, r in ipairs(report) do print(r) end
     end
   end
 
-  -- Écarts connus et cas à décider : <test>.<moteur>.rapport, toujours écrit
+  -- <test>.<moteur>.rapport, toujours écrit : écarts connus et cas à décider
   local rapport = difffile:gsub("%.diff$", "") .. ".rapport"
   local r = assert(io.open(rapport, "w"))
-  r:write(table.concat(report, "\n\n"), "\n")
+  local all = {}
+  for _, g in ipairs(gaps) do all[#all + 1] = "  " .. g end
+  for _, x in ipairs(report) do all[#all + 1] = x end
+  r:write(table.concat(all, "\n\n"), "\n")
   r:close()
 
-  if counts.fail == 0 then
+  -- <test>.<moteur>.diff : régressions et erreurs, puis écarts connus s'ils
+  -- font échouer la suite
+  local echecs = {}
+  for _, x in ipairs(failures) do echecs[#echecs + 1] = x end
+  if not tolerer then
+    for _, g in ipairs(gaps) do echecs[#echecs + 1] = g end
+  end
+  if #echecs == 0 then
     os.remove(difffile)
     return 0
   end
   local f = assert(io.open(difffile, "w"))
-  f:write(table.concat(failures, "\n\n"), "\n")
+  f:write(table.concat(echecs, "\n\n"), "\n")
   f:close()
   return 1
 end

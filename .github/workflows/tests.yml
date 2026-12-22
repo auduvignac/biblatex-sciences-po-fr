@@ -1,6 +1,14 @@
 # Tests de non-régression du style (testfiles/, voir testfiles/README.md).
 # Chaque lundi, la dernière image TeX Live détecte les régressions venues de
 # TeX Live lui-même (biblatex, Biber, babel...) : décision P-32.
+#
+# Deux jobs (décision T-11) :
+#   conformite     : rouge tant qu'il reste un écart connu (\ECART) ; on les
+#                    réduit au fur et à mesure ;
+#   non-regression : rouge seulement si un cas conforme change, si un écart
+#                    est corrigé sans que sa marque soit retirée (XPASS), ou en
+#                    cas d'erreur. C'est le seul qui puisse servir de statut
+#                    obligatoire pour fusionner.
 name: Tests
 
 on:
@@ -16,9 +24,18 @@ permissions:
 
 jobs:
   check:
+    name: ${{ matrix.job }}
     runs-on: ubuntu-latest
     container: texlive/texlive:latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - job: conformite
+            ecarts: echec
+          - job: non-regression
+            ecarts: tolerer
     steps:
       - uses: actions/checkout@v4
 
@@ -31,6 +48,7 @@ jobs:
 
       - name: Tests
         env:
+          SCPO_ECARTS: ${{ matrix.ecarts }}
           SCPO_VERBOSE: "1"
         run: l3build check
 
@@ -38,8 +56,14 @@ jobs:
         if: always()
         run: |
           {
-            echo "## Tests de non-régression"
-            for f in build/l3build/test/*.xetex.diff build/l3build/test/*.xetex.rapport; do
+            echo "## ${{ matrix.job }}"
+            echo
+            echo "Écarts connus restants, par point de dev/decisions.md :"
+            echo '```'
+            grep -h '^  ÉCART CONNU' build/l3build/test/*.xetex.rapport 2>/dev/null \
+              | sed 's/.*(\(.*\))$/\1/' | sort | uniq -c | sort -rn || true
+            echo '```'
+            for f in build/l3build/test/*.xetex.diff; do
               [ -s "$f" ] || continue
               echo "### $(basename "$f")"
               echo '```'
@@ -52,7 +76,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: resultats-tests
+          name: resultats-${{ matrix.job }}
           path: |
             build/l3build/test/*.xetex.log
             build/l3build/test/*.xetex.diff

@@ -11,8 +11,8 @@ La machine hôte a un vieux TeX Live 2022 (biblatex 3.17, Biber 2.17). **Ne lanc
 | `make pdf` | compile le manuel dans `build/biblatex-sciencespo.pdf` |
 | `make demo` | compile avec toute la bibliographie et met à jour `doc/biblatex-sciencespo.pdf` (versionné) |
 | `make versions` | versions de XeTeX, Biber, latexmk dans l'image |
-| `make check` | tests de non-régression (`l3build check`, voir `testfiles/README.md`) ; `make check T=loc-ibid` pour un seul test |
-| `make ctan` | construit le zip CTAN (`l3build ctan`) |
+| `make check` | tests (`l3build check`, voir `testfiles/README.md`) : les écarts connus font échouer ; `make check ECARTS=tolerer` pour les régressions seules, `make check T=loc-ibid` pour un seul test |
+| `make ctan` | construit le zip CTAN (`l3build ctan`, écarts connus tolérés, régressions bloquantes) |
 | `make up` / `make down` | conteneur en attente, pour `docker compose exec latex bash` |
 | `docker compose run --rm latex <commande>` | toute autre commande TeX (par exemple `latexmk` sur un document de test) |
 
