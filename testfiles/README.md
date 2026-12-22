@@ -48,7 +48,7 @@ résumé de chaque job compte les écarts restants par point de
 ### Forme du rendu
 
 ```
-note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>, p.~45.
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i> p.~45.
 ```
 
 | Notation | Sens |
@@ -94,7 +94,7 @@ Le `.tlg` est **écrit à la main** :
 ```
 % commentaire : source de l'attendu (decisions.md, page du guide, CSL)
 == seq10 | A, B, A : forme d'Op. cit.
-note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
 ```
 
 Un écart connu enregistre en plus le rendu fautif d'aujourd'hui, dans des
@@ -105,7 +105,7 @@ par les points de `\ECART` :
 ```
 == seq10 | A, B, A : forme d'Op. cit.
 % P-35 : points, et non virgules
-note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
 actuel: note 3: <sc>Dupont</sc>, Jean, <i>Premier livre</i>, <i>Op. cit.</i>
 ```
 

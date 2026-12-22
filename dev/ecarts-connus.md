@@ -48,7 +48,7 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
 
 ## P-35 — Forme d'*Op. cit.* : des points, pas des virgules
 
-**Règle** (`decisions.md`, lot 2, d'après la CSL Zotero) : « DUPONT, Jean. *Premier livre*. *Op. cit.* », avec un **point** entre l'auteur, le titre court et *Op. cit.* ; avec une page, « *Op. cit.*, p. 45 ».
+**Règle** (`decisions.md`, lot 2, d'après la CSL Zotero) : « DUPONT, Jean. *Premier livre*. *Op. cit.* », avec un **point** entre l'auteur, le titre court et *Op. cit.* ; avec une page, « *Op. cit.* p. 45. », sans virgule (T-14).
 
 **T-14** : avec une page, **pas de virgule**, comme la CSL : « *Op. cit.* p. 45. » (cas seq11b ici ; seq11, seq25c et seq23 cumulent d'autres points).
 
@@ -295,9 +295,9 @@ Aux lignes 1 et 4, la CSL écrit « 100 p » et « 318 p », sans point (T-16) ;
 | seq23 | T-06 + T-07 + P-20 + P-21 + P-35 + T-13 + T-14 + T-16 |
 
 **Ordre suggéré pour le styliste** :
-1. P-35, T-13 et T-14 (forme d'*Op. cit.*, issue #46) : 6 cas passent, et 12 autres cas en dépendent.
+1. P-35, T-13, T-14 et T-15 (forme d'*Op. cit.* et d'*Ibid.*, issue #46) : 9 cas passent, et 12 autres cas en dépendent. T-15 en fait partie parce que la ponctuation devant la page vient du même code (`postnotedelim` dans `scpo:postnote`).
 2. P-03, P-21 : de simples changements de réglage par défaut. Avec la forme d'*Op. cit.*, ils font passer 5 cas de plus.
-3. T-15 (*Ibid.* sans virgule) et T-16 (ponctuation des citations complètes) : 7 cas passent à eux deux.
+3. T-16 (ponctuation des citations complètes) : 3 cas passent, et seq26 avec T-15.
 4. P-19, P-20, T-04, T-08, P-24, T-12 : des corrections ciblées.
 5. T-05, T-06, T-07 : la logique texte/notes, la plus délicate (réglage des trackers).
 
