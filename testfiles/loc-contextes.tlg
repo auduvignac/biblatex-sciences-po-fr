@@ -72,6 +72,12 @@ actuel: texte: <sc>Dupont</sc>, Jean\,<sup>1</sup>\,
 texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil, 2001. p.\,45
 actuel: texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p. P.~45
 
+== seq23i | fullcite A dans le texte : nombre de pages selon T-16, sans point final
+% T-16 : « Paris : Seuil, 2001. 100 p » (le pilote de la bibliographie sert
+% aussi à \fullcite) ; P-24 : pas de point final dans le texte
+texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil, 2001. 100~p
+actuel: texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p.
+
 == seq23g | smartcite A2 dans le texte : citation complète en note (T-16, T-09)
 % \smartcite place la citation en note dans le texte, comme \autocite (seq23d)
 note 1: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil, 2002.

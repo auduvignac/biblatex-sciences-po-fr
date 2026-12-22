@@ -1,6 +1,6 @@
 # Écarts connus du style
 
-*Dernière mise à jour : 2026-12-22, 35 écarts.*
+*Dernière mise à jour : 2026-12-22, 36 écarts.*
 
 Ce document explique les écarts connus que la CI signale (job `conformite` rouge tant qu'il en reste, décision T-11). Il est **tenu à jour par le testeur** : chaque fois qu'il ajoute une marque `\ECART` ou en retire une (protocole de `testfiles/README.md`), il met ce fichier à jour dans le même commit. En cas de désaccord, la suite de tests fait foi : `make check SCPO_VERBOSE=1` et le rapport `build/l3build/test/<test>.xetex.rapport` donnent l'état exact.
 
@@ -33,7 +33,7 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
 | [T-05](#t-05--une-citation-dans-le-texte-compte-pour-les-notes) | une citation dans le texte n'est pas « déjà citée » pour les notes | seq15, 15b, 16 | 3 |
 | [P-19](#p-19--forme-dibid) | *Ibid.* : page répétée inutilement | seq03 | 1 |
 | [T-15](#t-15--ibid-avec-page--pas-de-virgule) | « *Ibid.*, p. 46 » au lieu d'« *Ibid.* p. 46 » | seq04, 04b, 25b, 26 | 4 |
-| [T-16](#t-16--citation-complète--la-ponctuation-de-la-csl) | citation complète : « Seuil. 2002 » au lieu de « Seuil, 2002 », « 100 p. » au lieu de « 100 p » | seq06, 06f, 06p, 07, 23d, 23f, 23g, 23h (et 6 cas qui cumulent d'autres points) | 8 |
+| [T-16](#t-16--citation-complète--la-ponctuation-de-la-csl) | citation complète : « Seuil. 2002 » au lieu de « Seuil, 2002 », « 100 p. » au lieu de « 100 p » | seq06, 06f, 06p, 07, 23d, 23f, 23g, 23h (et 7 cas qui cumulent d'autres points) | 8 |
 | [P-21](#p-21--loc-cit-doit-être-désactivé-par-défaut) | *Loc. cit.* imprimé au lieu d'« *Op. cit.* p. 45 » | seq11, 25c | 2 |
 | [T-04](#t-04--op-cit-dun-rapport-ou-dune-page-web-sans-auteur) | rapport ou page web sans auteur : ni petites capitales ni points | seq17-opcit, seq19 | 2 |
 | [P-20](#p-20--op-cit-toujours-imprimé) | *Op. cit.* omis après une autre œuvre du même auteur | seq21 | 1 |
@@ -150,7 +150,7 @@ seq17-ibid (rapport, « *Ibid.* p. 12. ») est conforme depuis T-15 : le style y
 | Cas | Où | Attendu | Obtenu |
 |---|---|---|---|
 | seq06 | note (A, A2) | DUPONT, Jean. *Second livre*. Paris : Seuil, 2002. | … Paris : Seuil. 2002. |
-| seq06f | note (`\footfullcite{A2}`) | DUPONT, Jean. *Second livre*. Paris : Seuil, 2002. | … Paris : Seuil. 2002. |
+| seq06f | note (`\footfullcite{A}`) | DUPONT, Jean. *Premier livre*. Paris : Seuil, 2001. 100 p. | … Paris : Seuil. 2001. 100 p. |
 | seq06p | note (A[45], première citation) | DUPONT, Jean. *Premier livre*. Paris : Seuil, 2001. p. 45. | … Paris : Seuil. 2001. 100 p. P. 45. |
 | seq07 | note (GSF1, GSF2) | MARTIN, Claire. *Second essai*. Paris : Seuil, 2011. | … Paris : Seuil. 2011. |
 | seq23d | note (`\autocite`) | DUPONT, Jean. *Second livre*. Paris : Seuil, 2002. | … Paris : Seuil. 2002. |
@@ -159,9 +159,11 @@ seq17-ibid (rapport, « *Ibid.* p. 12. ») est conforme depuis T-15 : le style y
 | seq23f | texte (`\cite[45]{A}`) | DUPONT, Jean. *Premier livre*. Paris : Seuil, 2001. p. 45 | … Paris : Seuil. 2001. 100 p. P. 45 |
 | seq26 | note (A ; A ; A[45]) | DUPONT, Jean. *Premier livre*. Paris : Seuil, 2001. 100 p ; *Ibid.* ; *Ibid.* p. 45. | … Paris : Seuil. 2001. 100 p. ; … |
 
-Chaque commande de citation du style est couverte : `\footcite` (seq06, seq06p), `\footfullcite` (seq06f), `\cite` (seq23, seq23f), `\fullcite` (seq23b), `\parencite` (seq23c), `\autocite` (seq23d), `\textcite` (seq23e), `\smartcite` (seq23g), `\footcitetext` (seq23h).
+Chaque commande de citation du style est couverte : `\footcite` (seq06, seq06p), `\footfullcite` (seq06f), `\cite` (seq23, seq23f), `\fullcite` (seq23b, seq23i), `\parencite` (seq23c), `\autocite` (seq23d), `\textcite` (seq23e), `\smartcite` (seq23g), `\footcitetext` (seq23h).
 
-Cumulent T-16 avec d'autres points : seq23 (lignes 1, 3 et 4), seq23b, seq23c, seq23e (la note), seq24.
+Le nombre de pages (« 100 p ») est vérifié sur les deux chemins du style : citations (`\cite`, `\footcite` : seq23, seq26) et pilotes de la bibliographie (`\fullcite`, `\footfullcite` : seq23i, seq06f).
+
+Cumulent T-16 avec d'autres points : seq23 (lignes 1, 3 et 4), seq23b, seq23i, seq23c, seq23e (la note), seq24.
 
 **Où ça se joue** : la citation complète réutilise les pilotes de la bibliographie (`sciencespo.bbx`), par `\usedriver` pour `\fullcite` et `\footfullcite` ; il faut une ponctuation propre aux citations (par exemple selon `\ifcitation`) entre l'éditeur et l'année, et pour le nombre de pages (`pagetotal`).
 
@@ -288,7 +290,7 @@ Aux lignes 1 et 4, la CSL écrit « 100 p » et « 318 p », sans point (T-16) ;
 | seq26 | T-15 + T-16 |
 | seq06, 06f, 06p, 07, 23d, 23f, 23g, 23h | T-16 |
 | seq24 | T-08 + T-16 |
-| seq23b | P-24 + T-16 |
+| seq23b, 23i | P-24 + T-16 |
 | seq23c | T-06 + T-16 |
 | seq23e | T-12 + T-16 |
 | seq10, 12, 13, 22, 25a | P-35 + T-13 |

@@ -22,11 +22,12 @@ actuel: note 2: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002.
 note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil, 2001. p.\,45.
 actuel: note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p. P.~45.
 
-== seq06f | footfullcite A2 : citation complète en note, ponctuation de T-16
-% T-16 : \footfullcite comme \footcite, « Paris : Seuil, 2002. » ; point final
-% de note (T-09, P-24)
-note 1: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil, 2002.
-actuel: note 1: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002.
+== seq06f | footfullcite A : citation complète en note, ponctuation de T-16, nombre de pages compris
+% T-16 : \footfullcite comme \footcite, « Paris : Seuil, 2001. 100 p » ; point
+% final de note (T-09, P-24). A a un nombre de pages : \footfullcite passe par
+% le pilote de la bibliographie, dont le format du nombre de pages est vérifié.
+note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil, 2001. 100~p.
+actuel: note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p.
 
 == seq07 | GSF1, GSF2 (même auteure, gender=sf) : citation complète
 note 2: <sc>Martin</sc>, Claire. <i>Second essai</i>. Paris~: Seuil, 2011.
