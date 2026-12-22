@@ -42,12 +42,14 @@ jobs:
           # build.lua est exécuté : le code d'une PR n'a pas accès au jeton
           persist-credentials: false
 
+      # Diagnostic seulement : ne doit jamais empêcher les tests de tourner
       - name: Versions
+        continue-on-error: true
         run: |
           xelatex --version | head -n 1
           biber --version
-          l3build --version | grep Release
-          grep -m 2 -E 'def.abx@(date|version)' "$(kpsewhich biblatex.sty)"
+          l3build --version | sed -n '/[0-9]\{4\}-[0-9][0-9]-[0-9][0-9]/p'
+          grep -m 2 -E 'def.abx@(date|version)' "$(kpsewhich biblatex.sty)" || true
 
       - name: Tests
         env:

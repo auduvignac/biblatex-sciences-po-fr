@@ -11,7 +11,9 @@
 -- <sc>…</sc> petites capitales, <b>…</b> gras, <sup>…</sup> exposant,
 -- <tt>…</tt> chasse fixe (URL) ;
 -- espace sécable « », insécable « ~ », fine insécable « \, », fine
--- sécable « \: » (rare : une fine devrait être insécable).
+-- sécable « \: » (rare : une fine devrait être insécable). Des espaces
+-- consécutives dont la largeur cumulée dépasse 0,55 em (une espace et demie)
+-- sont rendues doublées (« ␣␣ », « ~~ ») : défaut visible.
 --
 -- compare : compare le .log réduit au .tlg (écrit à la main) cas par cas.
 -- Variable d'environnement SCPO_ECARTS (décision T-11) :
@@ -65,7 +67,7 @@ end
 
 -- Transforme les lignes d'une boîte en une chaîne lisible
 local function render_box(lines)
-  local tokens = {}   -- {kind="text", style=, text=} ou {kind="space", nobreak=, thin=}
+  local tokens = {}   -- {kind="text", style=, text=} ou {kind="space", nobreak=, width=, size=}
   local boxes = {}    -- pile des \hbox ouvertes : {depth=, sup=}
   local nobreak = false
   local size = 10
@@ -76,18 +78,18 @@ local function render_box(lines)
   end
 
   -- Un \kern n'est jamais un point de coupure : insécable par nature. Un
-  -- ressort (\glue) l'est, sauf s'il suit \penalty10000. Deux espaces
-  -- consécutives n'en font qu'une, insécable seulement si les deux le sont.
+  -- ressort (\glue) l'est, sauf s'il suit \penalty10000. Des espaces
+  -- consécutives forment un seul jeton, qui garde leur largeur cumulée et
+  -- n'est insécable que si toutes le sont.
   local function add_space(width, is_kern)
     if width <= 0.01 then return end
-    local thin = width < 0.2 * size
     nobreak = nobreak or is_kern
     local last = tokens[#tokens]
     if last and last.kind == "space" then
       last.nobreak = last.nobreak and nobreak
-      last.thin = last.thin and thin
+      last.width = last.width + width
     else
-      tokens[#tokens + 1] = { kind = "space", nobreak = nobreak, thin = thin }
+      tokens[#tokens + 1] = { kind = "space", nobreak = nobreak, width = width, size = size }
     end
     nobreak = false
   end
@@ -124,8 +126,8 @@ local function render_box(lines)
       local font, text = content:match("^(\\%S+) (.*)$")
       if font then
         local style, sz = font_style(font)
-        if sz then size = sz end
-        if in_sup() then style.sup = true end
+        -- corps de référence des espaces : celui du texte, pas de l'exposant
+        if in_sup() then style.sup = true elseif sz then size = sz end
         text = text:gsub(ZWSP, "")
         if text ~= "" then
           tokens[#tokens + 1] = { kind = "text", style = style, text = text }
@@ -143,10 +145,11 @@ local function render_box(lines)
     else
       local prev, nxt = tokens[i - 1], tokens[i + 1]
       local s
-      if tok.thin then
+      if tok.width < 0.2 * tok.size then
         s = tok.nobreak and "\\," or "\\:"
       else
         s = tok.nobreak and "~" or " "
+        if tok.width > 0.55 * tok.size then s = s .. s end  -- espace doublée
       end
       local key = ""
       if prev and nxt and prev.kind == "text" and nxt.kind == "text"
