@@ -54,6 +54,23 @@ function runtest_tasks(name, run)
   return ""
 end
 
+-- Un .tlg sans .lvt (test supprimé ou renommé) ferait disparaître une
+-- couverture sans bruit : la vérification échoue avant de compiler.
+function checkinit_hook()
+  local orphelins = {}
+  for _, tlg in ipairs(filelist(testfiledir, "*.tlg")) do
+    local nom = tlg:gsub("%.tlg$", "")
+    if not fileexists(testfiledir .. "/" .. nom .. ".lvt") then
+      orphelins[#orphelins + 1] = tlg
+    end
+  end
+  if #orphelins > 0 then
+    print("\n  Référence sans test (.lvt manquant) : " .. table.concat(orphelins, ", ") .. "\n")
+    return 1
+  end
+  return 0
+end
+
 -- Lignes du .log non coupées (URL, titres longs)
 maxprintline  = 9999
 

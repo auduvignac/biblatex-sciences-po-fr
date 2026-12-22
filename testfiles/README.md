@@ -124,7 +124,7 @@ Règles :
 |---|---|---|
 | conforme | rendu = attendu | succès |
 | échec | rendu ≠ attendu, cas non marqué | **échec** |
-| écart connu | rendu ≠ attendu, cas marqué `\ECART` | **échec** par défaut (CI `conformite` rouge) ; toléré avec `SCPO_ECARTS=tolerer` (`non-regression`, `make ctan`) |
+| écart connu | rendu ≠ attendu, cas marqué `\ECART{…}`, qui liste **tous** les points de `decisions.md` nécessaires pour que le cas passe | **échec** par défaut (CI `conformite` rouge) ; toléré avec `SCPO_ECARTS=tolerer` (`non-regression`, `make ctan`) |
 | XPASS | rendu = attendu, cas marqué `\ECART` | **échec** : la marque doit être retirée |
 | à décider | cas marqué `\ADECIDER` | jamais comparé (rendu dans le rapport) |
 | erreur | erreur TeX ou citation indéfinie dans le cas | **échec**, quel que soit le statut (même `\ECART` ou `\ADECIDER`) |

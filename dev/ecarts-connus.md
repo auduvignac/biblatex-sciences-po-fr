@@ -6,7 +6,7 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
 
 ## Comment lire ce document
 
-- Un **écart connu** est un cas de test dont le rendu attendu (écrit d'après `dev/decisions.md`, le guide 2026 ou la CSL) diffère du rendu produit par le style aujourd'hui. Il est marqué `\ECART{…}` dans le test, avec le point de `decisions.md` qui le corrigera.
+- Un **écart connu** est un cas de test dont le rendu attendu (écrit d'après `dev/decisions.md`, le guide 2026 ou la CSL) diffère du rendu produit par le style aujourd'hui. Il est marqué `\ECART{…}` dans le test, avec **tous** les points de `decisions.md` nécessaires pour qu'il passe (par exemple `\ECART{P-03, P-35}`). Le résumé de la CI compte les écarts par point : un même cas y figure sous chacun de ses points.
 - Les **cas** (`seq03`, `seq10`…) renvoient au tableau des séquences de `dev/cartographie/04-locutions-latines.md` § 8. Ils sont rangés dans `testfiles/loc-ibid.lvt`, `loc-opcit.lvt` et `loc-contextes.lvt`.
 - **Œuvres de test** (`testfiles/support/fixtures.bib`) :
 
@@ -244,3 +244,11 @@ Aux lignes 1 et 4, « 100 p. » et « 318 p. » finissent par le point de l'abr�
 4. T-05, T-06, T-07 : la logique texte/notes, la plus délicate (réglage des trackers).
 
 Les options `idem` et `loccit` (T-10) ne sont pas encore testées : leurs tests s'écriront quand elles existeront.
+
+## Cas à décider
+
+Ces cas ne sont pas comparés (ni écart ni conforme) : ils attendent une décision du mainteneur.
+
+| Cas | Question | Rendu actuel |
+|---|---|---|
+| seq23e | Forme de `\textcite{A2}` : le nom est imprimé inversé dans la phrase, avec la citation complète en note. Est-ce voulu ? | texte : « DUPONT, Jean¹ » ; note 1 : DUPONT, Jean. *Second livre*. Paris : Seuil. 2002. |

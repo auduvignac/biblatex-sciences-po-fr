@@ -31,19 +31,25 @@ local ZWSP = "\226\128\139" -- U+200B, ajouté après les petites capitales
 -- Rendu d'une boîte montrée par \showbox
 ------------------------------------------------------------------------------
 
+-- Nœuds sans rendu visible dans la ligne : ignorés
 local IGNORES = {
-  "^\\special", "^\\write", "^\\mark", "^\\insert", "^\\vadjust",
-  "^\\math", "^\\rule", "^\\localpar", "^\\pdfcolorstack", "^\\pdf",
-  "^\\XeTeX", "^\\openout", "^\\closeout", "^\\leaders", "^\\vbox",
-  "^\\discretionary", "^\\glyph", "^\\noad", "^\\setlanguage",
+  "^\\special", "^\\write", "^\\math", "^\\localpar",
+  "^\\pdfcolorstack", "^\\pdf", "^\\XeTeX", "^\\openout",
+  "^\\closeout", "^\\vbox", "^\\discretionary", "^\\setlanguage",
 }
 
-local function ignored(content)
-  for _, p in ipairs(IGNORES) do
+-- Nœuds dont le contenu (lignes plus profondes) n'est pas dans la ligne :
+-- texte d'une note mise dans une boîte (\insert), \mark, \vadjust
+local SKIP_CHILDREN = { "^\\insert", "^\\mark", "^\\vadjust" }
+
+local function matches(content, patterns)
+  for _, p in ipairs(patterns) do
     if content:match(p) then return true end
   end
   return false
 end
+
+local function ignored(content) return matches(content, IGNORES) end
 
 -- Style d'une police NFSS « \TU/lmr/m/it/8 » : ensemble de balises
 local function font_style(font)
@@ -71,6 +77,7 @@ local function render_box(lines)
   local boxes = {}    -- pile des \hbox ouvertes : {depth=, sup=}
   local nobreak = false
   local size = 10
+  local skip_depth = nil  -- contenu d'un \insert, \mark, \vadjust ou \leaders
 
   local function in_sup()
     for _, b in ipairs(boxes) do if b.sup then return true end end
@@ -97,10 +104,27 @@ local function render_box(lines)
   for _, line in ipairs(lines) do
     local dots, content = line:match("^(%.*)(.*)$")
     local depth = #dots
+    if skip_depth and depth > skip_depth then
+      goto continue
+    end
+    skip_depth = nil
     while #boxes > 0 and depth <= boxes[#boxes].depth do
       table.remove(boxes)
     end
-    if content:match("^|") then
+    if matches(content, SKIP_CHILDREN) then
+      skip_depth = depth
+    elseif content:match("^\\[cx]?leaders") then
+      -- points de conduite, filet répété : visibles
+      tokens[#tokens + 1] = { kind = "text", style = {}, text = "<points>" }
+      skip_depth = depth
+    elseif content:match("^\\rule%(") then
+      -- filet visible s'il a une largeur et une hauteur (pas un étai)
+      local h, d, w = content:match("^\\rule%(([%d.*-]+)%+([%d.*-]+)%)x([%d.*-]+)")
+      local function num(x) return tonumber(x) or 1 end  -- « * » : dimension courante
+      if w and num(w) > 0 and num(h) + num(d) > 0 then
+        tokens[#tokens + 1] = { kind = "text", style = {}, text = "<filet>" }
+      end
+    elseif content:match("^|") then
       -- texte de remplacement d'une \discretionary : ignoré
     elseif content:match("^\\hbox%(") then
       local shift = tonumber(content:match(", shifted (%-?[%d.]+)") or "0")
@@ -124,7 +148,11 @@ local function render_box(lines)
       -- nœud sans texte
     else
       local font, text = content:match("^(\\%S+) (.*)$")
-      if font then
+      if not font then
+        -- nœud inconnu : montré tel quel, pour que le test échoue plutôt que
+        -- d'omettre un contenu peut-être visible
+        tokens[#tokens + 1] = { kind = "text", style = {}, text = "<?" .. content .. ">" }
+      else
         local style, sz = font_style(font)
         -- corps de référence des espaces : celui du texte, pas de l'exposant
         if in_sup() then style.sup = true elseif sz then size = sz end
@@ -135,6 +163,7 @@ local function render_box(lines)
         end
       end
     end
+    ::continue::
   end
 
   -- Une espace prend le style de ses voisins s'ils l'ont tous deux
