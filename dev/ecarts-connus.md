@@ -52,7 +52,7 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
 
 **T-14** : avec une page, **pas de virgule**, comme la CSL : « *Op. cit.* p. 45. » (cas seq11b ici ; seq11, seq25c et seq23 cumulent d'autres points).
 
-**T-13** : l'espace de « *Op. cit.* » est **insécable**, comme dans la CSL (`Op.&#160;cit.`) ; la virgule devant la page est un écart voulu à la CSL. Dans la notation du harnais, l'attendu s'écrit `<i>Op.~cit.</i>`. T-13 concerne les 18 cas dont l'attendu contient *Op. cit.*, tous déjà marqués pour P-35 : les deux points se corrigent ensemble.
+**T-13** : l'espace de « *Op. cit.* » est **insécable**, comme dans la CSL (`Op.&#160;cit.`). Dans la notation du harnais, l'attendu s'écrit `<i>Op.~cit.</i>`. T-13 concerne les 18 cas dont l'attendu contient *Op. cit.*, tous déjà marqués pour P-35 : ces points se corrigent ensemble (issue #46).
 
 **Ce que fait le style** : il sépare les éléments par des **virgules**, et l'espace de « Op. cit. » est sécable (`Op\adddotspace cit\adddot`, `tex/sciencespo-common.def`). Les tableaux de ce document ne montrent pas cette espace : elle ne se voit que dans les `.tlg` et le rapport.
 
