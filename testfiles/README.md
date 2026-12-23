@@ -74,9 +74,9 @@ d'italique, numéro d'appel de la note.
 \input{scpo-test}
 \begin{document}
 
-\CAS{seq10}{A, B, A : forme d'Op. cit.}
-\ECART{P-35, T-13}
-x\footcite{A} y\footcite{B} z\VERIFIER\footcite{A}
+\CAS{seq21}{A, B, A2, B, A : Op. cit. malgré A2 cité entre-temps}
+\ECART{P-20}
+x\footcite{A} y\footcite{B} z\footcite{A2} w\footcite{B} v\VERIFIER\footcite{A}
 
 \end{document}
 ```
@@ -93,8 +93,8 @@ Le `.tlg` est **écrit à la main** :
 
 ```
 % commentaire : source de l'attendu (decisions.md, page du guide, CSL)
-== seq10 | A, B, A : forme d'Op. cit.
-note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+== seq21 | A, B, A2, B, A : Op. cit. malgré A2 cité entre-temps
+note 5: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
 ```
 
 Un écart connu enregistre en plus le rendu fautif d'aujourd'hui, dans des
@@ -103,10 +103,10 @@ après avoir vérifié que la différence avec l'attendu est bien le défaut dé
 par les points de `\ECART` :
 
 ```
-== seq10 | A, B, A : forme d'Op. cit.
-% P-35 : points, et non virgules ; T-13 : espace insécable dans « Op. cit. »
-note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
-actuel: note 3: <sc>Dupont</sc>, Jean, <i>Premier livre</i>, <i>Op. cit.</i>
+== seq21 | A, B, A2, B, A : Op. cit. malgré A2 cité entre-temps
+% P-20 : Op. cit. toujours imprimé, même après une autre œuvre du même auteur
+note 5: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+actuel: note 5: <sc>Dupont</sc>, Jean. <i>Premier livre</i>.
 ```
 
 Ainsi, une régression ailleurs dans le rendu d'un cas déjà fautif ne passe pas
@@ -155,8 +155,8 @@ Le styliste ne modifie jamais `testfiles/`, pas même pour retirer une marque
 1. Le styliste ouvre sa PR de correction. Le job `non-regression` échoue :
    - `XPASS` pour chaque cas désormais conforme ;
    - `écart modifié` pour chaque cas encore fautif dont le rendu a changé
-     (une correction qui n'en lève qu'une partie, par exemple P-35 sur un cas
-     `\ECART{P-03, P-35, T-13}`) ;
+     (une correction qui n'en lève qu'une partie : l'issue #46 a corrigé P-35
+     et T-13 sur seq21, alors marqué `\ECART{P-20, P-35, T-13}`) ;
    - échec simple si un cas conforme a régressé : c'est au styliste de
      corriger.
 2. Le testeur vérifie chaque cas : un XPASS doit passer pour la bonne raison,
@@ -176,6 +176,8 @@ Le styliste ne modifie jamais `testfiles/`, pas même pour retirer une marque
 | `loc-ibid` | *Ibid.* : même page, autre page, nouvelle page, rapport, note libre, plusieurs citations dans une note |
 | `loc-opcit` | *Op. cit.* (forme, page, titre court, langue) ; *Idem* et *Loc. cit.* désactivés par défaut |
 | `loc-contextes` | citations dans le texte et leurs liens avec les notes (T-05 à T-07), sigle (T-08) |
+| `loc-loccit` | *Loc. cit.* réactivé par `loccittracker=context` (P-21 avec le titre, T-17) |
 
 Les identifiants `seqNN` renvoient au tableau des séquences de
-`dev/cartographie/04-locutions-latines.md`, § 8.
+`dev/cartographie/04-locutions-latines.md`, § 8. Les autres identifiants
+(`opcit-article`, `loccit-livre`…) décrivent le cas.

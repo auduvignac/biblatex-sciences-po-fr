@@ -1,4 +1,4 @@
-\ProvidesFile{sciencespo.cbx}[2024/12/13 Style de citation français (Sciences Po)]
+\ProvidesFile{sciencespo.cbx}[2026/12/23 v0.2.0 Style de citation français (Sciences Po)]
 
 % Style de base pour les citations (ibid./op. cit.)
 \RequireCitationStyle{verbose-trad1}
@@ -6,6 +6,34 @@
 
 % Locutions latines en italique (conforme au CSL)
 \renewcommand*{\mkibid}[1]{\mkbibemph{#1}}
+
+% Citation répétée (CSL note-french, bloc subsequent, delimiter=". ") :
+% « DUPONT, Jean. Premier livre. Op. cit. » (P-35, T-04). Délimiteur propre
+% aux citations répétées : nametitledelim reste celui de la bibliographie, de
+% \textcite et des pilotes appelés pour une citation complète.
+\DeclareDelimFormat{opcitdelim}{\addperiod\space}
+
+\renewbibmacro*{cite:name}{%
+  \printnames{labelname}%
+  \setunit*{\printdelim{opcitdelim}}}
+
+% Vrai quand la citation qui précède la postnote est une locution (Ibid.,
+% Op. cit.) : la page suit alors sans virgule, « Ibid. p. 46 », « Op. cit.
+% p. 45 » (T-14, T-15). Remis à faux avant chaque entrée, dans le code de
+% boucle des commandes de citation ci-dessous, et après sa lecture dans
+% scpo:postnote (une citation exécutée entre-temps, imbriquée dans un champ,
+% ne doit pas le laisser vrai pour la citation suivante).
+\newbool{scpo@citelocution}
+
+% cite:ibid de verbose-trad1, qui lève en plus scpo@citelocution.
+\renewbibmacro*{cite:ibid}{%
+  \printtext{%
+    \bibhyperlink{cite\csuse{cbx@lastcite@\thefield{entrykey}}}{%
+      \bibstring[\mkibid]{ibidem}}}%
+  \global\booltrue{scpo@citelocution}%
+  \ifboolexpr{ test {\ifloccit} and togl {cbx:ibidpage} }
+    {\global\toggletrue{cbx:loccit}}
+    {}}
 
 % Formatage des titres courts en citations (CSL)
 \DeclareFieldFormat{cbx:opcitlabel}{%
@@ -27,6 +55,7 @@
 \DeclareCiteCommand{\fullcite}
   {\usebibmacro{prenote}}
   {%
+    \global\boolfalse{scpo@citelocution}%
     \iffieldundef{postnote}
       {\boolfalse{scpo@fullcitepostnote}\renewcommand*{\finentrypunct}{\addperiod}}
       {\booltrue{scpo@fullcitepostnote}\renewcommand*{\finentrypunct}{}}%
@@ -39,6 +68,7 @@
 \DeclareCiteCommand{\footfullcite}[\mkbibfootnote]
   {\usebibmacro{prenote}}
   {%
+    \global\boolfalse{scpo@citelocution}%
     \iffieldundef{postnote}
       {\boolfalse{scpo@fullcitepostnote}\renewcommand*{\finentrypunct}{\addperiod}}
       {\booltrue{scpo@fullcitepostnote}\renewcommand*{\finentrypunct}{}}%
@@ -48,19 +78,24 @@
   {\multicitedelim}
   {\usebibmacro{scpo:postnote}\boolfalse{scpo@fullcitepostnote}}
 
-% Postnote adapte uniquement dans les flux de citation du style:
-% pour les rapports avec pagination totale, "NN p. p.XX" (sans virgule).
+% Postnote adapte uniquement dans les flux de citation du style :
+% - après Ibid. ou Op. cit., espace simple, sans virgule (T-14, T-15) ;
+% - pour les rapports avec pagination totale, "NN p. p.XX" (sans virgule) ;
+% - sinon (citation complète, T-16), postnotedelim.
 \newbibmacro*{scpo:postnote}{%
   \iffieldundef{postnote}
     {}
     {%
       \ifboolexpr{
-        test {\ifentrytype{report}}
-        and not test {\iffieldundef{pagetotal}}
+        bool {scpo@citelocution}
+        or
+        ( test {\ifentrytype{report}}
+          and not test {\iffieldundef{pagetotal}} )
       }
         {\setunit{\addspace}}%
         {\setunit{\printdelim{postnotedelim}}}%
-      \printfield{postnote}}}
+      \printfield{postnote}}%
+  \global\boolfalse{scpo@citelocution}}
 
 % Scope: remplace seulement le segment postnote des commandes cite-like.
 \renewbibmacro*{cite:postnote:ibidpage}{%
@@ -69,6 +104,8 @@
     {\usebibmacro{scpo:postnote}}}
 
 % Keep chapter titles visible in loc. cit. output for clarity.
+% Titre séparé de Loc. cit. par un point, comme pour Op. cit. (T-17) :
+% « LECA, Jean. « Les 50 ans de la RFSP ». Loc. cit. »
 \renewbibmacro*{cite:loccit}{%
   \ifboolexpr{
     test{\ifentrytype{incollection}}
@@ -81,7 +118,7 @@
         {}
         {%
           \printtext[bibhyperlink]{\printfield[citetitle]{labeltitle}}%
-          \setunit{\addcomma\space}%
+          \setunit{\printdelim{opcitdelim}}%
         }%
     }
     {}%
@@ -97,6 +134,7 @@
     \iffieldundef{postnote}
       {\boolfalse{scpo@fullcitepostnote}\renewcommand*{\finentrypunct}{\addperiod}}
       {\booltrue{scpo@fullcitepostnote}\renewcommand*{\finentrypunct}{}}%
+   \global\boolfalse{scpo@citelocution}%
    \usebibmacro{citeindex}%
    \usebibmacro{cite}}
   {\multicitedelim}
@@ -108,6 +146,7 @@
     \iffieldundef{postnote}
       {\boolfalse{scpo@fullcitepostnote}\renewcommand*{\finentrypunct}{\addperiod}}
       {\booltrue{scpo@fullcitepostnote}\renewcommand*{\finentrypunct}{}}%
+   \global\boolfalse{scpo@citelocution}%
    \usebibmacro{citeindex}%
    \usebibmacro{cite}}
   {\multicitedelim}
@@ -119,6 +158,7 @@
     \iffieldundef{postnote}
       {\boolfalse{scpo@fullcitepostnote}\renewcommand*{\finentrypunct}{\addperiod}}
       {\booltrue{scpo@fullcitepostnote}\renewcommand*{\finentrypunct}{}}%
+   \global\boolfalse{scpo@citelocution}%
    \usebibmacro{citeindex}%
    \usebibmacro{cite}}
   {\multicitedelim}
@@ -130,6 +170,7 @@
     \iffieldundef{postnote}
       {\boolfalse{scpo@fullcitepostnote}\renewcommand*{\finentrypunct}{\addperiod}}
       {\booltrue{scpo@fullcitepostnote}\renewcommand*{\finentrypunct}{}}%
+   \global\boolfalse{scpo@citelocution}%
    \usebibmacro{citeindex}%
    \usebibmacro{cite}}
   {\multicitedelim}
@@ -141,6 +182,7 @@
     \iffieldundef{postnote}
       {\boolfalse{scpo@fullcitepostnote}\renewcommand*{\finentrypunct}{\addperiod}}
       {\booltrue{scpo@fullcitepostnote}\renewcommand*{\finentrypunct}{}}%
+   \global\boolfalse{scpo@citelocution}%
    \usebibmacro{citeindex}%
    \usebibmacro{cite}}
   {\multicitedelim}
@@ -155,10 +197,10 @@
         \iffieldundef{shorttitle}
           {\printfield[cbx:opcitlabel]{labeltitle}}
           {\printfield[cbx:opcitlabel]{shorttitle}}}%
-      \setunit{\addcomma\space}%
+      \setunit{\printdelim{opcitdelim}}%
       \printtext[bibhyperlink]{\bibstring[\mkibid]{opcit}}%
     }%
-}
+  \global\booltrue{scpo@citelocution}}
 
 % Préfixe commun pour identifier un rapport sans auteur
 \newbibmacro*{cite:report:prefix}{%
@@ -169,14 +211,14 @@
           {\ifnameundef{editor}
              {\iffieldundef{organization}
                 {}
-                {\printfield{organization}\setunit{\addcomma\space}}}
-             {\printnames{editor}\setunit{\addcomma\space}}}
-          {\printnames{author}\setunit{\addcomma\space}}}
+                {\printfield{organization}\setunit{\printdelim{opcitdelim}}}}
+             {\printnames{editor}\setunit{\printdelim{opcitdelim}}}}
+          {\printnames{author}\setunit{\printdelim{opcitdelim}}}}
       {%
         \iffieldundef{shortinstitution}
           {\printlist{institution}}
           {\printfield{shortinstitution}}%
-        \setunit{\addcomma\space}}}}
+        \setunit{\printdelim{opcitdelim}}}}}
 
 % Bloc commun pour op./loc. cit. des rapports sans labelname
 \newbibmacro*{cite:report:opcit}{%
@@ -188,10 +230,11 @@
         \iffieldundef{shorttitle}
           {\printfield[cbx:opcitlabel]{labeltitle}}
           {\printfield[cbx:opcitlabel]{shorttitle}}}%
-      \setunit{\addcomma\space}}%
+      \setunit{\printdelim{opcitdelim}}}%
   \ifloccit
     {\usebibmacro{cite:loccit}}
-    {\printtext[bibhyperlink]{\bibstring[\mkibid]{opcit}}}}
+    {\printtext[bibhyperlink]{\bibstring[\mkibid]{opcit}}%
+     \global\booltrue{scpo@citelocution}}}
 
 % Préfixe commun pour identifier une ressource en ligne sans auteur
 \newbibmacro*{cite:online:prefix}{%
@@ -199,12 +242,12 @@
     {%
       \iffieldundef{organization}
         {}
-        {\printfield{organization}\setunit{\addcomma\space}}}
+        {\printfield{organization}\setunit{\printdelim{opcitdelim}}}}
     {%
       \iffieldundef{shortinstitution}
         {\printlist{institution}}
         {\printfield{shortinstitution}}%
-      \setunit{\addcomma\space}}}
+      \setunit{\printdelim{opcitdelim}}}}
 
 % Bloc commun pour op./loc. cit. des ressources en ligne sans labelname
 \newbibmacro*{cite:online:opcit}{%
@@ -219,8 +262,9 @@
             \iffieldundef{shorttitle}
               {\printfield[cbx:opcitlabel]{labeltitle}}
               {\printfield[cbx:opcitlabel]{shorttitle}}}%
-          \setunit{\addcomma\space}}%
-      \printtext[bibhyperlink]{\bibstring[\mkibid]{opcit}}}}
+          \setunit{\printdelim{opcitdelim}}}%
+      \printtext[bibhyperlink]{\bibstring[\mkibid]{opcit}}%
+      \global\booltrue{scpo@citelocution}}}
 
 % Titre court pour les rapports sans labelname (hors op./loc. cit.)
 \newbibmacro*{cite:report:title}{%

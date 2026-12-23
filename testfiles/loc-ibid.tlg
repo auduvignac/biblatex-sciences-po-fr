@@ -13,15 +13,13 @@ note 2: <i>Ibid.</i>
 == seq03 | A[45], A[45] : Ibid. seul (même page)
 % P-19 : « Ibid. seul si même page »
 note 2: <i>Ibid.</i>
-actuel: note 2: <i>Ibid.</i>, p.~45.
+actuel: note 2: <i>Ibid.</i> p.~45.
 
 == seq04 | A[45], A[46] : Ibid. p. 46
 note 2: <i>Ibid.</i> p.~46.
-actuel: note 2: <i>Ibid.</i>, p.~46.
 
 == seq04b | A, A[46] : Ibid. p. 46
 note 2: <i>Ibid.</i> p.~46.
-actuel: note 2: <i>Ibid.</i>, p.~46.
 
 == seq05 | A, nouvelle page, A : Ibid. (P-06)
 % P-06 : Ibid. reste autorisé sur une nouvelle page
@@ -38,10 +36,17 @@ note 2: <i>Ibid.</i> p.~12.
 == seq13 | A, note sans citation, A : Op. cit. (T-01)
 % T-01 : une note sans citation interrompt Ibid. ; forme d'Op. cit. : P-35
 note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
-actuel: note 3: <sc>Dupont</sc>, Jean, <i>Premier livre</i>, <i>Op. cit.</i>
 
 == seq26 | trois citations de A dans une même note : Ibid. avec majuscule (T-02)
 % T-02 : majuscule partout ; citation complète : ponctuation de la CSL (T-16),
 % « Seuil, 2001. 100 p », point final seulement en fin de note (T-09)
 note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil, 2001. 100~p\,; <i>Ibid.</i>\,; <i>Ibid.</i> p.~45.
-actuel: note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p.\,; <i>Ibid.</i>\,; <i>Ibid.</i>, p.~45.
+actuel: note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p.\,; <i>Ibid.</i>\,; <i>Ibid.</i> p.~45.
+
+== ibid-rapport-court | R2, R2[12] : Ibid. d'un rapport sans nombre de pages (T-15)
+% T-15 : « Ibid. p. 12. » sans nombre de pages, donc hors du cas des rapports
+% de scpo:postnote
+note 2: <i>Ibid.</i> p.~12.
+
+== ibid-multicite | A, puis footcite{A,B} : Ibid. en tête d'une citation multiple
+@adecider

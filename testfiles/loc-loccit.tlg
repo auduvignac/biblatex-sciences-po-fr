@@ -1,0 +1,13 @@
+== loccit-article | L[7], B, L[7] : Loc. cit. après le titre d'un article, séparé par un point (T-17)
+% T-17 : point devant Loc. cit., comme Op. cit.
+note 3: <sc>Leca</sc>, Jean. «~Les 50 ans de la RFSP~». <i>Loc. cit.</i>
+
+== loccit-livre | A[45], B, A[45] : Loc. cit. avec le titre du livre (P-21, T-17)
+% P-21 : l'option réactive Loc. cit. « avec le titre » ; T-17
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Loc. cit.</i>
+actuel: note 3: <sc>Dupont</sc>, Jean. <i>Loc. cit.</i>
+
+== loccit-web | W[3], B, W[3] : Loc. cit. d'une page web sans auteur (T-17, T-04)
+% T-04 : petites capitales (P-16) ; T-17 (point devant Loc. cit., conforme)
+note 3: <sc>Présidence de la République</sc>. «~Entrez dans la boutique~». <i>Loc. cit.</i>
+actuel: note 3: Présidence de la République. «~Entrez dans la boutique~». <i>Loc. cit.</i>

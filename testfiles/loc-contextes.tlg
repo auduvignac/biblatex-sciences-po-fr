@@ -39,10 +39,10 @@ actuel: texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001.
 actuel: texte: <i>Ibid.</i>
 actuel: texte: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002.␣
 actuel: texte: <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa. 1995. 318 p.
-actuel: texte: <sc>Dupont</sc>, Jean, <i>Premier livre</i>
-actuel: texte: <i>Ibid.</i>, p.~45
-actuel: texte: <sc>Fitoussi</sc>, Jean-Paul, <i>Le débat interdit~: monnaie, Europe, pauvreté</i>, <i>Op. cit.</i>
-actuel: texte: <sc>Dupont</sc>, Jean, <i>Loc. cit.</i>
+actuel: texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>
+actuel: texte: <i>Ibid.</i> p.~45
+actuel: texte: <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. <i>Op.~cit.</i>
+actuel: texte: <sc>Dupont</sc>, Jean. <i>Loc. cit.</i>
 
 == seq23b | fullcite A2 dans le texte : sans point final (T-06, P-24)
 % P-24 : \fullcite dans le texte, pas de point final
