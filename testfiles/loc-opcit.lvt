@@ -7,7 +7,6 @@
 \begin{document}
 
 \CAS{seq06}{A, A2 (même auteur, autre œuvre) : citation complète de A2}
-\ECART{T-16}
 x\footcite{A} y\VERIFIER\footcite{A2}
 
 \CAS{seq06fp}{footfullcite A[45] : citation complète avec page en note, sans nombre de pages (T-16)}
@@ -27,7 +26,6 @@ x\VERIFIER\footcite{A}
 x\VERIFIER\footfullcite{A}
 
 \CAS{seq07}{GSF1, GSF2 (même auteure, gender=sf) : citation complète}
-\ECART{T-16}
 x\footcite{GSF1} y\VERIFIER\footcite{GSF2}
 
 \CAS{seq08}{A, A2, A : Op. cit. (Idem désactivé par défaut)}
@@ -107,6 +105,10 @@ x\footcite{Q} y\footcite{B} z\VERIFIER\footcite[50]{Q}
 \CAS{opcit-titre-italique}{LEN, B, LEN[12] : pas de point après un titre en italique qui finit par « ? » (T-18)}
 x\footcite{LEN} y\footcite{B} z\VERIFIER\footcite[12]{LEN}
 
+\CAS{imbrique}{B, puis footcite[45]{N} dont le champ note contient \cite[12]{B} : compile sans erreur (T-23)}
+\HORSPERIMETRE{T-23}
+x\footcite{B} y\VERIFIER\footcite[45]{N}
+
 \CAS{opcit-plage}{A, B, A[45-47] : Op. cit. avec une plage de pages (T-19)}
 \ECART{T-19}
 x\footcite{A} y\footcite{B} z\VERIFIER\footcite[45-47]{A}
@@ -117,5 +119,37 @@ x\footcite{A} y\footcite{B} z\VERIFIER\footcite[chap.~3]{A}
 \CAS{sigle-page}{SH, SH[45] : sigle avec page (T-21)}
 \ECART{T-21}
 x\footcite{SH} y\VERIFIER\footcite[45]{SH}
+
+\CAS{opcit-plage-abregee}{A, B, A[45-7] : plage abrégée développée (T-19)}
+\ECART{T-19}
+x\footcite{A} y\footcite{B} z\VERIFIER\footcite[45-7]{A}
+
+\CAS{sigle-opcit}{SH, B, SH[45] : sigle avec page après une autre œuvre (T-21)}
+\ECART{T-21}
+x\footcite{SH} y\footcite{B} z\VERIFIER\footcite[45]{SH}
+
+\CAS{sigle-meme-page}{SH[45], SH[45] : sigle à la même page dans deux notes successives (T-25)}
+\ECART{T-25}
+x\footcite[45]{SH} y\VERIFIER\footcite[45]{SH}
+
+\CAS{sigle-premiere-page}{SH[45] : première citation d'un ouvrage à sigle, avec page (T-25)}
+\ECART{T-25, T-08}
+x\VERIFIER\footcite[45]{SH}
+
+\CAS{multicite-second}{A, puis footcite{B,A} : A en second dans une citation multiple, Op. cit. (T-22, T-16)}
+\ECART{T-16}
+x\footcite{A} y\VERIFIER\footcite{B,A}
+
+\CAS{rapport-complet-page}{R2[12] : première citation d'un rapport, avec page (T-16)}
+\ECART{T-16, T-04}
+x\VERIFIER\footcite[12]{R2}
+
+\CAS{chapitre-page}{CH[15] : première citation d'un chapitre, avec page (T-16)}
+\ECART{T-16, P-36}
+x\VERIFIER\footcite[15]{CH}
+
+\CAS{fin-note-titre-exclamation}{WN : la note finit sur un titre entre guillemets terminé par « ! » (T-18, T-09)}
+\ECART{T-18, T-04}
+x\VERIFIER\footcite{WN}
 
 \end{document}

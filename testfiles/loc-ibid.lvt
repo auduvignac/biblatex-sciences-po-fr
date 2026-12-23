@@ -43,4 +43,15 @@ x\footcite{R2} y\VERIFIER\footcite[12]{R2}
 \ECART{T-22, T-16}
 x\footcite{A} y\VERIFIER\footcite{A,B}
 
+\CAS{ibid-plage}{A, puis A[45-47] : Ibid. avec une plage de pages (T-19)}
+\ECART{T-19}
+x\footcite{A} y\VERIFIER\footcite[45-47]{A}
+
+\CAS{ibid-chapitre}{A, puis A[chap. 3] : Ibid. avec une indication qui n'est pas une page (T-20)}
+x\footcite{A} y\VERIFIER\footcite[chap.~3]{A}
+
+\CAS{ibid-apres-page}{A[45], puis A sans page : Op. cit., pas Ibid. (T-22)}
+\ECART{T-22}
+x\footcite[45]{A} y\VERIFIER\footcite{A}
+
 \end{document}

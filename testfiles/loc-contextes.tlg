@@ -27,10 +27,10 @@ actuel: note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001
 % A, A, A2, B, A, A[45], B, A[45] ; « 100 p. » et « 318 p. » finissent par
 % le point de l'abréviation, non par un point final. T-07 : pas d'Ibid. dans
 % le texte.
-texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil, 2001. 100~p
+texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100~p.
 texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
-texte: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil, 2002
-texte: <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa, 1995. 318~p
+texte: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002
+texte: <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa. 1995. 318~p.
 texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
 texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i> p.~45
 texte: <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. <i>Op.~cit.</i>
@@ -46,71 +46,69 @@ actuel: texte: <sc>Dupont</sc>, Jean. <i>Loc. cit.</i>
 
 == seq23b | fullcite A2 dans le texte : sans point final (T-06, P-24)
 % P-24 : \fullcite dans le texte, pas de point final
-texte: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil, 2002
+texte: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002
 actuel: texte: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002.␣
 
 == seq23c | parencite A2 dans le texte : sans point final (T-06)
 % T-06 : quelle que soit la commande ; les parenthèses viennent de \parencite
-texte: (<sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil, 2002)
+texte: (<sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002)
 actuel: texte: (<sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002. )
 
 == seq23d | autocite A2 dans le texte : note terminée par un point (T-09)
 % \autocite (comme \smartcite) place la citation en note dans le texte
-note 1: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil, 2002.
-actuel: note 1: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002.
+note 1: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002.
 
 == seq23e | textcite A2 dans le texte : nom dans l'ordre naturel, sans petites capitales (T-12)
 % T-12 : « Jean Dupont¹ » dans la phrase ; la note est celle de \footcite
-note 1: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil, 2002.
+note 1: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002.
 texte: Jean Dupont\,<sup>1</sup>
 actuel: note 1: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002.
 actuel: texte: <sc>Dupont</sc>, Jean\,<sup>1</sup>\,
 
 == seq23f | cite A[45] dans le texte : citation complète avec page, sans point final (T-16, T-06)
-% T-16 : « 2001. p. 45 », espace fine insécable, pas de nombre de pages ;
-% T-06 : pas de point final dans le texte (déjà le cas avec une page : le style
-% n'en ajoute pas après une postnote, voir seq23 ligne 6), d'où la seule marque T-16
-texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil, 2001. p.\,45
+% T-16 : forme du guide, page citée selon la CSL : « 2001. p. 45 » (espace
+% fine insécable), sans nombre de pages ; T-06 : pas de point final dans le
+% texte (déjà le cas avec une page), d'où la seule marque T-16
+texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. p.\,45
 actuel: texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p. P.~45
 
 == seq23i | fullcite A dans le texte : nombre de pages selon T-16, sans point final
-% T-16 : « Paris : Seuil, 2001. 100 p » (le pilote de la bibliographie sert
-% aussi à \fullcite) ; P-24 : pas de point final dans le texte
-texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil, 2001. 100~p
+% T-16 : forme du guide, « Paris : Seuil. 2001. 100 p. » (espace insécable,
+% typographie) ; le point de « p. » est celui de l'abréviation, pas un point
+% final (P-24)
+texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100~p.
 actuel: texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p.
 
 == seq23ip | fullcite A[45] dans le texte : citation complète avec page, sans nombre de pages (T-16)
 % T-16 : comme seq23f (\cite), « 2001. p. 45 », sans point final (T-06)
-texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil, 2001. p.\,45
+texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. p.\,45
 actuel: texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p. P.~45
 
 == seq23g | smartcite A2 dans le texte : citation complète en note (T-16, T-09)
 % \smartcite place la citation en note dans le texte, comme \autocite (seq23d)
-note 1: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil, 2002.
-actuel: note 1: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002.
+note 1: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002.
 
 == seq23h | footnotemark et footcitetext A2 : citation complète en note (T-16, T-09)
 % \footcitetext : texte de la note appelée par \footnotemark
-note 1: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil, 2002.
-actuel: note 1: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002.
+note 1: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002.
 
 == seq23j | footcites A[45] et B : deux citations complètes dans une note (T-16, P-44)
-% T-16 : chaque citation selon la CSL ; séparateur « ; » de la CSL, avec
+% T-16 : chaque citation sous la forme du guide ; séparateur « ; » de la CSL, avec
 % l'espace fine insécable de la typographie française (P-44) ; point final
 % de note (T-09)
-note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil, 2001. p.\,45\,; <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa, 1995. 318~p.
+note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. p.\,45\,; <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa. 1995. 318~p.
 actuel: note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p. P.~45\,; <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa. 1995. 318 p.
 
 == seq23k | cites A et B dans le texte : deux citations complètes, sans point final (T-16, T-06)
-% T-16 : séparateur « ; » de la CSL (fine insécable, P-44) ; pas de point
-% final dans le texte (T-06)
-texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil, 2001. 100~p\,; <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa, 1995. 318~p
+% T-16 : séparateur « ; » de la CSL (fine insécable, P-44) ; forme du guide
+% (« 100 p. », point d'abréviation, pas de point final ajouté : T-06)
+texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100~p.\,; <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa. 1995. 318~p.
 actuel: texte: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p. <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa. 1995. 318 p.
 
 == seq24 | sigle (shorthand) SH, SH : « (ci-après DPT) » avant le point, puis DPT (T-08)
 % T-08 : la parenthèse précède le point final ; ensuite le sigle seul, même à
 % la place d'Ibid.
-note 1: <sc>Dupont</sc>, Jean. <i>Dictionnaire de la politique</i>. Paris~: Seuil, 2004 (ci-après DPT).
+note 1: <sc>Dupont</sc>, Jean. <i>Dictionnaire de la politique</i>. Paris~: Seuil. 2004 (ci-après DPT).
 note 2: DPT.
 actuel: note 1: <sc>Dupont</sc>, Jean. <i>Dictionnaire de la politique</i>. Paris~: Seuil. 2004. (ci-après DPT).
 actuel: note 2: DPT.

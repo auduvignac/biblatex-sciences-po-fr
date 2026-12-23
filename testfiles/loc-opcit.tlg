@@ -8,41 +8,38 @@
 % « Op. cit. p. 45 », sans virgule (T-14). Toujours imprimé (P-20). Idem désactivé par défaut
 % (P-03) ; Loc. cit. désactivé par défaut (P-21) : Op. cit. + page.
 % Point final de note (T-09). Noms en petites capitales (P-16). Citation complète en
-% note : ponctuation de la CSL (T-16), « Paris : Seuil, 2002. », et non celle de
-% la bibliographie (« Paris : Seuil. 2002. »).
+% note : forme de la bibliographie du guide (T-16), « Paris : Seuil. 2002. ».
 
 == seq06 | A, A2 (même auteur, autre œuvre) : citation complète de A2
-note 2: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil, 2002.
-actuel: note 2: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002.
+note 2: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002.
 
 == seq06fp | footfullcite A[45] : citation complète avec page en note, sans nombre de pages (T-16)
 % T-16 : comme seq06p (\footcite), « 2001. p. 45 » ; point final de note (T-09)
-note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil, 2001. p.\,45.
+note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. p.\,45.
 actuel: note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p. P.~45.
 
 == seq06p | A[45] en première citation : citation complète avec page (T-16)
-% T-16 : CSL yearpage, « 2001. p. 45 » (point avant la page, espace fine
-% insécable entre « p. » et le numéro, pas de nombre de pages quand une page
-% est citée) ; point final de note (T-09)
-note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil, 2001. p.\,45.
+% T-16 : forme du guide ; page citée selon la CSL (yearpage) : « 2001. p. 45 »
+% (point avant la page, espace fine insécable entre « p. » et le numéro, pas de
+% nombre de pages quand une page est citée) ; point final de note (T-09)
+note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. p.\,45.
 actuel: note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p. P.~45.
 
 == seq06a | footcite A en première citation : citation complète avec nombre de pages (T-16)
-% T-16 : « Paris : Seuil, 2001. 100 p » (espace insécable, pas de point
-% d'abréviation) ; point final de note (T-09)
-note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil, 2001. 100~p.
+% T-16 : forme du guide, « Paris : Seuil. 2001. 100 p. » (espace insécable,
+% typographie) ; le point final de note (T-09) se confond avec celui de « p. »
+note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100~p.
 actuel: note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p.
 
 == seq06f | footfullcite A : citation complète en note, ponctuation de T-16, nombre de pages compris
-% T-16 : \footfullcite comme \footcite, « Paris : Seuil, 2001. 100 p » ; point
+% T-16 : \footfullcite comme \footcite, « Paris : Seuil. 2001. 100 p. » ; point
 % final de note (T-09, P-24). A a un nombre de pages : \footfullcite passe par
 % le pilote de la bibliographie, dont le format du nombre de pages est vérifié.
-note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil, 2001. 100~p.
+note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100~p.
 actuel: note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p.
 
 == seq07 | GSF1, GSF2 (même auteure, gender=sf) : citation complète
-note 2: <sc>Martin</sc>, Claire. <i>Second essai</i>. Paris~: Seuil, 2011.
-actuel: note 2: <sc>Martin</sc>, Claire. <i>Second essai</i>. Paris~: Seuil. 2011.
+note 2: <sc>Martin</sc>, Claire. <i>Second essai</i>. Paris~: Seuil. 2011.
 
 == seq08 | A, A2, A : Op. cit. (Idem désactivé par défaut)
 note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
@@ -130,6 +127,9 @@ actuel: note 3: <sc>Sibony</sc>, Laura. «~Les réseaux sociaux transforment-ils
 % T-18 : en italique, le « ? » tient lieu de point
 note 3: <sc>Lénine</sc>, Vladimir. <i>Que faire\,? Op.~cit.</i> p.~12.
 
+== imbrique | B, puis footcite[45]{N} dont le champ note contient \cite[12]{B} : compile sans erreur (T-23)
+@hors T-23
+
 == opcit-plage | A, B, A[45-47] : Op. cit. avec une plage de pages (T-19)
 % T-19 : trait d'union insécable U+2011 entre les deux numéros (guide p. 4 et 6)
 note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i> p.~45‑47.
@@ -143,3 +143,51 @@ note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i> chap.~3.
 % T-21 : la page est précédée de « . », visible après un sigle
 note 2: DPT. p.~45.
 actuel: note 2: DPT, p.~45.
+
+== opcit-plage-abregee | A, B, A[45-7] : plage abrégée développée (T-19)
+% T-19 : plage abrégée développée (CSL page-range-format="expanded"), trait d'union insécable
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i> p.~45‑47.
+actuel: note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i> p.~45-7.
+
+== sigle-opcit | SH, B, SH[45] : sigle avec page après une autre œuvre (T-21)
+% T-21 : « . » devant la page après un sigle, par analogie avec Ibid. et Op. cit.
+note 3: DPT. p.~45.
+actuel: note 3: DPT, p.~45.
+
+== sigle-meme-page | SH[45], SH[45] : sigle à la même page dans deux notes successives (T-25)
+% T-25 : à la même page, le sigle et la page sont répétés (pas de « DPT. » seul)
+note 2: DPT. p.~45.
+actuel: note 2: DPT, p.~45.
+
+== sigle-premiere-page | SH[45] : première citation d'un ouvrage à sigle, avec page (T-25)
+% T-25 : la page dans la citation complète (« 2004. p. 45 », T-16), puis
+% « (ci-après DPT) » devant le point final (T-08)
+note 1: <sc>Dupont</sc>, Jean. <i>Dictionnaire de la politique</i>. Paris~: Seuil. 2004. p.\,45 (ci-après DPT).
+actuel: note 1: <sc>Dupont</sc>, Jean. <i>Dictionnaire de la politique</i>. Paris~: Seuil. 2004. (ci-après DPT), p.~45.
+
+== multicite-second | A, puis footcite{B,A} : A en second dans une citation multiple, Op. cit. (T-22, T-16)
+% T-22 : A n'est pas en tête de la citation (B s'interpose) : Op. cit., pas
+% Ibid. (déjà conforme). T-16 : citation complète de B sous la forme du guide ;
+% le séparateur « ; » (fine insécable, P-44) disparaît après « 318 p. », comme
+% dans seq23k
+note 2: <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa. 1995. 318~p.\,; <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+actuel: note 2: <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa. 1995. 318 p. <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+
+== rapport-complet-page | R2[12] : première citation d'un rapport, avec page (T-16)
+% T-16 : rapport, « . » devant la page (CSL l. 217, yearpage) ; T-04 : sigle
+% de l'institution en petites capitales (P-16)
+note 1: <sc>Insee</sc>. <i>Démographie de la France en 2020</i>. Institut national de la statistique et des études économiques. 2021. p.\,12.
+actuel: note 1: Insee. <i>Démographie de la France en 2020</i>. Institut national de la statistique et des études économiques. 2021, p.~12.
+
+== chapitre-page | CH[15] : première citation d'un chapitre, avec page (T-16)
+% T-16 : chapitre, virgule devant la page citée (CSL l. 239-242, guide p. 4 :
+% « Droz. 2017, p. 103‑110 »), qui remplace les pages du chapitre ; P-36 :
+% « (dir.) » de l'exemple du guide (p. 4), qui l'emporte sur le gabarit
+note 1: <sc>Martin</sc>, Claire. «~La démocratie en question~» in Jean <sc>Leca</sc> (dir.). <i>Un livre collectif</i>. Paris~: Seuil. 2010, p.\,15.
+actuel: note 1: <sc>Martin</sc>, Claire. «~La démocratie en question~» in Jean <sc>Leca</sc>. <i>Un livre collectif</i>. Paris~: Seuil. 2010. p.~10-20, p.~15.
+
+== fin-note-titre-exclamation | WN : la note finit sur un titre entre guillemets terminé par « ! » (T-18, T-09)
+% T-18 : point final de note (T-09) après le guillemet fermant, comme dans
+% le guide (p. 7) ; T-04 : institution en petites capitales (P-16)
+note 1: <sc>Présidence de la République</sc>. «~Vive la boutique\,!~».
+actuel: note 1: Présidence de la République. «~Vive la boutique\,!~».

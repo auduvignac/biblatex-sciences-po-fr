@@ -38,9 +38,9 @@ note 2: <i>Ibid.</i> p.~12.
 note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
 
 == seq26 | trois citations de A dans une même note : Ibid. avec majuscule (T-02)
-% T-02 : majuscule partout ; citation complète : ponctuation de la CSL (T-16),
-% « Seuil, 2001. 100 p », point final seulement en fin de note (T-09)
-note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil, 2001. 100~p\,; <i>Ibid.</i>\,; <i>Ibid.</i> p.~45.
+% T-02 : majuscule partout ; citation complète sous la forme du guide (T-16),
+% « Seuil. 2001. 100 p. », espace insécable ; point final de note (T-09)
+note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100~p.\,; <i>Ibid.</i>\,; <i>Ibid.</i> p.~45.
 actuel: note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p.\,; <i>Ibid.</i>\,; <i>Ibid.</i> p.~45.
 
 == ibid-rapport-court | R2, R2[12] : Ibid. d'un rapport sans nombre de pages (T-15)
@@ -50,5 +50,19 @@ note 2: <i>Ibid.</i> p.~12.
 
 == ibid-multicite | A, puis footcite{A,B} : Ibid. en tête d'une citation multiple (T-22)
 % T-22 : Ibid. pour A (position ibid de la CSL) ; T-16 : citation complète de B
-note 2: <i>Ibid.</i>\,; <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa, 1995. 318~p.
+note 2: <i>Ibid.</i>\,; <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa. 1995. 318~p.
 actuel: note 2: <i>Idem</i>, <i>Premier livre</i>\,; <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa. 1995. 318 p.
+
+== ibid-plage | A, puis A[45-47] : Ibid. avec une plage de pages (T-19)
+% T-19 : plage en trait d'union insécable (U+2011), comme le guide (p. 4 et 6) et la locale CSL fr-FR
+note 2: <i>Ibid.</i> p.~45‑47.
+actuel: note 2: <i>Ibid.</i> p.~45-47.
+
+== ibid-chapitre | A, puis A[chap. 3] : Ibid. avec une indication qui n'est pas une page (T-20)
+% T-20 : indication imprimée telle que saisie, sans « p. » ajouté ; point final (T-09)
+note 2: <i>Ibid.</i> chap.~3.
+
+== ibid-apres-page | A[45], puis A sans page : Op. cit., pas Ibid. (T-22)
+% T-22 : pas d'Ibid. sans page après une citation avec page (position de la CSL) : Op. cit.
+note 2: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+actuel: note 2: <i>Ibid.</i>

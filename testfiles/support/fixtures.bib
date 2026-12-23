@@ -146,3 +146,35 @@
   publisher = {Seuil},
   year      = {1966},
 }
+
+% Citation placée dans un champ de l'entrée citée : hors périmètre (T-23),
+% le document doit seulement compiler
+@book{N,
+  author    = {Durand, Paul},
+  title     = {Réponse},
+  note      = {Voir \cite[12]{B}},
+  location  = {Paris},
+  publisher = {Seuil},
+  year      = {2003},
+  pagetotal = {80},
+}
+
+% Chapitre d'ouvrage collectif (page citée : virgule, T-16)
+@incollection{CH,
+  author    = {Martin, Claire},
+  title     = {La démocratie en question},
+  editor    = {Leca, Jean},
+  booktitle = {Un livre collectif},
+  location  = {Paris},
+  publisher = {Seuil},
+  year      = {2010},
+  pages     = {10-20},
+}
+
+% Page web sans date dont le titre finit par « ! » : la note finit sur le titre
+% (T-18, T-09)
+@online{WN,
+  institution  = {{Présidence de la République}},
+  entrysubtype = {website},
+  title        = {Vive la boutique !},
+}
