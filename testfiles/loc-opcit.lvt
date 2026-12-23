@@ -18,6 +18,10 @@ x\VERIFIER\footfullcite[45]{A}
 \ECART{T-16}
 x\VERIFIER\footcite[45]{A}
 
+\CAS{seq06a}{footcite A en première citation : citation complète avec nombre de pages (T-16)}
+\ECART{T-16}
+x\VERIFIER\footcite{A}
+
 \CAS{seq06f}{footfullcite A : citation complète en note, ponctuation de T-16, nombre de pages compris}
 \ECART{T-16}
 x\VERIFIER\footfullcite{A}

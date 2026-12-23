@@ -27,6 +27,12 @@ actuel: note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001
 note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil, 2001. p.\,45.
 actuel: note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p. P.~45.
 
+== seq06a | footcite A en première citation : citation complète avec nombre de pages (T-16)
+% T-16 : « Paris : Seuil, 2001. 100 p » (espace insécable, pas de point
+% d'abréviation) ; point final de note (T-09)
+note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil, 2001. 100~p.
+actuel: note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p.
+
 == seq06f | footfullcite A : citation complète en note, ponctuation de T-16, nombre de pages compris
 % T-16 : \footfullcite comme \footcite, « Paris : Seuil, 2001. 100 p » ; point
 % final de note (T-09, P-24). A a un nombre de pages : \footfullcite passe par

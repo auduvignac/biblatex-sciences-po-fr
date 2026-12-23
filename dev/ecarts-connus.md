@@ -1,6 +1,6 @@
 # Écarts connus du style
 
-*Dernière mise à jour : 2026-12-23, 40 écarts.*
+*Dernière mise à jour : 2026-12-23, 41 écarts.*
 
 Ce document explique les écarts connus que la CI signale (job `conformite` rouge tant qu'il en reste, décision T-11). Il est **tenu à jour par le testeur** : chaque fois qu'il ajoute une marque `\ECART` ou en retire une (protocole de `testfiles/README.md`), il met ce fichier à jour dans le même commit. En cas de désaccord, la suite de tests fait foi : `make check SCPO_VERBOSE=1` et le rapport `build/l3build/test/<test>.xetex.rapport` donnent l'état exact.
 
@@ -33,7 +33,7 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
 | [T-05](#t-05--une-citation-dans-le-texte-compte-pour-les-notes) | une citation dans le texte n'est pas « déjà citée » pour les notes | seq15, 15b, 16 | 3 |
 | [P-19](#p-19--forme-dibid) | *Ibid.* : page répétée inutilement | seq03 | 1 |
 | [T-15](#t-15--ibid-avec-page--pas-de-virgule) | « *Ibid.*, p. 46 » au lieu d'« *Ibid.* p. 46 » | seq04, 04b, 25b, 26 | 4 |
-| [T-16](#t-16--citation-complète--la-ponctuation-de-la-csl) | citation complète : « Seuil. 2002 » au lieu de « Seuil, 2002 », « 100 p. » au lieu de « 100 p » | seq06, 06f, 06fp, 06p, 07, 23d, 23f, 23g, 23h, 23ip, 23j (et 8 cas qui cumulent d'autres points) | 11 |
+| [T-16](#t-16--citation-complète--la-ponctuation-de-la-csl) | citation complète : « Seuil. 2002 » au lieu de « Seuil, 2002 », « 100 p. » au lieu de « 100 p » | seq06, 06a, 06f, 06fp, 06p, 07, 23d, 23f, 23g, 23h, 23ip, 23j (et 8 cas qui cumulent d'autres points) | 12 |
 | [P-21](#p-21--loc-cit-doit-être-désactivé-par-défaut) | *Loc. cit.* imprimé au lieu d'« *Op. cit.* p. 45 » | seq11, 25c | 2 |
 | [T-04](#t-04--op-cit-dun-rapport-ou-dune-page-web-sans-auteur) | rapport ou page web sans auteur : ni petites capitales ni points | seq17-opcit, seq19 | 2 |
 | [P-20](#p-20--op-cit-toujours-imprimé) | *Op. cit.* omis après une autre œuvre du même auteur | seq21 | 1 |
@@ -41,6 +41,8 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
 | [P-24, T-06](#p-24-t-06--pas-de-point-final-dans-le-corps-du-texte) | citations dans le texte (`\fullcite`, `\parencite`, `\cites`) : point final en trop | seq23b, 23c, 23i, 23k (tous avec T-16) | 4 |
 | [T-12](#t-12--textcite--le-nom-dans-lordre-naturel) | `\textcite` : « DUPONT, Jean¹ » au lieu de « Jean Dupont¹ » | seq23e | 1 |
 | [T-06, T-07…](#seq23--citations-dans-le-corps-du-texte-t-06-t-07) | citations dans le texte : *Ibid.*, *Loc. cit.*, point final | seq23 | 1 |
+
+La colonne « Nombre » compte les cas de la colonne « Cas », c'est-à-dire ceux qui relèvent surtout de cette cause ; un cas n'y figure qu'une fois. Le total par point, chaque cas étant compté sous chacun de ses points, est celui du résumé de la CI (par exemple, T-16 : 12 cas listés + 8 cas cumulés = 20).
 
 **Attention aux dépendances** : beaucoup de cas ne passeront qu'après **plusieurs** corrections. Désactiver *Idem* (P-03) ne suffit pas pour seq08 : on obtiendra alors *Op. cit.*, mais encore avec des virgules, tant que P-35 n'est pas corrigé. Le [tableau final](#ce-quil-faut-pour-que-chaque-cas-passe) indique, pour chaque cas, toutes les corrections nécessaires.
 
@@ -150,6 +152,7 @@ seq17-ibid (rapport, « *Ibid.* p. 12. ») est conforme depuis T-15 : le style y
 | Cas | Où | Attendu | Obtenu |
 |---|---|---|---|
 | seq06 | note (A, A2) | DUPONT, Jean. *Second livre*. Paris : Seuil, 2002. | … Paris : Seuil. 2002. |
+| seq06a | note (`\footcite{A}`, première citation) | DUPONT, Jean. *Premier livre*. Paris : Seuil, 2001. 100 p. | … Seuil. 2001. 100 p. |
 | seq06f | note (`\footfullcite{A}`) | DUPONT, Jean. *Premier livre*. Paris : Seuil, 2001. 100 p. | … Paris : Seuil. 2001. 100 p. |
 | seq06fp | note (`\footfullcite[45]{A}`) | DUPONT, Jean. *Premier livre*. Paris : Seuil, 2001. p. 45. | … Seuil. 2001. 100 p. P. 45. |
 | seq06p | note (A[45], première citation) | DUPONT, Jean. *Premier livre*. Paris : Seuil, 2001. p. 45. | … Paris : Seuil. 2001. 100 p. P. 45. |
@@ -163,9 +166,9 @@ seq17-ibid (rapport, « *Ibid.* p. 12. ») est conforme depuis T-15 : le style y
 | seq23f | texte (`\cite[45]{A}`) | DUPONT, Jean. *Premier livre*. Paris : Seuil, 2001. p. 45 | … Paris : Seuil. 2001. 100 p. P. 45 |
 | seq26 | note (A ; A ; A[45]) | DUPONT, Jean. *Premier livre*. Paris : Seuil, 2001. 100 p ; *Ibid.* ; *Ibid.* p. 45. | … Paris : Seuil. 2001. 100 p. ; … |
 
-Chaque commande de citation simple du style est couverte : `\footcite` (seq06, seq06p), `\footfullcite` (seq06f, seq06fp), `\cite` (seq23, seq23f), `\fullcite` (seq23b, seq23i, seq23ip), `\parencite` (seq23c), `\autocite` (seq23d), `\textcite` (seq23e), `\smartcite` (seq23g), `\footcitetext` (seq23h). Les commandes multiples de biblatex (`\cites`, `\parencites`, `\footcites`, `\footcitetexts`, `\smartcites`, `\textcites`) enchaînent ces commandes simples avec le séparateur `\multicitedelim` : seq23j (`\footcites`, en note) et seq23k (`\cites`, dans le texte) vérifient ce séparateur.
+Chaque commande de citation simple du style est couverte : `\footcite` (seq06, seq06a, seq06p), `\footfullcite` (seq06f, seq06fp), `\cite` (seq23, seq23f), `\fullcite` (seq23b, seq23i, seq23ip), `\parencite` (seq23c), `\autocite` (seq23d), `\textcite` (seq23e), `\smartcite` (seq23g), `\footcitetext` (seq23h). Les commandes multiples de biblatex (`\cites`, `\parencites`, `\footcites`, `\footcitetexts`, `\smartcites`, `\textcites`) enchaînent ces commandes simples avec le séparateur `\multicitedelim` : seq23j (`\footcites`, en note) et seq23k (`\cites`, dans le texte) vérifient ce séparateur.
 
-Le nombre de pages (« 100 p ») est vérifié sur les deux chemins du style : citations (`\cite`, `\footcite` : seq23, seq26) et pilotes de la bibliographie (`\fullcite`, `\footfullcite` : seq23i, seq06f). L'omission du nombre de pages quand une page est citée l'est aussi sur les deux chemins : seq06p et seq23f (citations), seq06fp et seq23ip (pilotes).
+Le nombre de pages (« 100 p ») est vérifié sur les deux chemins du style : citations (`\cite` : seq23 ; `\footcite` : seq06a) et pilotes de la bibliographie (`\fullcite`, `\footfullcite` : seq23i, seq06f). L'omission du nombre de pages quand une page est citée l'est aussi sur les deux chemins : seq06p et seq23f (citations), seq06fp et seq23ip (pilotes).
 
 Cumulent T-16 avec d'autres points : seq23 (lignes 1, 3 et 4), seq23b, seq23i, seq23k (T-06 : sans page, le style ajoutera un point final dans le texte une fois « 318 p » corrigé ; avec une page, comme seq23f, il n'en ajoute pas), seq23c, seq23e (la note), seq24.
 
@@ -294,7 +297,7 @@ Aux lignes 1 et 4, la CSL écrit « 100 p » et « 318 p », sans point (T-16) ;
 | seq03 | P-19 (`ibidpage`) |
 | seq04, 04b, 25b | T-15 |
 | seq26 | T-15 + T-16 |
-| seq06, 06f, 06fp, 06p, 07, 23d, 23f, 23g, 23h, 23ip, 23j | T-16 |
+| seq06, 06a, 06f, 06fp, 06p, 07, 23d, 23f, 23g, 23h, 23ip, 23j | T-16 |
 | seq23k | T-06 + T-16 |
 | seq24 | T-08 + T-16 |
 | seq23b, 23i | P-24 + T-16 |
@@ -313,7 +316,7 @@ Aux lignes 1 et 4, la CSL écrit « 100 p » et « 318 p », sans point (T-16) ;
 **Ordre suggéré pour le styliste** :
 1. P-35, T-13, T-14 et T-15 (forme d'*Op. cit.* et d'*Ibid.*, issue #46) : 9 cas passent, et 12 autres cas en dépendent. T-15 en fait partie parce que la ponctuation devant la page vient du même code (`postnotedelim` dans `scpo:postnote`).
 2. P-03, P-21 : de simples changements de réglage par défaut. Avec la forme d'*Op. cit.*, ils font passer 5 cas de plus.
-3. T-16 (ponctuation des citations complètes) : 11 cas passent, et seq26 avec T-15.
+3. T-16 (ponctuation des citations complètes) : 12 cas passent, et seq26 avec T-15.
 4. P-19, P-20, T-04, T-08, P-24, T-12 : des corrections ciblées.
 5. T-05, T-06, T-07 : la logique texte/notes, la plus délicate (réglage des trackers).
 
