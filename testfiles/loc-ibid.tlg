@@ -52,7 +52,7 @@ note 2: <i>Ibid.</i> p.~12.
 == ibid-multicite | A, puis footcite{A,B} : Ibid. en tête d'une citation multiple (T-22)
 % T-22 : Ibid. pour A (position ibid de la CSL) ; T-16 : citation complète de B
 note 2: <i>Ibid.</i>\,; <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa. 1995. 318~p.
-actuel: note 2: <i>Idem</i>, <i>Premier livre</i>\,; <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa. 1995.
+actuel: note 2: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>\,; <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa. 1995.
 
 == ibid-plage | A, puis A[45-47] : Ibid. avec une plage de pages (T-19)
 % T-19 : plage en trait d'union insécable (U+2011), comme le guide (p. 4 et 6) et la locale CSL fr-FR

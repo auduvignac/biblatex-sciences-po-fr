@@ -1,0 +1,17 @@
+% Option du style loccit=true (T-10) : même rendu que loccittracker=context
+% (loc-loccit.lvt), sans réactiver Idem.
+\documentclass{article}
+\def\SCPOoptions{loccit=true}
+\input{scpo-test}
+\begin{document}
+
+\CAS{option-loccit}{A[45], B, A[45] : Loc. cit. avec le titre (T-10, P-21, T-17)}
+x\footcite[45]{A} y\footcite{B} z\VERIFIER\footcite[45]{A}
+
+\CAS{option-loccit-autre-page}{A[45], B, A[46] : Op. cit. si la page change (T-10)}
+x\footcite[45]{A} y\footcite{B} z\VERIFIER\footcite[46]{A}
+
+\CAS{option-loccit-sans-idem}{A, A2, A : Idem reste désactivé (T-10, P-03)}
+x\footcite{A} y\footcite{A2} z\VERIFIER\footcite{A}
+
+\end{document}

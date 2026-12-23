@@ -1,0 +1,19 @@
+% Option du style idem=true (T-10). La forme qui suit Idem n'est pas décidée :
+% les cas affichent le rendu sans le comparer.
+\documentclass{article}
+\def\SCPOoptions{idem=true}
+\input{scpo-test}
+\begin{document}
+
+\CAS{option-idem}{A, A2, A : Idem réactivé (T-10)}
+\ADECIDER{forme avec idem=true : « Idem, Premier livre. » (verbose-trad1) ou « Idem. Premier livre. Op. cit. » ?}
+x\footcite{A} y\footcite{A2} z\VERIFIER\footcite{A}
+
+\CAS{option-idem-feminin}{GSF1, GSF2, GSF1 : Eadem réactivé (T-10, P-04)}
+\ADECIDER{même question que option-idem}
+x\footcite{GSF1} y\footcite{GSF2} z\VERIFIER\footcite{GSF1}
+
+\CAS{option-idem-sans-loccit}{A[45], B, A[45] : Loc. cit. reste désactivé (T-10, P-21)}
+x\footcite[45]{A} y\footcite{B} z\VERIFIER\footcite[45]{A}
+
+\end{document}

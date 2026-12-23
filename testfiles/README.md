@@ -186,6 +186,8 @@ Le styliste ne modifie jamais `testfiles/`, pas même pour retirer une marque
 | `loc-opcit` | *Op. cit.* (forme, page, plage, chapitre, titre court, langue, titres qui finissent par « ? » ou « ! ») ; *Idem* et *Loc. cit.* désactivés par défaut ; sigles avec page (T-21, T-25) ; citation multiple ; citation complète avec page d'un rapport et d'un chapitre (T-16) ; citation dans un champ (hors périmètre, T-23) |
 | `loc-contextes` | citations dans le texte et leurs liens avec les notes (T-05 à T-07), sigle (T-08) |
 | `loc-loccit` | *Loc. cit.* réactivé par `loccittracker=context` (P-21 avec le titre, T-17) |
+| `loc-option-loccit` | option du style `loccit=true` (T-10) : *Loc. cit.* avec le titre, *Idem* toujours désactivé |
+| `loc-option-idem` | option du style `idem=true` (T-10) : *Idem* / *Eadem* (forme à décider), *Loc. cit.* toujours désactivé |
 
 Les identifiants `seqNN` renvoient au tableau des séquences de
 `dev/cartographie/04-locutions-latines.md`, § 8. Les autres identifiants

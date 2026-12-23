@@ -45,11 +45,9 @@ note 2: <sc>Martin</sc>, Claire. <i>Second essai</i>. Paris~: Seuil. 2011.
 
 == seq08 | A, A2, A : Op. cit. (Idem désactivé par défaut)
 note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
-actuel: note 3: <i>Idem</i>, <i>Premier livre</i>.
 
 == seq09 | GSF1, GSF2, GSF1 (gender=sf) : Op. cit. (Eadem désactivé par défaut)
 note 3: <sc>Martin</sc>, Claire. <i>Premier essai</i>. <i>Op.~cit.</i>
-actuel: note 3: <i>Eadem</i>, <i>Premier essai</i>.
 
 == seq10 | A, B, A : forme d'Op. cit.
 note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
@@ -59,7 +57,6 @@ note 4: <i>Ibid.</i>
 
 == seq11 | A[45], B, A[45] : Op. cit. p. 45 (Loc. cit. désactivé par défaut)
 note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i> p.~45.
-actuel: note 3: <sc>Dupont</sc>, Jean. <i>Loc. cit.</i>
 
 == seq11b | A, B, A[45] : Op. cit. p. 45
 note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i> p.~45.
@@ -71,11 +68,9 @@ note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
 % La note précédente cite deux œuvres : pas d'Ibid. (CSL) ; pas de titre court :
 % titre complet.
 note 2: <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. <i>Op.~cit.</i>
-actuel: note 2: <i>Idem</i>, <i>Le débat interdit~: monnaie, Europe, pauvreté</i>.
 
 == seq21 | A, B, A2, B, A : Op. cit. malgré A2 cité entre-temps
 note 5: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
-actuel: note 5: <sc>Dupont</sc>, Jean. <i>Premier livre</i>.
 
 == seq22 | AST, B, AST : Op. cit. avec le titre court
 note 3: <sc>Dupont</sc>, Jean. <i>Troisième</i>. <i>Op.~cit.</i>
@@ -88,7 +83,6 @@ note 2: <i>Ibid.</i> p.~5.
 
 == seq25c | ENG[5], B, ENG[5] : Op. cit. p. 5
 note 3: <sc>Smith</sc>, John. <i>English book</i>. <i>Op.~cit.</i> p.~5.
-actuel: note 3: <sc>Smith</sc>, John. <i>Loc. cit.</i>
 
 == seq17-opcit | rapport R sans auteur, B, R : tête de la citation, titre, Op. cit. (T-04)
 % T-04 : élément de tête de la citation complète (sigle shortinstitution),
@@ -104,7 +98,6 @@ actuel: note 3: Présidence de la République. «~Entrez dans la boutique~». <i
 == opcit-article | L[7], B, L[7] : Op. cit. d'un article, titre entre guillemets (P-21)
 % P-21 : Op. cit. et la page, pas Loc. cit. ; titre entre guillemets (CSL l. 408)
 note 3: <sc>Leca</sc>, Jean. «~Les 50 ans de la RFSP~». <i>Op.~cit.</i> p.~7.
-actuel: note 3: <sc>Leca</sc>, Jean. «~Les 50 ans de la RFSP~». <i>Loc. cit.</i>
 
 == opcit-multipage | A, B, footcites[45]{A}[12]{B} : deux Op. cit. avec page dans une note (T-14)
 % T-14 : pas de virgule devant la page ; « ; » avec espace fine insécable (P-44)
@@ -198,3 +191,8 @@ actuel: note 1: Présidence de la République. «~Vive la boutique\,!~».
 == pages-repli | AP : nombre de pages saisi en texte dans pages, imprimé tel quel (T-30)
 % T-30 : `pages` en repli, imprimé tel que saisi (espace sécable de la saisie)
 note 1: <sc>Bernard</sc>, Anne. <i>Livre ancien</i>. Paris~: Seuil. 1990. 250 p.
+
+== opcit-anonyme | ANO, B, ANO[3] : Op. cit. d'un livre sans auteur (P-20)
+% P-20 : Op. cit. pour toute œuvre déjà citée ; sans auteur, le titre ouvre la
+% citation (CSL l. 401-412 : l'auteur absent ne laisse pas de trace)
+note 3: <i>Livre anonyme</i>. <i>Op.~cit.</i> p.~3.

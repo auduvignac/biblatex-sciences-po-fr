@@ -1,0 +1,10 @@
+% Attendu écrit à la main : dev/decisions.md, T-10, P-21, T-17, P-03.
+
+== option-loccit | A[45], B, A[45] : Loc. cit. avec le titre (T-10, P-21, T-17)
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Loc. cit.</i>
+
+== option-loccit-autre-page | A[45], B, A[46] : Op. cit. si la page change (T-10)
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i> p.~46.
+
+== option-loccit-sans-idem | A, A2, A : Idem reste désactivé (T-10, P-03)
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>

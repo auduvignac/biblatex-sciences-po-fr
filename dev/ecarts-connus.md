@@ -1,6 +1,6 @@
 # Écarts connus du style
 
-*Dernière mise à jour : 2026-12-23, 46 écarts, 1 cas hors périmètre.*
+*Dernière mise à jour : 2026-12-23, 38 écarts, 2 cas à décider, 1 cas hors périmètre.*
 
 Ce document explique les écarts connus que la CI signale (job `conformite` rouge tant qu'il en reste, décision T-11). Il est **tenu à jour par le testeur** : chaque fois qu'il ajoute une marque `\ECART` ou en retire une (protocole de `testfiles/README.md`), il met ce fichier à jour dans le même commit. En cas de désaccord, la suite de tests fait foi : `make check SCPO_VERBOSE=1` et le rapport `build/l3build/test/<test>.xetex.rapport` donnent l'état exact.
 
@@ -38,29 +38,28 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
 
 | Cause | Ce qui ne va pas | Cas | Nombre |
 |---|---|---|---|
-| [P-03](#p-03--idem-doit-être-désactivé-par-défaut) | *Idem* / *Eadem* imprimé au lieu d'*Op. cit.* | seq08, 09, 14 (seq08 et 09 avec P-20) | 3 |
 | [T-05](#t-05--une-citation-dans-le-texte-compte-pour-les-notes) | une citation dans le texte n'est pas « déjà citée » pour les notes | seq15, 15b, 16 | 3 |
 | [P-19](#p-19--forme-dibid) | *Ibid.* : page répétée inutilement | seq03 | 1 |
 | [T-16](#t-16--citation-complète--la-forme-du-guide) | citation complète avec page : « 2001., p. 45 » au lieu de « 2001. p. 45 » ; page d'un rapport ou d'un chapitre | seq06fp, 06p, 23f, 23ip, 23j (avec T-30), rapport-complet-page (avec T-04, P-16), chapitre-page (avec T-28) | 7 |
 | [T-30](#t-30--nombre-de-pages-dun-livre) | nombre de pages d'un livre (`pagetotal`) non imprimé | seq06a, 06f, 23i, 23k (ces deux-là avec T-06), 26 (avec P-44), multicite-second | 6 |
-| [P-21](#p-21--loc-cit-doit-être-désactivé-par-défaut) | *Loc. cit.* imprimé au lieu d'« *Op. cit.* p. 45 » ; réactivé, sans le titre d'un livre | seq11, 25c, opcit-article, loccit-livre | 4 |
 | [T-04](#t-04--op-cit-dun-rapport-ou-dune-page-web-sans-auteur) | rapport ou page web sans auteur : pas de petites capitales | seq17-opcit, seq19, opcit-rapport-court, loccit-web, fin-note-titre-exclamation | 5 |
 | [T-18](#t-18--titre-qui-finit-par----ou---) | point absent après un titre entre guillemets qui finit par « ? » ou « ! » (issue #50) | opcit-titre-question, opcit-titre-exclamation (avec T-04) | 2 |
 | [T-19](#t-19--plages-de-pages) | plage de pages : trait d'union simple, plage abrégée non développée | opcit-plage, opcit-plage-abregee, ibid-plage | 3 |
 | [T-08, T-21, T-25](#t-08-t-21-t-25--sigles) | sigle : « 2004. (ci-après DPT) », « DPT, p. 45 » au lieu de « DPT. p. 45 », page mal placée en première citation | seq24, sigle-page, sigle-opcit, sigle-meme-page, sigle-premiere-page | 5 |
 | [T-22](#t-22--ibid-selon-la-position-de-la-csl) | *Ibid.* absent en tête d'une citation multiple, présent après une citation avec page | ibid-multicite (avec T-30), ibid-apres-page | 2 |
-| [P-20](#p-20--op-cit-toujours-imprimé) | *Op. cit.* omis après une autre œuvre du même auteur | seq21 | 1 |
 | [P-24, T-06](#p-24-t-06--pas-de-point-final-dans-le-corps-du-texte) | citations dans le texte (`\fullcite`, `\parencite`) : point final et espace en trop | seq23b, 23c | 2 |
 | [T-12](#t-12--textcite--le-nom-dans-lordre-naturel) | `\textcite` : « DUPONT, Jean¹ » au lieu de « Jean Dupont¹ » | seq23e | 1 |
-| [T-06, T-07…](#seq23--citations-dans-le-corps-du-texte-t-06-t-07) | citations dans le texte : *Ibid.*, *Loc. cit.*, point final | seq23 | 1 |
+| [T-06, T-07…](#seq23--citations-dans-le-corps-du-texte-t-06-t-07) | citations dans le texte : *Ibid.*, point final, nombre de pages | seq23 | 1 |
 
-La colonne « Nombre » compte les cas de la colonne « Cas », c'est-à-dire ceux qui relèvent surtout de cette cause ; un cas n'y figure qu'une fois. Le total par point, chaque cas étant compté sous chacun de ses points, est celui du résumé de la CI (par exemple, T-30 : 6 cas listés + seq23j, seq23 et ibid-multicite = 9 ; P-20 : seq21 + seq08, seq09 et seq23 = 4).
+La colonne « Nombre » compte les cas de la colonne « Cas », c'est-à-dire ceux qui relèvent surtout de cette cause ; un cas n'y figure qu'une fois. Le total par point, chaque cas étant compté sous chacun de ses points, est celui du résumé de la CI (par exemple, T-30 : 6 cas listés + seq23j, seq23 et ibid-multicite = 9).
 
-**Attention aux dépendances** : beaucoup de cas ne passeront qu'après **plusieurs** corrections. seq15b ne passera qu'avec T-05 **et** T-07, seq23 qu'avec cinq corrections. Le [tableau final](#ce-quil-faut-pour-que-chaque-cas-passe) indique, pour chaque cas, toutes les corrections nécessaires.
+**Attention aux dépendances** : beaucoup de cas ne passeront qu'après **plusieurs** corrections. seq15b ne passera qu'avec T-05 **et** T-07, seq23 qu'avec trois corrections. Le [tableau final](#ce-quil-faut-pour-que-chaque-cas-passe) indique, pour chaque cas, toutes les corrections nécessaires.
 
 ---
 
-## Corrigés : P-35, T-13, T-14, T-15 (issue #46), T-17 ; forme de T-16
+## Corrigés : P-03, P-20, P-21 (issue #52), P-35, T-13, T-14, T-15 (issue #46), T-17 ; forme de T-16
+
+**P-03, P-20, P-21** (issue #52) : *Idem* et *Loc. cit.* sont désactivés par défaut, et *Op. cit.* s'imprime pour toute œuvre déjà citée, même après une autre œuvre du même auteur. Sont devenus conformes : seq08, seq09, seq14 (P-03), seq21 (P-20), seq11, seq25c, opcit-article et loccit-livre (P-21). Dans le style : options `idem` et `loccit` (T-10), qui règlent `idemtracker` et `loccittracker` ; bibmacro `cite` sans le test `\ifopcit` ; titre toujours imprimé dans `cite:loccit`. L'option `loccit=true` est vérifiée par `loc-option-loccit`, `idem=true` par `loc-option-idem` (forme à décider), un livre sans auteur par opcit-anonyme.
 
 **T-16 révisée** (2026-12-23) : la citation complète en note reprend la forme de la bibliographie du guide (« Paris : Seuil. 2001. 100 p. »), et non plus la ponctuation du bloc `citation` de la CSL (« Paris : Seuil, 2001. 100 p »). Le style l'imprimait déjà : seq06, seq07, seq23d, seq23g et seq23h sont devenus conformes ; seq23b, 23c, 23e et seq24 ne relèvent plus de T-16. Il reste à T-16 la page citée (section T-16).
 
@@ -74,26 +73,6 @@ Dans le style : le délimiteur `opcitdelim` (`\addperiod\space`) sépare les él
 **T-17** (relecture de la PR #49) : *Loc. cit.*, quand il est actif, est séparé du titre par un point, comme *Op. cit.* : « LECA, Jean. « Les 50 ans de la RFSP ». *Loc. cit.* » (loccit-article conforme ; loccit-web ne demande plus que T-04).
 
 **Réserve** : après un titre entre guillemets qui finit par « ? » ou « ! », le point disparaît encore devant *Op. cit.* (voir [T-18](#t-18--titre-qui-finit-par----ou---), issue #50).
-
----
-
-## P-03 — *Idem* doit être désactivé par défaut
-
-**Règle** (`decisions.md`, lot 2) : *Idem* est désactivé par défaut ; le rendu est celui de Zotero, *Op. cit.* Une option du style (`idem=true`, T-10) le réactivera.
-
-**Ce que fait le style** : *Idem* est actif (hérité de `verbose-trad1`). Quand on revient à une œuvre après une autre œuvre **du même auteur**, il imprime « *Idem* » (ou « *Eadem* » si `gender = sf`) au lieu du nom.
-
-| Cas | Séquence | Attendu | Obtenu |
-|---|---|---|---|
-| seq08 | A, A2, A | DUPONT, Jean. *Premier livre*. *Op. cit.* | *Idem*, *Premier livre*. |
-| seq09 | GSF1, GSF2, GSF1 | MARTIN, Claire. *Premier essai*. *Op. cit.* | *Eadem*, *Premier essai*. |
-| seq14 | une note citant A et B, puis B | FITOUSSI, Jean-Paul. *Le débat interdit : monnaie, Europe, pauvreté*. *Op. cit.* | *Idem*, *Le débat interdit : monnaie, Europe, pauvreté*. |
-
-seq14 montre un défaut supplémentaire de l'*Idem* actuel : il désigne ici **la même œuvre** que la note précédente (B), ce qui n'a pas de sens. Dans seq14, le titre complet est attendu, car B n'a pas de titre court.
-
-**Où ça se joue** : le réglage `idemtracker`, que `verbose-trad1` met à `constrict` ; il faut `false` par défaut, puis l'option `idem` (T-10).
-
-**Pour que ces cas passent** : seq14 demande P-03 seul ; seq08 et seq09 demandent P-03 **et** P-20. Dans ces deux cas, une autre œuvre du même auteur (A2, GSF2) est citée entre-temps : une fois *Idem* désactivé, le style imprime le nom et le titre sans *Op. cit.* (simulé avec `idemtracker=false` lors de la relecture de la PR #49). La forme d'*Op. cit.* qu'ils attendent est déjà conforme (seq10).
 
 ---
 
@@ -126,7 +105,7 @@ Le cas voisin **seq15c** (A en note, B dans le texte, A en note → « *Ibid.* �
 | seq03 | A[45], A[45] | *Ibid.* | *Ibid.* p. 45. | la page est répétée alors qu'elle n'a pas changé |
 
 **Où ça se joue** :
-- seq03 : l'option `ibidpage` de `verbose-trad1` (`false` par défaut) ; elle doit valoir `true`. Le manuel la passe, mais les tests chargent le style sans option.
+- seq03 : l'option `ibidpage` de `verbose-trad1` compare les pages par `\ifloccit` ; elle n'a plus d'effet depuis que *Loc. cit.* est désactivé par défaut (P-21, issue #52), sauf avec `loccit=true`. Le style doit comparer les pages sans dépendre de `loccittracker`.
 
 seq17-ibid (rapport, « *Ibid.* p. 12. ») est conforme depuis T-15 : le style y omettait déjà la virgule, par la bibmacro `scpo:postnote`, qui met une espace simple avant la page d'un rapport ayant un nombre de pages.
 
@@ -172,34 +151,6 @@ Cumulent T-30 avec d'autres points : seq23 (lignes 1 et 4), seq23j, ibid-multici
 **Où ça se joue** : le pilote `book` de `sciencespo.bbx` n'imprime pas `pagetotal` (seul le format `[report]` existe) ; il imprime `pages` brut.
 ---
 
-## P-21 — *Loc. cit.* doit être désactivé par défaut
-
-**Règle** (`decisions.md`, lot 2) : *Loc. cit.* est désactivé par défaut ; le rendu est celui de Zotero, « *Op. cit.* » suivi de la page. Une option (`loccit=true`, T-10) le réactivera, avec le titre.
-
-**Ce que fait le style** : *Loc. cit.* est actif. Quand on revient à une œuvre **à la même page** après une autre source, il imprime « *Loc. cit.* » à la place du titre et de la page.
-
-| Cas | Séquence | Attendu | Obtenu |
-|---|---|---|---|
-| seq11 | A[45], B, A[45] | DUPONT, Jean. *Premier livre*. *Op. cit.* p. 45. | DUPONT, Jean. *Loc. cit.* |
-| seq25c | ENG[5], B, ENG[5] | SMITH, John. *English book*. *Op. cit.* p. 5. | SMITH, John. *Loc. cit.* |
-| opcit-article | L[7], B, L[7] (article) | LECA, Jean. « Les 50 ans de la RFSP ». *Op. cit.* p. 7. | LECA, Jean. « Les 50 ans de la RFSP ». *Loc. cit.* |
-
-Le titre **et** la page disparaissent : le lecteur ne sait plus de quel ouvrage de Dupont il s'agit.
-
-**Où ça se joue** : le réglage `loccittracker`, hérité à `context` de `verbose-trad1` ; il faut `false` par défaut, puis l'option `loccit` (T-10).
-
-**Pour que ces cas passent** : P-21 seul.
-
-**Avec l'option** (`loc-loccit.lvt`, chargé avec `loccittracker=context`, que T-10 garde utilisable) : P-21 veut *Loc. cit.* « avec le titre ». Le style l'imprime pour un article, mais pas pour un livre :
-
-| Cas | Séquence | Attendu | Obtenu |
-|---|---|---|---|
-| loccit-livre | A[45], B, A[45] | DUPONT, Jean. *Premier livre*. *Loc. cit.* | DUPONT, Jean. *Loc. cit.* |
-
-**Où ça se joue** : la bibmacro `cite:loccit` de `sciencespo.cbx` n'imprime le titre que pour `article`, `incollection`, `thesis` et `online`.
-
----
-
 ## T-04 — *Op. cit.* d'un rapport ou d'une page web sans auteur
 
 **Règle** (`decisions.md`, lot 7) : comme pour un auteur, on reprend l'élément qui ouvre la citation complète (le sigle `shortinstitution` s'il existe), en petites capitales (P-16), puis le titre court et *Op. cit.*, séparés par des points (P-35).
@@ -215,22 +166,6 @@ Le titre **et** la page disparaissent : le lecteur ne sait plus de quel ouvrage 
 Il reste un défaut : l'institution n'est pas en petites capitales. Les points entre les éléments sont corrigés (P-35). Le titre est déjà bien formé (italique pour le rapport, guillemets pour la page web).
 
 **Où ça se joue** : les bibmacros `cite:report:prefix`, `cite:report:opcit` et leurs équivalents `online` dans `sciencespo.cbx`.
-
----
-
-## P-20 — *Op. cit.* toujours imprimé
-
-**Règle** (`decisions.md`, lot 2) : *Op. cit.* est **toujours** imprimé, même si une autre œuvre du même auteur a été citée entre-temps (comme la CSL).
-
-| Cas | Séquence | Attendu | Obtenu |
-|---|---|---|---|
-| seq21 | A, B, A2, B, A | DUPONT, Jean. *Premier livre*. *Op. cit.* | DUPONT, Jean. *Premier livre*. |
-
-Le style imprime le nom et le titre, mais **pas** *Op. cit.* : biblatex ne retient, pour chaque auteur, que la **dernière** œuvre citée (ici A2), et considère donc que A n'est plus « op. cit. ».
-
-**Où ça se joue** : la bibmacro `cite` de `verbose-trad1` (branche `\ifopcit` fausse → `cite:title`) ; le style doit imprimer *Op. cit.* dès que l'œuvre a déjà été citée.
-
-**Pour que ce cas passe** : P-20 seul. seq08 et seq09 en dépendent aussi (section P-03).
 
 ---
 
@@ -287,7 +222,7 @@ La forme d'une indication qui n'est pas une page (T-20 : « *Op. cit.* chap. 3. 
 
 | Cas | Séquence | Attendu | Obtenu |
 |---|---|---|---|
-| ibid-multicite | A, puis `\footcite{A,B}` | *Ibid.* ; FITOUSSI, Jean-Paul. *Le débat interdit…* Paris : Arléa. 1995. 318 p. | *Idem*, *Premier livre* ; … 1995. (et T-30) |
+| ibid-multicite | A, puis `\footcite{A,B}` | *Ibid.* ; FITOUSSI, Jean-Paul. *Le débat interdit…* Paris : Arléa. 1995. 318 p. | DUPONT, Jean. *Premier livre*. *Op. cit.* ; … 1995. (et T-30) |
 | ibid-apres-page | A[45], puis A | DUPONT, Jean. *Premier livre*. *Op. cit.* | *Ibid.* |
 
 A en second dans une citation multiple (multicite-second) donne déjà *Op. cit.*
@@ -329,7 +264,7 @@ La note est déjà conforme ; seul le nom dans la phrase est en cause.
 
 ## seq23 — Citations dans le corps du texte (T-06, T-07…)
 
-Un seul cas, mais qui cumule cinq points. Huit `\cite` successifs **dans le texte** : A, A, A2, B, A, A[45], B, A[45].
+Un seul cas, mais qui cumule trois points. Huit `\cite` successifs **dans le texte** : A, A, A2, B, A, A[45], B, A[45].
 
 | # | Citation | Attendu | Obtenu | Règle en cause |
 |---|---|---|---|---|
@@ -337,10 +272,10 @@ Un seul cas, mais qui cumule cinq points. Huit `\cite` successifs **dans le text
 | 2 | A | DUPONT, Jean. *Premier livre*. *Op. cit.* | *Ibid.* | T-07 : pas d'*Ibid.* dans le texte |
 | 3 | A2 | … Paris : Seuil. 2002 | … Paris : Seuil. 2002.␣ | T-06 : pas de point final dans le texte, ni d'espace finale |
 | 4 | B | … Paris : Arléa. 1995. 318 p. | … 1995.␣ | T-30 |
-| 5 | A | DUPONT, Jean. *Premier livre*. *Op. cit.* | DUPONT, Jean. *Premier livre* | P-20 (*Op. cit.* omis après A2) |
+| 5 | A | DUPONT, Jean. *Premier livre*. *Op. cit.* | (identique) | conforme (P-20, issue #52) |
 | 6 | A[45] | DUPONT, Jean. *Premier livre*. *Op. cit.* p. 45 | *Ibid.* p. 45 | T-07 |
 | 7 | B | FITOUSSI, Jean-Paul. *Le débat interdit…*. *Op. cit.* | (identique) | conforme |
-| 8 | A[45] | DUPONT, Jean. *Premier livre*. *Op. cit.* p. 45 | DUPONT, Jean. *Loc. cit.* | P-21 |
+| 8 | A[45] | DUPONT, Jean. *Premier livre*. *Op. cit.* p. 45 | (identique) | conforme (P-21, issue #52) |
 
 Aux lignes 1 et 4, le point de « 100 p. » et « 318 p. » est celui de l'abréviation, pas un point final ; le nombre de pages manque (T-30).
 
@@ -350,7 +285,7 @@ Aux lignes 1 et 4, le point de « 100 p. » et « 318 p. » est celui de l'abré
 
 | Cas | Corrections nécessaires |
 |---|---|
-| seq03 | P-19 (`ibidpage`) |
+| seq03 | P-19 (comparaison des pages) |
 | seq06fp, 06p, 23f, 23ip | T-16 |
 | seq23j | T-16 + T-30 |
 | seq06a, 06f, multicite-second | T-30 |
@@ -364,10 +299,6 @@ Aux lignes 1 et 4, le point de « 100 p. » et « 318 p. » est celui de l'abré
 | seq23b | P-24 |
 | seq23c | T-06 |
 | seq23e | T-12 |
-| seq14 | P-03 |
-| seq08, 09 | P-03 + P-20 |
-| seq11, 25c, opcit-article, loccit-livre | P-21 |
-| seq21 | P-20 |
 | seq17-opcit, seq19, opcit-rapport-court, loccit-web, fin-note-titre-exclamation | T-04 (avec P-16) |
 | opcit-titre-question | T-18 |
 | opcit-titre-exclamation | T-18 + T-04 (avec P-16) |
@@ -376,15 +307,14 @@ Aux lignes 1 et 4, le point de « 100 p. » et « 318 p. » est celui de l'abré
 | ibid-apres-page | T-22 |
 | seq15, 16 | T-05 |
 | seq15b | T-05 + T-07 |
-| seq23 | T-06 + T-07 + P-20 + P-21 + T-30 |
+| seq23 | T-06 + T-07 + T-30 |
 
 **Ordre suggéré pour le styliste** :
-1. P-03, P-21 : de simples changements de réglage par défaut ; ils font passer 4 cas (seq14, seq11, seq25c, opcit-article). seq08 et seq09 demandent aussi P-20, et loccit-livre le titre dans `cite:loccit`.
-2. T-30 (`pagetotal` des livres) puis T-16 (page citée selon le type) : 7 cas passent (seq06a, 06f, multicite-second, seq06fp, 06p, 23f, 23ip), 13 avec leurs points associés.
-3. P-19, P-20, T-04, P-44, T-08, T-21, T-25, P-24, T-12, T-18 (issue #50), T-19, T-22 : des corrections ciblées.
-4. T-05, T-06, T-07 : la logique texte/notes, la plus délicate (réglage des trackers).
+1. T-30 (`pagetotal` des livres) puis T-16 (page citée selon le type) : 7 cas passent (seq06a, 06f, multicite-second, seq06fp, 06p, 23f, 23ip), 13 avec leurs points associés.
+2. P-19, T-04, P-44, T-08, T-21, T-25, P-24, T-12, T-18 (issue #50), T-19, T-22 : des corrections ciblées.
+3. T-05, T-06, T-07 : la logique texte/notes, la plus délicate (réglage des trackers).
 
-Les options `idem` et `loccit` (T-10) ne sont pas encore testées : leurs tests s'écriront quand elles existeront. *Loc. cit.* l'est déjà par le réglage de biblatex `loccittracker=context` (`loc-loccit.lvt`).
+L'option `loccit` (T-10) est testée par `loc-option-loccit`, et le réglage natif `loccittracker=context` par `loc-loccit`.
 
 ## Cas hors périmètre
 
@@ -394,4 +324,9 @@ Les options `idem` et `loccit` (T-10) ne sont pas encore testées : leurs tests 
 
 ## Cas à décider
 
-Aucun pour le moment. Un cas marqué `\ADECIDER` attend une décision du mainteneur ; il n'est ni comparé ni compté parmi les écarts. Les cinq cas venus des relectures de la PR #49 ont été tranchés le 2026-12-23 (T-19 à T-23) : opcit-plage, opcit-chapitre, sigle-page et ibid-multicite sont devenus des cas comparés ; le cas imbrique (citation placée dans un champ de l'entrée citée) est hors périmètre (T-23) et vérifie seulement que le document compile.
+| Cas | Question | Rendu actuel |
+|---|---|---|
+| option-idem | avec `idem=true`, « *Idem*, *Premier livre*. » ou « *Idem*. *Premier livre*. *Op. cit.* » ? | *Idem*, *Premier livre*. |
+| option-idem-feminin | même question | *Eadem*, *Premier essai*. |
+
+Un cas marqué `\ADECIDER` attend une décision du mainteneur ; il n'est ni comparé ni compté parmi les écarts. Les cinq cas venus des relectures de la PR #49 ont été tranchés le 2026-12-23 (T-19 à T-23) : opcit-plage, opcit-chapitre, sigle-page et ibid-multicite sont devenus des cas comparés ; le cas imbrique (citation placée dans un champ de l'entrée citée) est hors périmètre (T-23) et vérifie seulement que le document compile.
