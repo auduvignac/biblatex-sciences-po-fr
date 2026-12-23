@@ -4,6 +4,22 @@
 \RequireCitationStyle{verbose-trad1}
 \input{sciencespo-common.def}
 
+% Idem (Eadem...) et Loc. cit. : absents de la CSL, désactivés par défaut
+% (P-03, P-21). Les options idem et loccit (T-10) les réactivent avec les
+% réglages de verbose-trad1 ; idemtracker et loccittracker de biblatex restent
+% utilisables pour un réglage plus fin (la dernière option donnée l'emporte).
+\DeclareBibliographyOption[boolean]{idem}[true]{%
+  \ifstrequal{#1}{true}
+    {\ExecuteBibliographyOptions{idemtracker=constrict}}
+    {\ExecuteBibliographyOptions{idemtracker=false}}}
+
+\DeclareBibliographyOption[boolean]{loccit}[true]{%
+  \ifstrequal{#1}{true}
+    {\ExecuteBibliographyOptions{loccittracker=context}}
+    {\ExecuteBibliographyOptions{loccittracker=false}}}
+
+\ExecuteBibliographyOptions{idem=false,loccit=false}
+
 % Locutions latines en italique (conforme au CSL)
 \renewcommand*{\mkibid}[1]{\mkbibemph{#1}}
 
@@ -24,6 +40,31 @@
 % scpo:postnote (une citation exécutée entre-temps, imbriquée dans un champ,
 % ne doit pas le laisser vrai pour la citation suivante).
 \newbool{scpo@citelocution}
+
+% cite de verbose-trad1, sans le test \ifopcit : biblatex ne retient que la
+% dernière œuvre citée de chaque auteur, alors qu'Op. cit. s'imprime pour toute
+% œuvre déjà citée (P-20). Le titre, toujours imprimé, lève l'ambiguïté.
+\renewbibmacro*{cite}{%
+  \usebibmacro{cite:citepages}%
+  \global\togglefalse{cbx:loccit}%
+  \bibhypertarget{cite\the\value{instcount}}{%
+    \ifciteseen
+      {\iffieldundef{shorthand}
+         {\ifciteibid
+            {\usebibmacro{cite:ibid}}
+            {\ifboolexpr{ test {\ifciteidem} and not bool {cbx:noidem} }
+               {\usebibmacro{cite:idem}%
+                \usebibmacro{cite:title}}
+               {\ifnameundef{labelname}
+                  {\usebibmacro{cite:title}}
+                  {\usebibmacro{cite:name}%
+                   \ifloccit
+                     {\usebibmacro{cite:loccit}}
+                     {\usebibmacro{cite:opcit}}}}}%
+          \usebibmacro{cite:save}}
+         {\usebibmacro{cite:shorthand}}}
+      {\usebibmacro{cite:full}%
+       \usebibmacro{cite:save}}}}
 
 % cite:ibid de verbose-trad1, qui lève en plus scpo@citelocution.
 \renewbibmacro*{cite:ibid}{%
@@ -103,25 +144,15 @@
     {}
     {\usebibmacro{scpo:postnote}}}
 
-% Keep chapter titles visible in loc. cit. output for clarity.
-% Titre séparé de Loc. cit. par un point, comme pour Op. cit. (T-17) :
+% Loc. cit. (option loccit) toujours précédé du titre (P-21), séparé par un
+% point, comme pour Op. cit. (T-17) :
 % « LECA, Jean. « Les 50 ans de la RFSP ». Loc. cit. »
 \renewbibmacro*{cite:loccit}{%
-  \ifboolexpr{
-    test{\ifentrytype{incollection}}
-    or test{\ifentrytype{article}}
-    or test{\ifentrytype{thesis}}
-    or test{\ifentrytype{online}}
-  }
+  \iffieldundef{labeltitle}
+    {}
     {%
-      \iffieldundef{labeltitle}
-        {}
-        {%
-          \printtext[bibhyperlink]{\printfield[citetitle]{labeltitle}}%
-          \setunit{\printdelim{opcitdelim}}%
-        }%
-    }
-    {}%
+      \printtext[bibhyperlink]{\printfield[citetitle]{labeltitle}}%
+      \setunit{\printdelim{opcitdelim}}}%
   \printtext{%
     \bibhyperlink{cite\csuse{cbx@lastcite@\thefield{entrykey}}}{%
       \bibstring[\mkibid]{loccit}}}%
@@ -223,18 +254,9 @@
 % Bloc commun pour op./loc. cit. des rapports sans labelname
 \newbibmacro*{cite:report:opcit}{%
   \usebibmacro{cite:report:prefix}%
-  \ifboolexpr{ test{\iffieldundef{shorttitle}} and test{\iffieldundef{labeltitle}} }
-    {}
-    {%
-      \printtext[bibhyperlink]{%
-        \iffieldundef{shorttitle}
-          {\printfield[cbx:opcitlabel]{labeltitle}}
-          {\printfield[cbx:opcitlabel]{shorttitle}}}%
-      \setunit{\printdelim{opcitdelim}}}%
   \ifloccit
     {\usebibmacro{cite:loccit}}
-    {\printtext[bibhyperlink]{\bibstring[\mkibid]{opcit}}%
-     \global\booltrue{scpo@citelocution}}}
+    {\usebibmacro{cite:opcit}}}
 
 % Préfixe commun pour identifier une ressource en ligne sans auteur
 \newbibmacro*{cite:online:prefix}{%
@@ -285,13 +307,16 @@
       \usebibmacro{cite:online:prefix}%
       \printtext[bibhyperlink]{\printfield[citetitle]{labeltitle}}}}
 
-% Pour les entrées sans labelname, gestion dédiée pour report/online
+% Pour les entrées sans labelname, gestion dédiée pour report/online ; les
+% autres (livre anonyme) commencent par le titre, suivi d'Op. cit. (P-20).
 \newbibmacro*{cite:title:nolabelname}{%
   \ifboolexpr{ test{\ifentrytype{report}} }
     {\usebibmacro{cite:title:nolabelname:report}}
     {\ifboolexpr{ test{\ifentrytype{online}} }
        {\usebibmacro{cite:title:nolabelname:online}}
-       {\printtext[bibhyperlink]{\printfield[citetitle]{labeltitle}}}}}
+       {\ifloccit
+          {\usebibmacro{cite:loccit}}
+          {\usebibmacro{cite:opcit}}}}}
 
 \renewbibmacro*{cite:title}{%
   \ifnameundef{labelname}
