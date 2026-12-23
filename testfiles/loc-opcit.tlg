@@ -155,7 +155,8 @@ note 3: DPT. p.~45.
 actuel: note 3: DPT, p.~45.
 
 == sigle-meme-page | SH[45], SH[45] : sigle à la même page dans deux notes successives (T-25)
-% T-25 : à la même page, le sigle et la page sont répétés (pas de « DPT. » seul)
+% T-25 : à la même page, le sigle et la page sont répétés (pas de « DPT. » seul),
+% déjà le cas ; T-21 : « . » devant la page, et non la virgule du rendu actuel
 note 2: DPT. p.~45.
 actuel: note 2: DPT, p.~45.
 
@@ -168,26 +169,26 @@ actuel: note 1: <sc>Dupont</sc>, Jean. <i>Dictionnaire de la politique</i>. Pari
 == multicite-second | A, puis footcite{B,A} : A en second dans une citation multiple, Op. cit. (T-22, T-16)
 % T-22 : A n'est pas en tête de la citation (B s'interpose) : Op. cit., pas
 % Ibid. (déjà conforme). T-16 : citation complète de B sous la forme du guide ;
-% le séparateur « ; » (fine insécable, P-44) disparaît après « 318 p. », comme
-% dans seq23k
+% séparateur « ; » (fine insécable, P-44) attendu ; dans le rendu actuel, il
+% disparaît après « 318 p. », comme dans seq23k
 note 2: <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa. 1995. 318~p.\,; <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
 actuel: note 2: <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa. 1995. 318 p. <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
 
 == rapport-complet-page | R2[12] : première citation d'un rapport, avec page (T-16)
-% T-16 : rapport, « . » devant la page (CSL l. 217, yearpage) ; T-04 : sigle
-% de l'institution en petites capitales (P-16)
+% T-16 : rapport, « . » devant la page (CSL l. 217, yearpage) ; T-04, P-16 :
+% sigle de l'institution en petites capitales
 note 1: <sc>Insee</sc>. <i>Démographie de la France en 2020</i>. Institut national de la statistique et des études économiques. 2021. p.\,12.
 actuel: note 1: Insee. <i>Démographie de la France en 2020</i>. Institut national de la statistique et des études économiques. 2021, p.~12.
 
 == chapitre-page | CH[15] : première citation d'un chapitre, avec page (T-16)
 % T-16 : chapitre, virgule devant la page citée (CSL l. 239-242, guide p. 4 :
-% « Droz. 2017, p. 103‑110 »), qui remplace les pages du chapitre ; P-36 :
-% « (dir.) » de l'exemple du guide (p. 4), qui l'emporte sur le gabarit
+% « Droz. 2017, p. 103‑110 »), qui remplace les pages du chapitre ; T-28 :
+% « (dir.) » des exemples du guide (p. 4), contenu qui l'emporte sur le gabarit
 note 1: <sc>Martin</sc>, Claire. «~La démocratie en question~» in Jean <sc>Leca</sc> (dir.). <i>Un livre collectif</i>. Paris~: Seuil. 2010, p.\,15.
 actuel: note 1: <sc>Martin</sc>, Claire. «~La démocratie en question~» in Jean <sc>Leca</sc>. <i>Un livre collectif</i>. Paris~: Seuil. 2010. p.~10-20, p.~15.
 
 == fin-note-titre-exclamation | WN : la note finit sur un titre entre guillemets terminé par « ! » (T-18, T-09)
 % T-18 : point final de note (T-09) après le guillemet fermant, comme dans
-% le guide (p. 7) ; T-04 : institution en petites capitales (P-16)
+% le guide (p. 7), déjà imprimé ; T-04, P-16 : institution en petites capitales
 note 1: <sc>Présidence de la République</sc>. «~Vive la boutique\,!~».
 actuel: note 1: Présidence de la République. «~Vive la boutique\,!~».

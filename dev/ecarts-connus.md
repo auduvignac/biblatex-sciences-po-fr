@@ -27,7 +27,7 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
   | WX | page web de la Présidence de la République : « Entrez dans la (toute nouvelle) boutique de l'Élysée ! » |
   | SH | DUPONT, Jean. *Dictionnaire de la politique*. Paris : Seuil. 2004, sigle `shorthand = DPT` |
   | LEN | LÉNINE, Vladimir. *Que faire ?* Paris : Seuil. 1966. (titre en italique qui finit par « ? ») |
-  | CH | MARTIN, Claire. « La démocratie en question » in Jean LECA (dir.). *Un livre collectif*. Paris : Seuil. 2010. p. 10‑20. (chapitre) |
+  | CH | MARTIN, Claire. « La démocratie en question » in Jean LECA (dir.). *Un livre collectif*. Paris : Seuil. 2010, p. 10‑20. (chapitre ; virgule devant les pages, T-28) |
   | WN | page web de la Présidence de la République, sans date : « Vive la boutique ! » |
   | N | DURAND, Paul. *Réponse*, dont le champ `note` contient `\cite[12]{B}` (hors périmètre, T-23) |
 
@@ -40,10 +40,10 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
 | [P-03](#p-03--idem-doit-être-désactivé-par-défaut) | *Idem* / *Eadem* imprimé au lieu d'*Op. cit.* | seq08, 09, 14 (seq08 et 09 avec P-20) | 3 |
 | [T-05](#t-05--une-citation-dans-le-texte-compte-pour-les-notes) | une citation dans le texte n'est pas « déjà citée » pour les notes | seq15, 15b, 16 | 3 |
 | [P-19](#p-19--forme-dibid) | *Ibid.* : page répétée inutilement | seq03 | 1 |
-| [T-16](#t-16--citation-complète--la-forme-du-guide) | citation complète : « 100 p. » sans espace insécable ; avec une page, « 100 p. P. 45 » au lieu de « p. 45 » ; « ; » perdu après « p. » ; page d'un rapport ou d'un chapitre | seq06a, 06f, 06fp, 06p, 23f, 23i, 23ip, 23j, 23k, 26, multicite-second, rapport-complet-page (avec T-04), chapitre-page (avec P-36) | 13 |
+| [T-16](#t-16--citation-complète--la-forme-du-guide) | citation complète : « 100 p. » sans espace insécable ; avec une page, « 100 p. P. 45 » au lieu de « p. 45 » ; « ; » perdu après « p. » ; page d'un rapport ou d'un chapitre | seq06a, 06f, 06fp, 06p, 23f, 23i, 23ip, 23j, 23k, 26, multicite-second, rapport-complet-page (avec T-04, P-16), chapitre-page (avec T-28) | 13 |
 | [P-21](#p-21--loc-cit-doit-être-désactivé-par-défaut) | *Loc. cit.* imprimé au lieu d'« *Op. cit.* p. 45 » ; réactivé, sans le titre d'un livre | seq11, 25c, opcit-article, loccit-livre | 4 |
-| [T-04](#t-04--op-cit-dun-rapport-ou-dune-page-web-sans-auteur) | rapport ou page web sans auteur : pas de petites capitales | seq17-opcit, seq19, opcit-rapport-court, loccit-web | 4 |
-| [T-18](#t-18--titre-qui-finit-par----ou---) | point absent après un titre entre guillemets qui finit par « ? » ou « ! » (issue #50) | opcit-titre-question, opcit-titre-exclamation, fin-note-titre-exclamation (ces deux-là avec T-04) | 3 |
+| [T-04](#t-04--op-cit-dun-rapport-ou-dune-page-web-sans-auteur) | rapport ou page web sans auteur : pas de petites capitales | seq17-opcit, seq19, opcit-rapport-court, loccit-web, fin-note-titre-exclamation | 5 |
+| [T-18](#t-18--titre-qui-finit-par----ou---) | point absent après un titre entre guillemets qui finit par « ? » ou « ! » (issue #50) | opcit-titre-question, opcit-titre-exclamation (avec T-04) | 2 |
 | [T-19](#t-19--plages-de-pages) | plage de pages : trait d'union simple, plage abrégée non développée | opcit-plage, opcit-plage-abregee, ibid-plage | 3 |
 | [T-08, T-21, T-25](#t-08-t-21-t-25--sigles) | sigle : « 2004. (ci-après DPT) », « DPT, p. 45 » au lieu de « DPT. p. 45 », page mal placée en première citation | seq24, sigle-page, sigle-opcit, sigle-meme-page, sigle-premiere-page | 5 |
 | [T-22](#t-22--ibid-selon-la-position-de-la-csl) | *Ibid.* absent en tête d'une citation multiple, présent après une citation avec page | ibid-multicite (avec T-16), ibid-apres-page | 2 |
@@ -69,7 +69,7 @@ Dans le style : le délimiteur `opcitdelim` (`\addperiod\space`) sépare les él
 
 **T-17** (relecture de la PR #49) : *Loc. cit.*, quand il est actif, est séparé du titre par un point, comme *Op. cit.* : « LECA, Jean. « Les 50 ans de la RFSP ». *Loc. cit.* » (loccit-article conforme ; loccit-web ne demande plus que T-04).
 
-**Réserve** : après un titre entre guillemets qui finit par « ? » ou « ! », le point disparaît encore (voir [T-18](#t-18--titre-qui-finit-par----ou---), issue #50).
+**Réserve** : après un titre entre guillemets qui finit par « ? » ou « ! », le point disparaît encore devant *Op. cit.* (voir [T-18](#t-18--titre-qui-finit-par----ou---), issue #50).
 
 ---
 
@@ -145,12 +145,12 @@ seq17-ibid (rapport, « *Ibid.* p. 12. ») est conforme depuis T-15 : le style y
 | seq23k | texte (`\cites{A}{B}`) | … Seuil. 2001. 100 p. ; FITOUSSI, Jean-Paul. … Arléa. 1995. 318 p. | … 2001. 100 p. FITOUSSI… : **le « ; » disparaît** après « p. » |
 | seq26 | note (A ; A ; A[45]) | … Seuil. 2001. 100 p. ; *Ibid.* ; *Ibid.* p. 45. | … 100 p. ; … (espace sécable) |
 | multicite-second | note (A, puis `\footcite{B,A}`) | FITOUSSI, Jean-Paul. … Arléa. 1995. 318 p. ; DUPONT, Jean. *Premier livre*. *Op. cit.* | … 1995. 318 p. DUPONT… : **le « ; » disparaît**, comme dans seq23k |
-| rapport-complet-page | note (R2[12], rapport) | INSEE. *Démographie de la France en 2020*. Institut national de la statistique et des études économiques. 2021. p. 12. | Insee. … 2021, p. 12. (virgule ; et T-04) |
-| chapitre-page | note (CH[15], chapitre) | MARTIN, Claire. « La démocratie en question » in Jean LECA (dir.). *Un livre collectif*. Paris : Seuil. 2010, p. 15. | … in Jean LECA. … 2010. p. 10-20, p. 15. (pages du chapitre gardées ; « (dir.) » absent, P-36) |
+| rapport-complet-page | note (R2[12], rapport) | INSEE. *Démographie de la France en 2020*. Institut national de la statistique et des études économiques. 2021. p. 12. | Insee. … 2021, p. 12. (virgule ; et T-04, P-16) |
+| chapitre-page | note (CH[15], chapitre) | MARTIN, Claire. « La démocratie en question » in Jean LECA (dir.). *Un livre collectif*. Paris : Seuil. 2010, p. 15. | … in Jean LECA. … 2010. p. 10-20, p. 15. (pages du chapitre gardées ; « (dir.) » absent, T-28) |
 
 Chaque commande de citation simple du style est couverte : `\footcite` (seq06, seq06a, seq06p), `\footfullcite` (seq06f, seq06fp), `\cite` (seq23, seq23f), `\fullcite` (seq23b, seq23i, seq23ip), `\parencite` (seq23c), `\autocite` (seq23d), `\textcite` (seq23e), `\smartcite` (seq23g), `\footcitetext` (seq23h). Les commandes multiples de biblatex (`\cites`, `\parencites`, `\footcites`, `\footcitetexts`, `\smartcites`, `\textcites`) enchaînent ces commandes simples avec le séparateur `\multicitedelim` : seq23j (`\footcites`, en note) et seq23k (`\cites`, dans le texte) vérifient ce séparateur.
 
-Le nombre de pages (« 100 p. ») est vérifié sur les deux chemins du style : citations (`\cite` : seq23 ; `\footcite` : seq06a) et pilotes de la bibliographie (`\fullcite`, `\footfullcite` : seq23i, seq06f). L'omission du nombre de pages quand une page est citée l'est aussi sur les deux chemins : seq06p et seq23f (citations), seq06fp et seq23ip (pilotes). La ponctuation devant la page selon le type est vérifiée pour un livre (seq06p), un rapport (rapport-complet-page) et un chapitre (chapitre-page) ; l'article et la presse restent à tester (issue #50, lot presse).
+Le nombre de pages (« 100 p. ») est vérifié sur les deux chemins du style : citations (`\cite` : seq23 ; `\footcite` : seq06a) et pilotes de la bibliographie (`\fullcite`, `\footfullcite` : seq23i, seq06f). L'omission du nombre de pages quand une page est citée l'est aussi sur les deux chemins : seq06p et seq23f (citations), seq06fp et seq23ip (pilotes). La ponctuation devant la page selon le type est vérifiée pour un livre (seq06p), un rapport (rapport-complet-page) et un chapitre (chapitre-page) ; l'article, l'entrée de dictionnaire et la presse restent à tester (lot presse pour cette dernière).
 
 Cumulent T-16 avec d'autres points : seq23 (lignes 1 et 4), ibid-multicite.
 
@@ -196,6 +196,7 @@ Le titre **et** la page disparaissent : le lecteur ne sait plus de quel ouvrage 
 | loccit-web | W[3], B, W[3] (page web, `loccittracker=context`) | PRÉSIDENCE DE LA RÉPUBLIQUE. « Entrez dans la boutique ». *Loc. cit.* | Présidence de la République. « Entrez dans la boutique ». *Loc. cit.* |
 | opcit-rapport-court | R2, B, R2[12] (rapport, titre court, sans nombre de pages) | INSEE. *Démographie 2020*. *Op. cit.* p. 12. | Insee. *Démographie 2020*. *Op. cit.* p. 12. |
 | seq19 | W, B, W (page web) | PRÉSIDENCE DE LA RÉPUBLIQUE. « Entrez dans la boutique ». *Op. cit.* | Présidence de la République. « Entrez dans la boutique ». *Op. cit.* |
+| fin-note-titre-exclamation | WN (page web sans date : la note finit sur un titre terminé par « ! ») | PRÉSIDENCE DE LA RÉPUBLIQUE. « Vive la boutique ! ». | Présidence de la République. « Vive la boutique ! ». (le point final de T-18 est déjà là) |
 
 Il reste un défaut : l'institution n'est pas en petites capitales. Les points entre les éléments sont corrigés (P-35). Le titre est déjà bien formé (italique pour le rapport, guillemets pour la page web).
 
@@ -227,11 +228,10 @@ Le style imprime le nom et le titre, mais **pas** *Op. cit.* : biblatex ne retie
 |---|---|---|---|
 | opcit-titre-question | Q, B, Q[50] (article) | SIBONY, Laura. « Les réseaux sociaux transforment-ils la guerre ? ». *Op. cit.* p. 50. | … guerre ? » *Op. cit.* p. 50. |
 | opcit-titre-exclamation | WX, B, WX (page web sans auteur) | PRÉSIDENCE DE LA RÉPUBLIQUE. « Entrez dans la (toute nouvelle) boutique de l'Élysée ! ». *Op. cit.* | … l'Élysée ! » *Op. cit.* (et T-04) |
-| fin-note-titre-exclamation | WN (page web sans date : la note finit sur le titre) | PRÉSIDENCE DE LA RÉPUBLIQUE. « Vive la boutique ! ». | Présidence de la République. « Vive la boutique ! » (et T-04) |
 
-Le défaut touche aussi *Loc. cit.*, la citation complète d'un article et la bibliographie d'un article (issue #50) ; ces cas ne sont pas encore testés.
+En fin de note, le point après le guillemet fermant est déjà imprimé (fin-note-titre-exclamation, rangé sous T-04 pour les petites capitales). Le défaut touche aussi *Loc. cit.*, la citation complète d'un article et la bibliographie d'un article (issue #50) ; ces cas ne sont pas encore testés.
 
-**Où ça se joue** : le suivi de la ponctuation de biblatex supprime `\addperiod` (dans `opcitdelim` ou en fin d'entrée) après « ? » ou « ! », même derrière le guillemet fermant (pistes dans l'issue #50).
+**Où ça se joue** : le suivi de la ponctuation de biblatex supprime `\addperiod` de `opcitdelim` après « ? » ou « ! », même derrière le guillemet fermant (pistes dans l'issue #50) ; la fin d'entrée en bibliographie n'est pas testée.
 
 ---
 
@@ -260,7 +260,7 @@ La forme d'une indication qui n'est pas une page (T-20 : « *Op. cit.* chap. 3. 
 | seq24 | SH, SH | 1re note : DUPONT, Jean. *Dictionnaire de la politique*. Paris : Seuil. 2004 (ci-après DPT). ; 2e note : DPT. | 1re note : … Seuil. 2004. (ci-après DPT). (deux points) ; 2e note conforme |
 | sigle-page | SH, SH[45] | DPT. p. 45. | DPT, p. 45. |
 | sigle-opcit | SH, B, SH[45] | DPT. p. 45. | DPT, p. 45. |
-| sigle-meme-page | SH[45], SH[45] | DPT. p. 45. | DPT, p. 45. |
+| sigle-meme-page | SH[45], SH[45] | DPT. p. 45. | DPT, p. 45. (la page est déjà répétée, T-25 ; reste la virgule, T-21) |
 | sigle-premiere-page | SH[45] | DUPONT, Jean. *Dictionnaire de la politique*. Paris : Seuil. 2004. p. 45 (ci-après DPT). | … Seuil. 2004. (ci-après DPT), p. 45. |
 
 **Où ça se joue** : l'insertion de « (ci-après …) » héritée de `verbose-trad1` (bibmacro `shorthandintro`), appelée après le point final de la citation complète et avant la postnote ; la bibmacro `cite:shorthand`, qui doit mettre « . » devant la page (par exemple en levant le booléen `scpo@citelocution`, avec un point visible).
@@ -338,11 +338,10 @@ Aux lignes 1 et 4, le point de « 100 p. » et « 318 p. » est celui de l'abré
 |---|---|
 | seq03 | P-19 (`ibidpage`) |
 | seq06a, 06f, 06fp, 06p, 23f, 23i, 23ip, 23j, 23k, 26, multicite-second | T-16 |
-| rapport-complet-page | T-16 + T-04 |
-| chapitre-page | T-16 + P-36 (« (dir.) ») |
+| rapport-complet-page | T-16 + T-04 (avec P-16) |
+| chapitre-page | T-16 + T-28 (« (dir.) ») |
 | seq24 | T-08 |
-| sigle-page, sigle-opcit | T-21 |
-| sigle-meme-page | T-25 |
+| sigle-page, sigle-opcit, sigle-meme-page | T-21 |
 | sigle-premiere-page | T-25 + T-08 |
 | seq23b | P-24 |
 | seq23c | T-06 |
@@ -351,9 +350,9 @@ Aux lignes 1 et 4, le point de « 100 p. » et « 318 p. » est celui de l'abré
 | seq08, 09 | P-03 + P-20 |
 | seq11, 25c, opcit-article, loccit-livre | P-21 |
 | seq21 | P-20 |
-| seq17-opcit, seq19, opcit-rapport-court, loccit-web | T-04 (avec P-16) |
+| seq17-opcit, seq19, opcit-rapport-court, loccit-web, fin-note-titre-exclamation | T-04 (avec P-16) |
 | opcit-titre-question | T-18 |
-| opcit-titre-exclamation, fin-note-titre-exclamation | T-18 + T-04 (avec P-16) |
+| opcit-titre-exclamation | T-18 + T-04 (avec P-16) |
 | opcit-plage, opcit-plage-abregee, ibid-plage | T-19 |
 | ibid-multicite | T-22 + T-16 |
 | ibid-apres-page | T-22 |

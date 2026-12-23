@@ -129,7 +129,7 @@ x\footcite{A} y\footcite{B} z\VERIFIER\footcite[45-7]{A}
 x\footcite{SH} y\footcite{B} z\VERIFIER\footcite[45]{SH}
 
 \CAS{sigle-meme-page}{SH[45], SH[45] : sigle à la même page dans deux notes successives (T-25)}
-\ECART{T-25}
+\ECART{T-21}
 x\footcite[45]{SH} y\VERIFIER\footcite[45]{SH}
 
 \CAS{sigle-premiere-page}{SH[45] : première citation d'un ouvrage à sigle, avec page (T-25)}
@@ -141,15 +141,15 @@ x\VERIFIER\footcite[45]{SH}
 x\footcite{A} y\VERIFIER\footcite{B,A}
 
 \CAS{rapport-complet-page}{R2[12] : première citation d'un rapport, avec page (T-16)}
-\ECART{T-16, T-04}
+\ECART{T-16, T-04, P-16}
 x\VERIFIER\footcite[12]{R2}
 
 \CAS{chapitre-page}{CH[15] : première citation d'un chapitre, avec page (T-16)}
-\ECART{T-16, P-36}
+\ECART{T-16, T-28}
 x\VERIFIER\footcite[15]{CH}
 
 \CAS{fin-note-titre-exclamation}{WN : la note finit sur un titre entre guillemets terminé par « ! » (T-18, T-09)}
-\ECART{T-18, T-04}
+\ECART{T-04, P-16}
 x\VERIFIER\footcite{WN}
 
 \end{document}
