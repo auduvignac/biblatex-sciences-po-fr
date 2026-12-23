@@ -104,6 +104,10 @@ x\footcite{WX} y\footcite{B} z\VERIFIER\footcite{WX}
 \ECART{P-35}
 x\footcite{Q} y\footcite{B} z\VERIFIER\footcite[50]{Q}
 
+\CAS{imbrique}{B, puis footcite[45]{N} dont le champ note contient \cite[12]{B}}
+\ADECIDER{que doit imprimer une citation placée dans un champ de l'entrée citée (ici « Voir \cite[12]{B} » dans note), où se place ce champ dans la citation complète, et avec quelle ponctuation devant la page de la citation extérieure ?}
+x\footcite{B} y\VERIFIER\footcite[45]{N}
+
 \CAS{opcit-plage}{A, B, A[45-47] : Op. cit. avec une plage de pages}
 \ADECIDER{tiret d'une plage de pages en note : trait d'union, trait d'union insécable U+2011 (guide p. 4 et 6) ou demi-cadratin ?}
 x\footcite{A} y\footcite{B} z\VERIFIER\footcite[45-47]{A}

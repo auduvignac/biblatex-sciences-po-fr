@@ -1,6 +1,6 @@
 # Écarts connus du style
 
-*Dernière mise à jour : 2026-12-23, 39 écarts.*
+*Dernière mise à jour : 2026-12-23, 38 écarts.*
 
 Ce document explique les écarts connus que la CI signale (job `conformite` rouge tant qu'il en reste, décision T-11). Il est **tenu à jour par le testeur** : chaque fois qu'il ajoute une marque `\ECART` ou en retire une (protocole de `testfiles/README.md`), il met ce fichier à jour dans le même commit. En cas de désaccord, la suite de tests fait foi : `make check SCPO_VERBOSE=1` et le rapport `build/l3build/test/<test>.xetex.rapport` donnent l'état exact.
 
@@ -37,9 +37,8 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
 | [P-19](#p-19--forme-dibid) | *Ibid.* : page répétée inutilement | seq03 | 1 |
 | [T-16](#t-16--citation-complète--la-ponctuation-de-la-csl) | citation complète : « Seuil. 2002 » au lieu de « Seuil, 2002 », « 100 p. » au lieu de « 100 p » | seq06, 06a, 06f, 06fp, 06p, 07, 23d, 23f, 23g, 23h, 23ip, 23j, 26 (et 7 cas qui cumulent d'autres points) | 13 |
 | [P-21](#p-21--loc-cit-doit-être-désactivé-par-défaut) | *Loc. cit.* imprimé au lieu d'« *Op. cit.* p. 45 » ; réactivé, sans le titre d'un livre | seq11, 25c, opcit-article, loccit-livre | 4 |
-| [T-04](#t-04--op-cit-dun-rapport-ou-dune-page-web-sans-auteur) | rapport ou page web sans auteur : pas de petites capitales | seq17-opcit, seq19, opcit-rapport-court | 3 |
+| [T-04](#t-04--op-cit-dun-rapport-ou-dune-page-web-sans-auteur) | rapport ou page web sans auteur : pas de petites capitales | seq17-opcit, seq19, opcit-rapport-court, loccit-web | 4 |
 | [P-35 (réserve)](#p-35-réserve--titre-qui-finit-par---ou--) | point absent après un titre entre guillemets qui finit par « ? » ou « ! » | opcit-titre-question, opcit-titre-exclamation (avec T-04) | 2 |
-| [T-17](#t-17--loc-cit-séparé-par-un-point) | *Loc. cit.* : virgule au lieu d'un point après un titre entre guillemets | loccit-article, loccit-web (avec T-04) | 2 |
 | [P-20](#p-20--op-cit-toujours-imprimé) | *Op. cit.* omis après une autre œuvre du même auteur | seq21 | 1 |
 | [T-08](#t-08--sigle--la-parenthèse-avant-le-point) | sigle : « 2004. (ci-après DPT) » au lieu de « 2004 (ci-après DPT) » | seq24 | 1 |
 | [P-24, T-06](#p-24-t-06--pas-de-point-final-dans-le-corps-du-texte) | citations dans le texte (`\fullcite`, `\parencite`, `\cites`) : point final en trop | seq23b, 23c, 23i, 23k (tous avec T-16) | 4 |
@@ -52,11 +51,13 @@ La colonne « Nombre » compte les cas de la colonne « Cas », c'est-à-dire ce
 
 ---
 
-## Corrigés : P-35, T-13, T-14, T-15 (issue #46)
+## Corrigés : P-35, T-13, T-14, T-15 (issue #46), T-17
 
 La forme d'*Op. cit.* et d'*Ibid.* suit la CSL : « DUPONT, Jean. *Premier livre*. *Op. cit.* p. 45. », « *Ibid.* p. 46. », avec une espace insécable dans « Op. cit. ». Sont devenus conformes : seq10, seq11b, seq12, seq13, seq22, seq25a (P-35, T-13, T-14) et seq04, seq04b, seq25b (T-15). Ces points ont aussi été retirés des marques des cas qui les cumulaient avec d'autres : leur rendu fautif restant ne relève plus que des autres points (sections suivantes).
 
 Dans le style : le délimiteur `opcitdelim` (`\addperiod\space`) sépare les éléments des citations répétées, rapports et pages web compris ; un booléen `scpo@citelocution`, levé par *Ibid.* et *Op. cit.*, fait mettre une espace simple au lieu de `postnotedelim` devant la page (bibmacro `scpo:postnote`) ; la citation complète avec page (T-16) n'est pas touchée.
+
+**T-17** (relecture de la PR #49) : *Loc. cit.*, quand il est actif, est séparé du titre par un point, comme *Op. cit.* : « LECA, Jean. « Les 50 ans de la RFSP ». *Loc. cit.* » (loccit-article conforme ; loccit-web ne demande plus que T-04).
 
 **Réserve** : après un titre entre guillemets qui finit par « ? » ou « ! », le point disparaît encore (voir [P-35 (réserve)](#p-35-réserve--titre-qui-finit-par---ou--)).
 
@@ -158,7 +159,7 @@ Cumulent T-16 avec d'autres points : seq23 (lignes 1, 3 et 4), seq23b, seq23i, s
 |---|---|---|---|
 | seq11 | A[45], B, A[45] | DUPONT, Jean. *Premier livre*. *Op. cit.* p. 45. | DUPONT, Jean. *Loc. cit.* |
 | seq25c | ENG[5], B, ENG[5] | SMITH, John. *English book*. *Op. cit.* p. 5. | SMITH, John. *Loc. cit.* |
-| opcit-article | L[7], B, L[7] (article) | LECA, Jean. « Les 50 ans de la RFSP ». *Op. cit.* p. 7. | LECA, Jean. « Les 50 ans de la RFSP », *Loc. cit.* |
+| opcit-article | L[7], B, L[7] (article) | LECA, Jean. « Les 50 ans de la RFSP ». *Op. cit.* p. 7. | LECA, Jean. « Les 50 ans de la RFSP ». *Loc. cit.* |
 
 Le titre **et** la page disparaissent : le lecteur ne sait plus de quel ouvrage de Dupont il s'agit.
 
@@ -183,6 +184,7 @@ Le titre **et** la page disparaissent : le lecteur ne sait plus de quel ouvrage 
 | Cas | Séquence | Attendu | Obtenu |
 |---|---|---|---|
 | seq17-opcit | R, B, R (rapport) | INSEE. *Démographie*. *Op. cit.* | Insee. *Démographie*. *Op. cit.* |
+| loccit-web | W[3], B, W[3] (page web, `loccittracker=context`) | PRÉSIDENCE DE LA RÉPUBLIQUE. « Entrez dans la boutique ». *Loc. cit.* | Présidence de la République. « Entrez dans la boutique ». *Loc. cit.* |
 | opcit-rapport-court | R2, B, R2[12] (rapport, titre court, sans nombre de pages) | INSEE. *Démographie 2020*. *Op. cit.* p. 12. | Insee. *Démographie 2020*. *Op. cit.* p. 12. |
 | seq19 | W, B, W (page web) | PRÉSIDENCE DE LA RÉPUBLIQUE. « Entrez dans la boutique ». *Op. cit.* | Présidence de la République. « Entrez dans la boutique ». *Op. cit.* |
 
@@ -220,21 +222,6 @@ Le style imprime le nom et le titre, mais **pas** *Op. cit.* : biblatex ne retie
 Avant l'issue #46, la virgule restait (« », *Op. cit.* »). La bibliographie a le même défaut, plus ancien (« … guerre ? » Revue Défense Nationale »), qui n'est pas encore testé.
 
 **Où ça se joue** : le suivi de la ponctuation de biblatex supprime `\addperiod` (dans `opcitdelim`) après « ? » ou « ! », même derrière le guillemet fermant.
-
----
-
-## T-17 — *Loc. cit.* séparé par un point
-
-**Règle** (`decisions.md`, T-17) : quand l'option le réactive, *Loc. cit.* est séparé de ce qui précède par un point, comme *Op. cit.* L'espace de « Loc. cit. » n'est pas décidée : l'attendu garde l'espace sécable actuelle.
-
-| Cas | Séquence | Attendu | Obtenu |
-|---|---|---|---|
-| loccit-article | L[7], B, L[7] | LECA, Jean. « Les 50 ans de la RFSP ». *Loc. cit.* | … RFSP », *Loc. cit.* |
-| loccit-web | W[3], B, W[3] | PRÉSIDENCE DE LA RÉPUBLIQUE. « Entrez dans la boutique ». *Loc. cit.* | Présidence de la République. « Entrez dans la boutique », *Loc. cit.* (et T-04) |
-
-Ces cas sont chargés avec `loccittracker=context` (`loc-loccit.lvt`). Par défaut, tant que P-21 n'est pas corrigé, le même rendu fautif apparaît (opcit-article).
-
-**Où ça se joue** : la bibmacro `cite:loccit` de `sciencespo.cbx` (`\setunit{\addcomma\space}` après le titre).
 
 ---
 
@@ -317,31 +304,29 @@ Aux lignes 1 et 4, la CSL écrit « 100 p » et « 318 p », sans point (T-16) ;
 | seq08, 09 | P-03 + P-20 |
 | seq11, 25c, opcit-article, loccit-livre | P-21 |
 | seq21 | P-20 |
-| seq17-opcit, seq19, opcit-rapport-court | T-04 (avec P-16) |
+| seq17-opcit, seq19, opcit-rapport-court, loccit-web | T-04 (avec P-16) |
 | opcit-titre-question | P-35 |
 | opcit-titre-exclamation | P-35 + T-04 (avec P-16) |
-| loccit-article | T-17 |
-| loccit-web | T-17 + T-04 (avec P-16) |
 | seq15, 16 | T-05 |
 | seq15b | T-05 + T-07 |
 | seq23 | T-06 + T-07 + P-20 + P-21 + T-16 |
 
 **Ordre suggéré pour le styliste** :
-1. T-17 (point devant *Loc. cit.*) : loccit-article passe.
-2. P-03, P-21 : de simples changements de réglage par défaut ; ils font passer 4 cas (seq14, seq11, seq25c, opcit-article). seq08 et seq09 demandent aussi P-20, et loccit-livre le titre dans `cite:loccit`.
-3. T-16 (ponctuation des citations complètes) : 13 cas passent.
-4. P-19, P-20, T-04, T-08, P-24, T-12, P-35 (réserve) : des corrections ciblées.
-5. T-05, T-06, T-07 : la logique texte/notes, la plus délicate (réglage des trackers).
+1. P-03, P-21 : de simples changements de réglage par défaut ; ils font passer 4 cas (seq14, seq11, seq25c, opcit-article). seq08 et seq09 demandent aussi P-20, et loccit-livre le titre dans `cite:loccit`.
+2. T-16 (ponctuation des citations complètes) : 13 cas passent.
+3. P-19, P-20, T-04, T-08, P-24, T-12, P-35 (réserve) : des corrections ciblées.
+4. T-05, T-06, T-07 : la logique texte/notes, la plus délicate (réglage des trackers).
 
 Les options `idem` et `loccit` (T-10) ne sont pas encore testées : leurs tests s'écriront quand elles existeront. *Loc. cit.* l'est déjà par le réglage de biblatex `loccittracker=context` (`loc-loccit.lvt`).
 
 ## Cas à décider
 
-Un cas marqué `\ADECIDER` attend une décision du mainteneur ; il n'est ni comparé ni compté parmi les écarts. Ces quatre cas viennent de la relecture de conformité de la PR #49 :
+Un cas marqué `\ADECIDER` attend une décision du mainteneur ; il n'est ni comparé ni compté parmi les écarts. Ces cinq cas viennent des relectures de la PR #49 :
 
 | Cas | Question | Rendu actuel |
 |---|---|---|
 | opcit-plage | tiret d'une plage de pages en note : trait d'union (saisie de l'utilisateur), trait d'union insécable U+2011 (guide, p. 4 et 6) ou demi-cadratin ? | DUPONT, Jean. *Premier livre*. *Op. cit.* p. 45-47. |
 | opcit-chapitre | la CSL (l. 412) préfixe tout locator par « p. » ; quelle forme pour « chap. 3 », « note 2 » ? | DUPONT, Jean. *Premier livre*. *Op. cit.* chap. 3. |
 | sigle-page | « DPT, p. 45. » ou « DPT p. 45. » ? T-08 ne fixe pas la ponctuation devant la page | DPT, p. 45. |
+| imbrique | B, puis `\footcite[45]{N}`, où le champ `note` de N contient `Voir \cite[12]{B}` : que doit imprimer la citation imbriquée, où se place le champ, avec quelle ponctuation devant la page extérieure ? Sans page propre (`\cite{B}`), biblatex lui transmet la page de la citation extérieure (« Voir *Ibid.* p. 45 ») | DURAND, Paul. *Réponse*. Paris : Seuil. 2003. Voir *Ibid.* p. 12., p. 45. |
 | ibid-multicite | A, puis `\footcite{A,B}` : la CSL donnerait « *Ibid.* ; FITOUSSI… » (position `ibid` du premier élément) | *Idem*, *Premier livre* ; FITOUSSI, Jean-Paul. … Arléa. 1995. 318 p. |

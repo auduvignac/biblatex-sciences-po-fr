@@ -9,7 +9,6 @@
 \begin{document}
 
 \CAS{loccit-article}{L[7], B, L[7] : Loc. cit. après le titre d'un article, séparé par un point (T-17)}
-\ECART{T-17}
 x\footcite[7]{L} y\footcite{B} z\VERIFIER\footcite[7]{L}
 
 \CAS{loccit-livre}{A[45], B, A[45] : Loc. cit. avec le titre du livre (P-21, T-17)}
@@ -17,7 +16,7 @@ x\footcite[7]{L} y\footcite{B} z\VERIFIER\footcite[7]{L}
 x\footcite[45]{A} y\footcite{B} z\VERIFIER\footcite[45]{A}
 
 \CAS{loccit-web}{W[3], B, W[3] : Loc. cit. d'une page web sans auteur (T-17, T-04)}
-\ECART{T-17, T-04, P-16}
+\ECART{T-04, P-16}
 x\footcite[3]{W} y\footcite{B} z\VERIFIER\footcite[3]{W}
 
 \end{document}
