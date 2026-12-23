@@ -20,7 +20,9 @@
 % Vrai quand la citation qui précède la postnote est une locution (Ibid.,
 % Op. cit.) : la page suit alors sans virgule, « Ibid. p. 46 », « Op. cit.
 % p. 45 » (T-14, T-15). Remis à faux avant chaque entrée, dans le code de
-% boucle des commandes de citation ci-dessous.
+% boucle des commandes de citation ci-dessous, et après sa lecture dans
+% scpo:postnote (une citation exécutée entre-temps, imbriquée dans un champ,
+% ne doit pas le laisser vrai pour la citation suivante).
 \newbool{scpo@citelocution}
 
 % cite:ibid de verbose-trad1, qui lève en plus scpo@citelocution.
@@ -92,7 +94,8 @@
       }
         {\setunit{\addspace}}%
         {\setunit{\printdelim{postnotedelim}}}%
-      \printfield{postnote}}}
+      \printfield{postnote}}%
+  \global\boolfalse{scpo@citelocution}}
 
 % Scope: remplace seulement le segment postnote des commandes cite-like.
 \renewbibmacro*{cite:postnote:ibidpage}{%
@@ -101,6 +104,8 @@
     {\usebibmacro{scpo:postnote}}}
 
 % Keep chapter titles visible in loc. cit. output for clarity.
+% Titre séparé de Loc. cit. par un point, comme pour Op. cit. (T-17) :
+% « LECA, Jean. « Les 50 ans de la RFSP ». Loc. cit. »
 \renewbibmacro*{cite:loccit}{%
   \ifboolexpr{
     test{\ifentrytype{incollection}}
@@ -113,7 +118,7 @@
         {}
         {%
           \printtext[bibhyperlink]{\printfield[citetitle]{labeltitle}}%
-          \setunit{\addcomma\space}%
+          \setunit{\printdelim{opcitdelim}}%
         }%
     }
     {}%
