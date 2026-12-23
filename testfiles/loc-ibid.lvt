@@ -12,10 +12,12 @@ x\footcite{A} y\VERIFIER\footcite{A}
 \ECART{P-19}
 x\footcite[45]{A} y\VERIFIER\footcite[45]{A}
 
-\CAS{seq04}{A[45], A[46] : Ibid., p. 46}
+\CAS{seq04}{A[45], A[46] : Ibid. p. 46}
+\ECART{T-15}
 x\footcite[45]{A} y\VERIFIER\footcite[46]{A}
 
-\CAS{seq04b}{A, A[46] : Ibid., p. 46}
+\CAS{seq04b}{A, A[46] : Ibid. p. 46}
+\ECART{T-15}
 x\footcite{A} y\VERIFIER\footcite[46]{A}
 
 \CAS{seq05}{A, nouvelle page, A : Ibid. (P-06)}
@@ -30,11 +32,11 @@ x\footcite{A} y\footnote{Note libre.} z\VERIFIER\footcite{A}
 \CAS{seq16b}{footfullcite A, puis footcite A : Ibid.}
 x\footfullcite{A} y\VERIFIER\footcite{A}
 
-\CAS{seq17-ibid}{rapport R, puis R[12] : Ibid., p. 12, virgule comprise (P-19)}
-\ECART{P-19}
+\CAS{seq17-ibid}{rapport R, puis R[12] : Ibid. p. 12, rapport compris (T-15)}
 x\footcite{R} y\VERIFIER\footcite[12]{R}
 
 \CAS{seq26}{trois citations de A dans une même note : Ibid. avec majuscule (T-02)}
+\ECART{T-15, T-16}
 x\VERIFIER\footnote{\cite{A} ; \cite{A} ; \cite[45]{A}.}
 
 \end{document}

@@ -23,28 +23,57 @@ x\footcite{A} y \cite{B} z\VERIFIER\footcite{A}
 x \fullcite{A} y\VERIFIER\footcite{A}
 
 \CAS{seq23}{suite de citations dans le texte : Op. cit., jamais Ibid., sans point final (T-06, T-07)}
-\ECART{T-06, T-07, P-20, P-21, P-35, T-13}
+\ECART{T-06, T-07, P-20, P-21, P-35, T-13, T-14, T-16}
 a \VERIFIERTEXTE{\cite{A}} b \VERIFIERTEXTE{\cite{A}} c \VERIFIERTEXTE{\cite{A2}}
 d \VERIFIERTEXTE{\cite{B}} e \VERIFIERTEXTE{\cite{A}} f \VERIFIERTEXTE{\cite[45]{A}}
 g \VERIFIERTEXTE{\cite{B}} h \VERIFIERTEXTE{\cite[45]{A}}
 
 \CAS{seq23b}{fullcite A2 dans le texte : sans point final (T-06, P-24)}
-\ECART{P-24}
+\ECART{P-24, T-16}
 x \VERIFIERTEXTE{\fullcite{A2}}
 
 \CAS{seq23c}{parencite A2 dans le texte : sans point final (T-06)}
-\ECART{T-06}
+\ECART{T-06, T-16}
 x \VERIFIERTEXTE{\parencite{A2}}
 
 \CAS{seq23d}{autocite A2 dans le texte : note terminée par un point (T-09)}
+\ECART{T-16}
 x\VERIFIER\autocite{A2}
 
 \CAS{seq23e}{textcite A2 dans le texte : nom dans l'ordre naturel, sans petites capitales (T-12)}
-\ECART{T-12}
+\ECART{T-12, T-16}
 x \VERIFIER\VERIFIERTEXTE{\textcite{A2}}
 
+\CAS{seq23f}{cite A[45] dans le texte : citation complète avec page, sans point final (T-16, T-06)}
+\ECART{T-16}
+x \VERIFIERTEXTE{\cite[45]{A}}
+
+\CAS{seq23i}{fullcite A dans le texte : nombre de pages selon T-16, sans point final}
+\ECART{T-16, P-24}
+x \VERIFIERTEXTE{\fullcite{A}}
+
+\CAS{seq23ip}{fullcite A[45] dans le texte : citation complète avec page, sans nombre de pages (T-16)}
+\ECART{T-16}
+x \VERIFIERTEXTE{\fullcite[45]{A}}
+
+\CAS{seq23g}{smartcite A2 dans le texte : citation complète en note (T-16, T-09)}
+\ECART{T-16}
+x\VERIFIER\smartcite{A2}
+
+\CAS{seq23h}{footnotemark et footcitetext A2 : citation complète en note (T-16, T-09)}
+\ECART{T-16}
+x\footnotemark\VERIFIER\footcitetext{A2}
+
+\CAS{seq23j}{footcites A[45] et B : deux citations complètes dans une note (T-16, P-44)}
+\ECART{T-16}
+x\VERIFIER\footcites[45]{A}{B}
+
+\CAS{seq23k}{cites A et B dans le texte : deux citations complètes, sans point final (T-16, T-06)}
+\ECART{T-16, T-06}
+x \VERIFIERTEXTE{\cites{A}{B}}
+
 \CAS{seq24}{sigle (shorthand) SH, SH : « (ci-après DPT) » avant le point, puis DPT (T-08)}
-\ECART{T-08}
+\ECART{T-08, T-16}
 x\VERIFIER\footcite{SH} y\VERIFIER\footcite{SH}
 
 \end{document}

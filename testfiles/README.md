@@ -48,7 +48,7 @@ résumé de chaque job compte les écarts restants par point de
 ### Forme du rendu
 
 ```
-note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>, p.~45.
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i> p.~45.
 ```
 
 | Notation | Sens |
@@ -75,7 +75,7 @@ d'italique, numéro d'appel de la note.
 \begin{document}
 
 \CAS{seq10}{A, B, A : forme d'Op. cit.}
-\ECART{P-35}
+\ECART{P-35, T-13}
 x\footcite{A} y\footcite{B} z\VERIFIER\footcite{A}
 
 \end{document}
@@ -94,7 +94,7 @@ Le `.tlg` est **écrit à la main** :
 ```
 % commentaire : source de l'attendu (decisions.md, page du guide, CSL)
 == seq10 | A, B, A : forme d'Op. cit.
-note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
 ```
 
 Un écart connu enregistre en plus le rendu fautif d'aujourd'hui, dans des
@@ -104,8 +104,8 @@ par les points de `\ECART` :
 
 ```
 == seq10 | A, B, A : forme d'Op. cit.
-% P-35 : points, et non virgules
-note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op. cit.</i>
+% P-35 : points, et non virgules ; T-13 : espace insécable dans « Op. cit. »
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
 actuel: note 3: <sc>Dupont</sc>, Jean, <i>Premier livre</i>, <i>Op. cit.</i>
 ```
 
@@ -156,7 +156,7 @@ Le styliste ne modifie jamais `testfiles/`, pas même pour retirer une marque
    - `XPASS` pour chaque cas désormais conforme ;
    - `écart modifié` pour chaque cas encore fautif dont le rendu a changé
      (une correction qui n'en lève qu'une partie, par exemple P-35 sur un cas
-     `\ECART{P-03, P-35}`) ;
+     `\ECART{P-03, P-35, T-13}`) ;
    - échec simple si un cas conforme a régressé : c'est au styliste de
      corriger.
 2. Le testeur vérifie chaque cas : un XPASS doit passer pour la bonne raison,
