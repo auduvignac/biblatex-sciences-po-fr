@@ -48,5 +48,7 @@ actuel: note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001
 % de scpo:postnote
 note 2: <i>Ibid.</i> p.~12.
 
-== ibid-multicite | A, puis footcite{A,B} : Ibid. en tête d'une citation multiple
-@adecider
+== ibid-multicite | A, puis footcite{A,B} : Ibid. en tête d'une citation multiple (T-22)
+% T-22 : Ibid. pour A (position ibid de la CSL) ; T-16 : citation complète de B
+note 2: <i>Ibid.</i>\,; <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa, 1995. 318~p.
+actuel: note 2: <i>Idem</i>, <i>Premier livre</i>\,; <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa. 1995. 318 p.

@@ -39,8 +39,8 @@ x\VERIFIER\footnote{\cite{A} ; \cite{A} ; \cite[45]{A}.}
 \CAS{ibid-rapport-court}{R2, R2[12] : Ibid. d'un rapport sans nombre de pages (T-15)}
 x\footcite{R2} y\VERIFIER\footcite[12]{R2}
 
-\CAS{ibid-multicite}{A, puis footcite{A,B} : Ibid. en tête d'une citation multiple}
-\ADECIDER{la CSL donnerait « Ibid. ; FITOUSSI… » (position ibid du premier élément) ; quelle forme retenir ?}
+\CAS{ibid-multicite}{A, puis footcite{A,B} : Ibid. en tête d'une citation multiple (T-22)}
+\ECART{T-22, T-16}
 x\footcite{A} y\VERIFIER\footcite{A,B}
 
 \end{document}

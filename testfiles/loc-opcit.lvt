@@ -96,28 +96,26 @@ x\footcite{A} y\footcite{B} z\VERIFIER\footcites[45]{A}[12]{B}
 \ECART{T-04, P-16}
 x\footcite{R2} y\footcite{B} z\VERIFIER\footcite[12]{R2}
 
-\CAS{opcit-titre-exclamation}{WX, B, WX : point après un titre qui finit par « ! » (P-35, T-04)}
-\ECART{P-35, T-04, P-16}
+\CAS{opcit-titre-exclamation}{WX, B, WX : point après un titre qui finit par « ! » (T-18, T-04)}
+\ECART{T-18, T-04, P-16}
 x\footcite{WX} y\footcite{B} z\VERIFIER\footcite{WX}
 
-\CAS{opcit-titre-question}{Q, B, Q[50] : point après un titre qui finit par « ? » (P-35)}
-\ECART{P-35}
+\CAS{opcit-titre-question}{Q, B, Q[50] : point après un titre qui finit par « ? » (T-18)}
+\ECART{T-18}
 x\footcite{Q} y\footcite{B} z\VERIFIER\footcite[50]{Q}
 
-\CAS{imbrique}{B, puis footcite[45]{N} dont le champ note contient \cite[12]{B}}
-\ADECIDER{que doit imprimer une citation placée dans un champ de l'entrée citée (ici « Voir \cite[12]{B} » dans note), où se place ce champ dans la citation complète, et avec quelle ponctuation devant la page de la citation extérieure ?}
-x\footcite{B} y\VERIFIER\footcite[45]{N}
+\CAS{opcit-titre-italique}{LEN, B, LEN[12] : pas de point après un titre en italique qui finit par « ? » (T-18)}
+x\footcite{LEN} y\footcite{B} z\VERIFIER\footcite[12]{LEN}
 
-\CAS{opcit-plage}{A, B, A[45-47] : Op. cit. avec une plage de pages}
-\ADECIDER{tiret d'une plage de pages en note : trait d'union, trait d'union insécable U+2011 (guide p. 4 et 6) ou demi-cadratin ?}
+\CAS{opcit-plage}{A, B, A[45-47] : Op. cit. avec une plage de pages (T-19)}
+\ECART{T-19}
 x\footcite{A} y\footcite{B} z\VERIFIER\footcite[45-47]{A}
 
-\CAS{opcit-chapitre}{A, B, A[chap. 3] : Op. cit. avec une indication qui n'est pas une page}
-\ADECIDER{la CSL (l. 412) préfixe tout locator par « p. » ; quelle forme pour « chap. 3 », « note 2 » ?}
+\CAS{opcit-chapitre}{A, B, A[chap. 3] : Op. cit. avec une indication qui n'est pas une page (T-20)}
 x\footcite{A} y\footcite{B} z\VERIFIER\footcite[chap.~3]{A}
 
-\CAS{sigle-page}{SH, SH[45] : sigle avec page}
-\ADECIDER{« DPT, p. 45. » ou « DPT p. 45. » ? T-08 ne fixe pas la ponctuation devant la page}
+\CAS{sigle-page}{SH, SH[45] : sigle avec page (T-21)}
+\ECART{T-21}
 x\footcite{SH} y\VERIFIER\footcite[45]{SH}
 
 \end{document}
