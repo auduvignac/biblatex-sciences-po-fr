@@ -4,6 +4,8 @@
 --   == id | description         début d'un cas (\CAS)
 --   @ecart P-xx                 écart connu (\ECART)
 --   @adecider question          attendu non tranché (\ADECIDER)
+--   @hors T-xx                  hors périmètre (\HORSPERIMETRE) : non comparé,
+--                               mais une erreur fait échouer le cas
 --   note N: <rendu>             note vérifiée (\VERIFIER)
 --   texte: <rendu>              texte vérifié (\VERIFIERTEXTE)
 --   erreur: <message>           erreur TeX ou citation indéfinie
@@ -241,6 +243,8 @@ function harnais.reduce(lines)
       out[#out + 1] = "@ecart " .. l:match("^SCPO%-ECART (.*)$")
     elseif l:match("^SCPO%-ADECIDER ") then
       out[#out + 1] = "@adecider " .. l:match("^SCPO%-ADECIDER (.*)$")
+    elseif l:match("^SCPO%-HORS ") then
+      out[#out + 1] = "@hors " .. l:match("^SCPO%-HORS (.*)$")
     elseif l:match("^SCPO%-DEBUT ") then
       local label = l:match("^SCPO%-DEBUT (.*)$")
       local box = {}
@@ -298,6 +302,8 @@ local function parse_cases(lines)
       cur.ecart = l:match("^@ecart%s*(.-)%s*$")
     elseif l:match("^@adecider%f[%s%z]") then
       cur.adecider = l:match("^@adecider%s*(.-)%s*$")  -- "" est vrai en Lua
+    elseif l:match("^@hors%f[%s%z]") then
+      cur.hors = l:match("^@hors%s*(.-)%s*$")
     elseif l:match("^%%") or l:match("^%s*$") then
       -- commentaire ou ligne vide du .tlg
     else
@@ -353,7 +359,7 @@ function harnais.compare(difffile, tlgfile, logfile, cleanup, name, engine)
   local got_cases, got_order, got_dups = parse_cases(assert(read_lines(logfile)))
   local exp_cases, exp_order, exp_dups = parse_cases(assert(read_lines(tlgfile)))
   local report, failures, gaps = {}, {}, {}
-  local counts = { ok = 0, xfail = 0, adecider = 0, fail = 0 }
+  local counts = { ok = 0, xfail = 0, adecider = 0, hors = 0, fail = 0 }
   local points = decision_points()
 
   local function fail(id, why, exp, got, actuel)
@@ -389,6 +395,15 @@ function harnais.compare(difffile, tlgfile, logfile, cleanup, name, engine)
     elseif got.adecider and got.ecart then
       -- un cas à décider n'est pas comparé : il ne peut pas être un écart
       fail(id, "marqué à la fois \\ADECIDER et \\ECART", exp and exp.lines or {}, got.lines)
+    elseif got.hors and (got.ecart or got.adecider) then
+      -- un cas hors périmètre n'est pas comparé : ni écart ni à décider
+      fail(id, "\\HORSPERIMETRE avec \\ECART ou \\ADECIDER", exp and exp.lines or {}, got.lines)
+    elseif got.hors and not points then
+      fail(id, "dev/decisions.md introuvable : point de \\HORSPERIMETRE{" .. got.hors
+        .. "} non vérifiable", exp and exp.lines or {}, got.lines)
+    elseif got.hors and #unknown_points(got.hors, points) > 0 then
+      fail(id, "\\HORSPERIMETRE{" .. got.hors .. "} : point absent de dev/decisions.md",
+        exp and exp.lines or {}, got.lines)
     elseif id ~= "(préambule)" and #got.lines == 0 then
       -- un cas qui ne capture rien ne vérifie rien, quel que soit son statut
       fail(id, "aucune note ni aucun texte vérifié (\\VERIFIER manquant ?)",
@@ -401,6 +416,16 @@ function harnais.compare(difffile, tlgfile, logfile, cleanup, name, engine)
       fail(id, "marqué \\ADECIDER dans le .lvt mais pas dans le .tlg", exp.lines, got.lines)
     elseif exp.adecider and not got.adecider then
       fail(id, "marqué @adecider dans le .tlg mais pas dans le .lvt", exp.lines, got.lines)
+    elseif (got.hors or false) ~= (exp.hors or false) then
+      fail(id, "\\HORSPERIMETRE et @hors : présents d'un seul côté, ou points différents",
+        exp.lines, got.lines)
+    elseif got.hors and (#exp.lines > 0 or #exp.actuel > 0) then
+      fail(id, "cas hors périmètre avec un rendu attendu dans le .tlg (il n'est pas comparé)",
+        exp.lines, got.lines)
+    elseif got.hors then
+      counts.hors = counts.hors + 1
+      report[#report + 1] = "  HORS PÉRIMÈTRE " .. id .. " (" .. got.hors .. ")\n"
+        .. block("rendu actuel (non garanti) :", got.lines)
     elseif id ~= "(préambule)" and not got.adecider and #exp.lines == 0 then
       fail(id, "bloc du .tlg sans rendu attendu", {}, got.lines)
     elseif got.ecart and #exp.actuel == 0 then
@@ -444,9 +469,9 @@ function harnais.compare(difffile, tlgfile, logfile, cleanup, name, engine)
   end
 
   if not cleanup then
-    print(string.format("  %s : %d conformes, %d écarts connus%s, %d à décider, %d régressions ou erreurs",
+    print(string.format("  %s : %d conformes, %d écarts connus%s, %d à décider, %d hors périmètre, %d régressions ou erreurs",
       name, counts.ok, counts.xfail, tolerer and " (tolérés)" or "",
-      counts.adecider, counts.fail))
+      counts.adecider, counts.hors, counts.fail))
     if os.getenv("SCPO_VERBOSE") then
       for _, g in ipairs(gaps) do print("  " .. g) end
       for _, r in ipairs(report) do print(r) end

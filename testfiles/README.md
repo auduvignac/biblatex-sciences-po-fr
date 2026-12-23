@@ -12,7 +12,7 @@ marqué comme tel.
 | `make check` | tous les tests (`l3build check` dans l'image TeX Live) ; les écarts connus font échouer la suite |
 | `make check ECARTS=tolerer` | régressions seules : les écarts connus ne font pas échouer |
 | `make check T=loc-ibid` | un seul test |
-| `make check SCPO_VERBOSE=1` | affiche aussi les écarts connus et le rendu des cas à décider |
+| `make check SCPO_VERBOSE=1` | affiche aussi les écarts connus et le rendu des cas à décider et hors périmètre |
 | `make ctan` | l'archive CTAN ; ses tests préalables tolèrent les écarts connus, pas les régressions |
 
 Sorties dans `build/l3build/test/` : `<test>.xetex.log` (rendu réduit),
@@ -88,6 +88,7 @@ x\footcite{A} y\footcite{B} z\footcite{A2} w\footcite{B} v\VERIFIER\footcite{A}
 | `\VERIFIERTEXTE{…}` | le rendu de l'argument dans le corps du texte est vérifié |
 | `\ECART{P-xx, …}` | le cas échoue aujourd'hui ; liste des points de `dev/decisions.md` qui le corrigeront ; le `.tlg` enregistre aussi le rendu fautif (`actuel:`) |
 | `\ADECIDER{question}` | aucune source ne tranche : rendu affiché, non comparé |
+| `\HORSPERIMETRE{T-xx}` | usage exclu par le point T-xx de `dev/decisions.md` : rendu affiché, non comparé, mais toute erreur fait échouer (le document doit compiler) |
 
 Le `.tlg` est **écrit à la main** :
 
@@ -119,6 +120,13 @@ Un cas à décider a lui aussi son bloc, sans rendu attendu :
 @adecider
 ```
 
+De même pour un cas hors périmètre, avec le point de `decisions.md` qui l'exclut :
+
+```
+== imbrique | B, puis footcite[45]{N} dont le champ note contient \cite[12]{B} : compile sans erreur (T-23)
+@hors T-23
+```
+
 Seul l'`id` de la ligne `==` compte ; les lignes vides et `%` sont ignorées.
 Chaque cas du `.lvt` doit avoir son bloc dans le `.tlg`, et inversement : un
 cas retiré par erreur, même à décider, fait échouer le test.
@@ -144,8 +152,9 @@ Règles :
 | écart modifié | cas marqué `\ECART`, rendu ≠ attendu et ≠ rendu fautif enregistré (`actuel:`) | **échec**, même avec `SCPO_ECARTS=tolerer` : régression, ou correction partielle à examiner |
 | XPASS | rendu = attendu, cas marqué `\ECART` | **échec** : la marque et les lignes `actuel:` doivent être retirées |
 | à décider | cas marqué `\ADECIDER` | jamais comparé (rendu dans le rapport) |
-| erreur | erreur TeX ou citation indéfinie dans le cas | **échec**, quel que soit le statut (même `\ECART` ou `\ADECIDER`) |
-| incohérence | identifiant en double ; cas présent d'un seul côté ; `\ADECIDER` d'un côté, `@adecider` absent de l'autre ; `\ECART` sans lignes `actuel:`, ou l'inverse ; `\ECART` et `\ADECIDER` ensemble ; point de `\ECART` absent de la première colonne des tableaux de `dev/decisions.md` | **échec** |
+| hors périmètre | cas marqué `\HORSPERIMETRE{T-xx}` | jamais comparé (rendu dans le rapport, « non garanti ») ; succès s'il compile sans erreur |
+| erreur | erreur TeX ou citation indéfinie dans le cas | **échec**, quel que soit le statut (même `\ECART`, `\ADECIDER` ou `\HORSPERIMETRE`) |
+| incohérence | identifiant en double ; cas présent d'un seul côté ; `\ADECIDER` d'un côté, `@adecider` absent de l'autre ; `\ECART` sans lignes `actuel:`, ou l'inverse ; `\ECART` et `\ADECIDER` ensemble ; `\HORSPERIMETRE` avec `\ECART` ou `\ADECIDER`, ou d'un seul côté (`@hors`), ou avec un rendu attendu ; point de `\ECART` ou de `\HORSPERIMETRE` absent de la première colonne des tableaux de `dev/decisions.md` | **échec** |
 
 ## Protocole quand le styliste corrige un écart
 
@@ -173,8 +182,8 @@ Le styliste ne modifie jamais `testfiles/`, pas même pour retirer une marque
 
 | Test | Contenu |
 |---|---|
-| `loc-ibid` | *Ibid.* : même page, autre page, nouvelle page, rapport, note libre, plusieurs citations dans une note |
-| `loc-opcit` | *Op. cit.* (forme, page, titre court, langue) ; *Idem* et *Loc. cit.* désactivés par défaut |
+| `loc-ibid` | *Ibid.* : même page, autre page, plage, indication qui n'est pas une page, nouvelle page, rapport, note libre, plusieurs citations dans une note, citation multiple (T-22), après une citation avec page |
+| `loc-opcit` | *Op. cit.* (forme, page, plage, chapitre, titre court, langue, titres qui finissent par « ? » ou « ! ») ; *Idem* et *Loc. cit.* désactivés par défaut ; sigles avec page (T-21, T-25) ; citation multiple ; citation complète avec page d'un rapport et d'un chapitre (T-16) ; citation dans un champ (hors périmètre, T-23) |
 | `loc-contextes` | citations dans le texte et leurs liens avec les notes (T-05 à T-07), sigle (T-08) |
 | `loc-loccit` | *Loc. cit.* réactivé par `loccittracker=context` (P-21 avec le titre, T-17) |
 

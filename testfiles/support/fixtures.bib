@@ -8,7 +8,7 @@
   location  = {Paris},
   publisher = {Seuil},
   year      = {2001},
-  pages     = {100 p.},
+  pagetotal = {100},
 }
 
 @book{A2,
@@ -25,7 +25,7 @@
   location  = {Paris},
   publisher = {Arléa},
   year      = {1995},
-  pages     = {318 p.},
+  pagetotal = {318},
 }
 
 @book{AST,
@@ -138,8 +138,17 @@
   pages        = {49-52},
 }
 
-% Citation placée dans un champ de l'entrée citée (relecture de code de la
-% PR #49) : la citation imbriquée a sa propre page
+% Titre en italique qui finit par « ? » (issue #50, T-18)
+@book{LEN,
+  author    = {Lénine, Vladimir},
+  title     = {Que faire ?},
+  location  = {Paris},
+  publisher = {Seuil},
+  year      = {1966},
+}
+
+% Citation placée dans un champ de l'entrée citée : hors périmètre (T-23),
+% le document doit seulement compiler
 @book{N,
   author    = {Durand, Paul},
   title     = {Réponse},
@@ -148,4 +157,34 @@
   publisher = {Seuil},
   year      = {2003},
   pagetotal = {80},
+}
+
+% Chapitre d'ouvrage collectif (page citée : virgule, T-16)
+@incollection{CH,
+  author    = {Martin, Claire},
+  title     = {La démocratie en question},
+  editor    = {Leca, Jean},
+  booktitle = {Un livre collectif},
+  location  = {Paris},
+  publisher = {Seuil},
+  year      = {2010},
+  pages     = {10-20},
+}
+
+% Page web sans date dont le titre finit par « ! » : la note finit sur le titre
+% (T-18, T-09)
+@online{WN,
+  institution  = {{Présidence de la République}},
+  entrysubtype = {website},
+  title        = {Vive la boutique !},
+}
+
+% Livre dont le nombre de pages est saisi en texte dans `pages` (repli, T-30)
+@book{AP,
+  author    = {Bernard, Anne},
+  title     = {Livre ancien},
+  location  = {Paris},
+  publisher = {Seuil},
+  year      = {1990},
+  pages     = {250 p.},
 }

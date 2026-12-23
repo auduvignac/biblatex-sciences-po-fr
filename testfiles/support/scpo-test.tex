@@ -6,7 +6,7 @@
 %   % \def\SCPOoptions{ibidpage=true}
 %   \input{scpo-test}
 %   \begin{document}
-%   \CAS{id}{description}  [\ECART{P-xx}] [\ADECIDER{question}]
+%   \CAS{id}{description}  [\ECART{P-xx}] [\ADECIDER{question}] [\HORSPERIMETRE{T-xx}]
 %   x\footcite{A} y\VERIFIER\footcite{A}
 %   ...
 %   \end{document}
@@ -53,6 +53,11 @@
 % \ADECIDER{question} : aucune source ne tranche ; le rendu est affiché, non
 % comparé, en attendant la décision du mainteneur.
 \newcommand\ADECIDER[1]{\typeout{SCPO-ADECIDER #1}}
+
+% \HORSPERIMETRE{T-xx} : usage hors périmètre selon le point T-xx de
+% dev/decisions.md (aucun rendu garanti) : le rendu est affiché, non comparé,
+% mais le cas échoue sur toute erreur TeX (le document doit compiler).
+\newcommand*\HORSPERIMETRE[1]{\typeout{SCPO-HORS #1}}
 
 % --- Capture -----------------------------------------------------------------
 \newif\ifSCPO@verifier
