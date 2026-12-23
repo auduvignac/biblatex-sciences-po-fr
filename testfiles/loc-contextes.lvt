@@ -23,7 +23,7 @@ x\footcite{A} y \cite{B} z\VERIFIER\footcite{A}
 x \fullcite{A} y\VERIFIER\footcite{A}
 
 \CAS{seq23}{suite de citations dans le texte : Op. cit., jamais Ibid., sans point final (T-06, T-07)}
-\ECART{T-06, T-07, P-20, P-21, T-16}
+\ECART{T-06, T-07, P-20, P-21, T-30}
 a \VERIFIERTEXTE{\cite{A}} b \VERIFIERTEXTE{\cite{A}} c \VERIFIERTEXTE{\cite{A2}}
 d \VERIFIERTEXTE{\cite{B}} e \VERIFIERTEXTE{\cite{A}} f \VERIFIERTEXTE{\cite[45]{A}}
 g \VERIFIERTEXTE{\cite{B}} h \VERIFIERTEXTE{\cite[45]{A}}
@@ -48,7 +48,7 @@ x \VERIFIER\VERIFIERTEXTE{\textcite{A2}}
 x \VERIFIERTEXTE{\cite[45]{A}}
 
 \CAS{seq23i}{fullcite A dans le texte : nombre de pages selon T-16, sans point final}
-\ECART{T-16}
+\ECART{T-30, T-06}
 x \VERIFIERTEXTE{\fullcite{A}}
 
 \CAS{seq23ip}{fullcite A[45] dans le texte : citation complète avec page, sans nombre de pages (T-16)}
@@ -62,11 +62,11 @@ x\VERIFIER\smartcite{A2}
 x\footnotemark\VERIFIER\footcitetext{A2}
 
 \CAS{seq23j}{footcites A[45] et B : deux citations complètes dans une note (T-16, P-44)}
-\ECART{T-16}
+\ECART{T-16, T-30}
 x\VERIFIER\footcites[45]{A}{B}
 
 \CAS{seq23k}{cites A et B dans le texte : deux citations complètes, sans point final (T-16, T-06)}
-\ECART{T-16}
+\ECART{T-30, T-06}
 x \VERIFIERTEXTE{\cites{A}{B}}
 
 \CAS{seq24}{sigle (shorthand) SH, SH : « (ci-après DPT) » avant le point, puis DPT (T-08)}

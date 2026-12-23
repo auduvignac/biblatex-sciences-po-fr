@@ -33,14 +33,14 @@ x\footfullcite{A} y\VERIFIER\footcite{A}
 x\footcite{R} y\VERIFIER\footcite[12]{R}
 
 \CAS{seq26}{trois citations de A dans une même note : Ibid. avec majuscule (T-02)}
-\ECART{T-16}
+\ECART{T-30, P-44}
 x\VERIFIER\footnote{\cite{A} ; \cite{A} ; \cite[45]{A}.}
 
 \CAS{ibid-rapport-court}{R2, R2[12] : Ibid. d'un rapport sans nombre de pages (T-15)}
 x\footcite{R2} y\VERIFIER\footcite[12]{R2}
 
 \CAS{ibid-multicite}{A, puis footcite{A,B} : Ibid. en tête d'une citation multiple (T-22)}
-\ECART{T-22, T-16}
+\ECART{T-22, T-30}
 x\footcite{A} y\VERIFIER\footcite{A,B}
 
 \CAS{ibid-plage}{A, puis A[45-47] : Ibid. avec une plage de pages (T-19)}

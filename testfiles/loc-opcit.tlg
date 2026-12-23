@@ -16,27 +16,29 @@ note 2: <sc>Dupont</sc>, Jean. <i>Second livre</i>. Paris~: Seuil. 2002.
 == seq06fp | footfullcite A[45] : citation complète avec page en note, sans nombre de pages (T-16)
 % T-16 : comme seq06p (\footcite), « 2001. p. 45 » ; point final de note (T-09)
 note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. p.\,45.
-actuel: note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p. P.~45.
+actuel: note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001., p.~45.
 
 == seq06p | A[45] en première citation : citation complète avec page (T-16)
 % T-16 : forme du guide ; page citée selon la CSL (yearpage) : « 2001. p. 45 »
 % (point avant la page, espace fine insécable entre « p. » et le numéro, pas de
 % nombre de pages quand une page est citée) ; point final de note (T-09)
 note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. p.\,45.
-actuel: note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p. P.~45.
+actuel: note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001., p.~45.
 
 == seq06a | footcite A en première citation : citation complète avec nombre de pages (T-16)
-% T-16 : forme du guide, « Paris : Seuil. 2001. 100 p. » (espace insécable,
-% typographie) ; le point final de note (T-09) se confond avec celui de « p. »
+% T-16 : forme du guide, « Paris : Seuil. 2001. 100 p. » ; T-30 : `pagetotal`
+% d'un livre, non imprimé aujourd'hui, « 100 p. » avec espace insécable ; le
+% point final de note (T-09) se confond avec celui de « p. »
 note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100~p.
-actuel: note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p.
+actuel: note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001.
 
 == seq06f | footfullcite A : citation complète en note, ponctuation de T-16, nombre de pages compris
 % T-16 : \footfullcite comme \footcite, « Paris : Seuil. 2001. 100 p. » ; point
-% final de note (T-09, P-24). A a un nombre de pages : \footfullcite passe par
-% le pilote de la bibliographie, dont le format du nombre de pages est vérifié.
+% final de note (T-09, P-24). A a un nombre de pages (`pagetotal`, T-30) :
+% \footfullcite passe par le pilote de la bibliographie, dont le format du
+% nombre de pages est vérifié.
 note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100~p.
-actuel: note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p.
+actuel: note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001.
 
 == seq07 | GSF1, GSF2 (même auteure, gender=sf) : citation complète
 note 2: <sc>Martin</sc>, Claire. <i>Second essai</i>. Paris~: Seuil. 2011.
@@ -168,11 +170,11 @@ actuel: note 1: <sc>Dupont</sc>, Jean. <i>Dictionnaire de la politique</i>. Pari
 
 == multicite-second | A, puis footcite{B,A} : A en second dans une citation multiple, Op. cit. (T-22, T-16)
 % T-22 : A n'est pas en tête de la citation (B s'interpose) : Op. cit., pas
-% Ibid. (déjà conforme). T-16 : citation complète de B sous la forme du guide ;
-% séparateur « ; » (fine insécable, P-44) attendu ; dans le rendu actuel, il
-% disparaît après « 318 p. », comme dans seq23k
+% Ibid. (déjà conforme). Citation complète de B sous la forme du guide (T-16),
+% séparateur « ; » (fine insécable, P-44), conformes ; T-30 : nombre de pages
+% (`pagetotal`) non imprimé
 note 2: <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa. 1995. 318~p.\,; <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
-actuel: note 2: <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa. 1995. 318 p. <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+actuel: note 2: <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa. 1995.\,; <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
 
 == rapport-complet-page | R2[12] : première citation d'un rapport, avec page (T-16)
 % T-16 : rapport, « . » devant la page (CSL l. 217, yearpage) ; T-04, P-16 :
@@ -192,3 +194,7 @@ actuel: note 1: <sc>Martin</sc>, Claire. «~La démocratie en question~» in Jea
 % le guide (p. 7), déjà imprimé ; T-04, P-16 : institution en petites capitales
 note 1: <sc>Présidence de la République</sc>. «~Vive la boutique\,!~».
 actuel: note 1: Présidence de la République. «~Vive la boutique\,!~».
+
+== pages-repli | AP : nombre de pages saisi en texte dans pages, imprimé tel quel (T-30)
+% T-30 : `pages` en repli, imprimé tel que saisi (espace sécable de la saisie)
+note 1: <sc>Bernard</sc>, Anne. <i>Livre ancien</i>. Paris~: Seuil. 1990. 250 p.

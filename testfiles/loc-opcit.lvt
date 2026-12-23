@@ -18,11 +18,11 @@ x\VERIFIER\footfullcite[45]{A}
 x\VERIFIER\footcite[45]{A}
 
 \CAS{seq06a}{footcite A en première citation : citation complète avec nombre de pages (T-16)}
-\ECART{T-16}
+\ECART{T-30}
 x\VERIFIER\footcite{A}
 
 \CAS{seq06f}{footfullcite A : citation complète en note, ponctuation de T-16, nombre de pages compris}
-\ECART{T-16}
+\ECART{T-30}
 x\VERIFIER\footfullcite{A}
 
 \CAS{seq07}{GSF1, GSF2 (même auteure, gender=sf) : citation complète}
@@ -137,7 +137,7 @@ x\footcite[45]{SH} y\VERIFIER\footcite[45]{SH}
 x\VERIFIER\footcite[45]{SH}
 
 \CAS{multicite-second}{A, puis footcite{B,A} : A en second dans une citation multiple, Op. cit. (T-22, T-16)}
-\ECART{T-16}
+\ECART{T-30}
 x\footcite{A} y\VERIFIER\footcite{B,A}
 
 \CAS{rapport-complet-page}{R2[12] : première citation d'un rapport, avec page (T-16)}
@@ -151,5 +151,8 @@ x\VERIFIER\footcite[15]{CH}
 \CAS{fin-note-titre-exclamation}{WN : la note finit sur un titre entre guillemets terminé par « ! » (T-18, T-09)}
 \ECART{T-04, P-16}
 x\VERIFIER\footcite{WN}
+
+\CAS{pages-repli}{AP : nombre de pages saisi en texte dans pages, imprimé tel quel (T-30)}
+x\VERIFIER\footcite{AP}
 
 \end{document}
