@@ -42,3 +42,11 @@ note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
 % « Seuil, 2001. 100 p », point final seulement en fin de note (T-09)
 note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil, 2001. 100~p\,; <i>Ibid.</i>\,; <i>Ibid.</i> p.~45.
 actuel: note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100 p.\,; <i>Ibid.</i>\,; <i>Ibid.</i> p.~45.
+
+== ibid-rapport-court | R2, R2[12] : Ibid. d'un rapport sans nombre de pages (T-15)
+% T-15 : « Ibid. p. 12. » sans nombre de pages, donc hors du cas des rapports
+% de scpo:postnote
+note 2: <i>Ibid.</i> p.~12.
+
+== ibid-multicite | A, puis footcite{A,B} : Ibid. en tête d'une citation multiple
+@adecider

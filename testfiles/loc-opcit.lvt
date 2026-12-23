@@ -31,11 +31,11 @@ x\VERIFIER\footfullcite{A}
 x\footcite{GSF1} y\VERIFIER\footcite{GSF2}
 
 \CAS{seq08}{A, A2, A : Op. cit. (Idem désactivé par défaut)}
-\ECART{P-03}
+\ECART{P-03, P-20}
 x\footcite{A} y\footcite{A2} z\VERIFIER\footcite{A}
 
 \CAS{seq09}{GSF1, GSF2, GSF1 (gender=sf) : Op. cit. (Eadem désactivé par défaut)}
-\ECART{P-03}
+\ECART{P-03, P-20}
 x\footcite{GSF1} y\footcite{GSF2} z\VERIFIER\footcite{GSF1}
 
 \CAS{seq10}{A, B, A : forme d'Op. cit.}
@@ -84,5 +84,36 @@ x\footcite{R} y\footcite{B} z\VERIFIER\footcite{R}
 \CAS{seq19}{page web W sans auteur, B, W : tête de la citation, titre, Op. cit. (T-04)}
 \ECART{T-04, P-16}
 x\footcite{W} y\footcite{B} z\VERIFIER\footcite{W}
+
+\CAS{opcit-article}{L[7], B, L[7] : Op. cit. d'un article, titre entre guillemets (P-21)}
+\ECART{P-21}
+x\footcite[7]{L} y\footcite{B} z\VERIFIER\footcite[7]{L}
+
+\CAS{opcit-multipage}{A, B, footcites[45]{A}[12]{B} : deux Op. cit. avec page dans une note (T-14)}
+x\footcite{A} y\footcite{B} z\VERIFIER\footcites[45]{A}[12]{B}
+
+\CAS{opcit-rapport-court}{R2, B, R2[12] : Op. cit. d'un rapport avec titre court, sans nombre de pages (T-04)}
+\ECART{T-04, P-16}
+x\footcite{R2} y\footcite{B} z\VERIFIER\footcite[12]{R2}
+
+\CAS{opcit-titre-exclamation}{WX, B, WX : point après un titre qui finit par « ! » (P-35, T-04)}
+\ECART{P-35, T-04, P-16}
+x\footcite{WX} y\footcite{B} z\VERIFIER\footcite{WX}
+
+\CAS{opcit-titre-question}{Q, B, Q[50] : point après un titre qui finit par « ? » (P-35)}
+\ECART{P-35}
+x\footcite{Q} y\footcite{B} z\VERIFIER\footcite[50]{Q}
+
+\CAS{opcit-plage}{A, B, A[45-47] : Op. cit. avec une plage de pages}
+\ADECIDER{tiret d'une plage de pages en note : trait d'union, trait d'union insécable U+2011 (guide p. 4 et 6) ou demi-cadratin ?}
+x\footcite{A} y\footcite{B} z\VERIFIER\footcite[45-47]{A}
+
+\CAS{opcit-chapitre}{A, B, A[chap. 3] : Op. cit. avec une indication qui n'est pas une page}
+\ADECIDER{la CSL (l. 412) préfixe tout locator par « p. » ; quelle forme pour « chap. 3 », « note 2 » ?}
+x\footcite{A} y\footcite{B} z\VERIFIER\footcite[chap.~3]{A}
+
+\CAS{sigle-page}{SH, SH[45] : sigle avec page}
+\ADECIDER{« DPT, p. 45. » ou « DPT p. 45. » ? T-08 ne fixe pas la ponctuation devant la page}
+x\footcite{SH} y\VERIFIER\footcite[45]{SH}
 
 \end{document}

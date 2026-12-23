@@ -101,3 +101,36 @@ actuel: note 3: Insee. <i>Démographie</i>. <i>Op.~cit.</i>
 % T-04 ; page web : titre entre guillemets (CSL, comme la citation complète)
 note 3: <sc>Présidence de la République</sc>. «~Entrez dans la boutique~». <i>Op.~cit.</i>
 actuel: note 3: Présidence de la République. «~Entrez dans la boutique~». <i>Op.~cit.</i>
+
+== opcit-article | L[7], B, L[7] : Op. cit. d'un article, titre entre guillemets (P-21)
+% P-21 : Op. cit. et la page, pas Loc. cit. ; titre entre guillemets (CSL l. 408)
+note 3: <sc>Leca</sc>, Jean. «~Les 50 ans de la RFSP~». <i>Op.~cit.</i> p.~7.
+actuel: note 3: <sc>Leca</sc>, Jean. «~Les 50 ans de la RFSP~», <i>Loc. cit.</i>
+
+== opcit-multipage | A, B, footcites[45]{A}[12]{B} : deux Op. cit. avec page dans une note (T-14)
+% T-14 : pas de virgule devant la page ; « ; » avec espace fine insécable (P-44)
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i> p.~45\,; <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. <i>Op.~cit.</i> p.~12.
+
+== opcit-rapport-court | R2, B, R2[12] : Op. cit. d'un rapport avec titre court, sans nombre de pages (T-04)
+% T-04 : sigle en petites capitales (P-16), titre court, Op. cit. ; T-14
+note 3: <sc>Insee</sc>. <i>Démographie 2020</i>. <i>Op.~cit.</i> p.~12.
+actuel: note 3: Insee. <i>Démographie 2020</i>. <i>Op.~cit.</i> p.~12.
+
+== opcit-titre-exclamation | WX, B, WX : point après un titre qui finit par « ! » (P-35, T-04)
+% P-35 : le point suit le guillemet fermant, comme dans le guide (p. 7) ; T-04
+note 3: <sc>Présidence de la République</sc>. «~Entrez dans la (toute nouvelle) boutique de l’Élysée\,!~». <i>Op.~cit.</i>
+actuel: note 3: Présidence de la République. «~Entrez dans la (toute nouvelle) boutique de l’Élysée\,!~» <i>Op.~cit.</i>
+
+== opcit-titre-question | Q, B, Q[50] : point après un titre qui finit par « ? » (P-35)
+% P-35 : le point suit le guillemet fermant ; T-14
+note 3: <sc>Sibony</sc>, Laura. «~Les réseaux sociaux transforment-ils la guerre\,?~». <i>Op.~cit.</i> p.~50.
+actuel: note 3: <sc>Sibony</sc>, Laura. «~Les réseaux sociaux transforment-ils la guerre\,?~» <i>Op.~cit.</i> p.~50.
+
+== opcit-plage | A, B, A[45-47] : Op. cit. avec une plage de pages
+@adecider
+
+== opcit-chapitre | A, B, A[chap. 3] : Op. cit. avec une indication qui n'est pas une page
+@adecider
+
+== sigle-page | SH, SH[45] : sigle avec page
+@adecider
