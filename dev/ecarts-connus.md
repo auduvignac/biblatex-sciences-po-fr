@@ -1,13 +1,13 @@
 # Écarts connus du style
 
-*Dernière mise à jour : 2026-12-26, 30 écarts, 2 cas à décider, 1 cas hors périmètre.*
+*Dernière mise à jour : 2026-12-26, 32 écarts, 2 cas à décider, 1 cas hors périmètre.*
 
 Ce document explique les écarts connus que la CI signale (job `conformite` rouge tant qu'il en reste, décision T-11). Il est **tenu à jour par le testeur** : chaque fois qu'il ajoute une marque `\ECART` ou en retire une (protocole de `testfiles/README.md`), il met ce fichier à jour dans le même commit. En cas de désaccord, la suite de tests fait foi : `make check SCPO_VERBOSE=1` et le rapport `build/l3build/test/<test>.xetex.rapport` donnent l'état exact.
 
 ## Comment lire ce document
 
 - Un **écart connu** est un cas de test dont le rendu attendu (écrit d'après `dev/decisions.md`, le guide 2026 ou la CSL) diffère du rendu produit par le style aujourd'hui. Il est marqué `\ECART{…}` dans le test, avec **tous** les points de `decisions.md` nécessaires pour qu'il passe (par exemple `\ECART{T-05, T-07}`). Le résumé de la CI compte les écarts par point : un même cas y figure sous chacun de ses points. Le `.tlg` enregistre aussi le rendu fautif de chaque écart (lignes `actuel:`, la colonne « Obtenu » de ce document) : si ce rendu change sans devenir conforme, le test échoue (« écart modifié »), même dans le job `non-regression`.
-- Les **cas** (`seq03`, `seq10`…) renvoient au tableau des séquences de `dev/cartographie/04-locutions-latines.md` § 8. Ils sont rangés dans `testfiles/loc-ibid.lvt`, `loc-opcit.lvt`, `loc-contextes.lvt`, `cit-complete.lvt` (citation complète, avec et sans page, par type) et `loc-loccit.lvt` (chargé avec `loccittracker=context`) ; les options du style ont leurs fichiers : `loc-option-loccit.lvt` (`loccit=true`), `loc-option-idem.lvt` (`idem=true`), `loc-option-ibidpage-true.lvt`, `loc-option-ibidpage-false.lvt` et `loc-option-citepages-separate.lvt`. Les cas ajoutés depuis portent un nom descriptif (`opcit-article`, `loccit-livre`…).
+- Les **cas** (`seq03`, `seq10`…) renvoient au tableau des séquences de `dev/cartographie/04-locutions-latines.md` § 8. Ils sont rangés dans `testfiles/loc-ibid.lvt`, `loc-opcit.lvt`, `loc-contextes.lvt`, `loc-notes-numero.lvt` (`\footnotetext[n]`, `tabularx`), `cit-complete.lvt` (citation complète, avec et sans page, par type) et `loc-loccit.lvt` (chargé avec `loccittracker=context`) ; les options du style ont leurs fichiers : `loc-option-loccit.lvt` (`loccit=true`), `loc-option-idem.lvt` (`idem=true`), `loc-option-ibidpage-true.lvt`, `loc-option-ibidpage-false.lvt` et `loc-option-citepages-separate.lvt`. Les cas ajoutés depuis portent un nom descriptif (`opcit-article`, `loccit-livre`…).
 - Un cas **hors périmètre** (`\HORSPERIMETRE{T-xx}`) décrit un usage que `decisions.md` exclut (point T-xx) : son rendu n'est pas comparé ni compté, mais toute erreur TeX le fait échouer (le document doit compiler).
 - **Œuvres de test** (`testfiles/support/fixtures.bib`), décrites dans la forme de la bibliographie, qui est aussi celle de la citation complète en note (T-16) :
 
@@ -44,6 +44,10 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
   | CHN | MARTIN, Claire. « Un chapitre sans date » (chapitre sans année) |
   | ENS | ensemble (`@set`) de ENSA, *Tome premier* (2013, 210 p.), et ENSB, *Tome second* (2014, 220 p.) |
   | REL | BERNARD, Anne. « Une partie liée » (`@inbook`, `related = {A}`) |
+  | RENV | DURAND, Paul. *Rapport approximatif* (2017, `pagetotal = {env. 100}`) |
+  | LCR | BERNARD, Anne. *Livre à crochets* (2010, `pagetotal = {[8]-204}`) |
+  | ENSI | ensemble de deux `@inbook` de BERNARD, Anne : « Partie un » (2015) et « Partie deux » (2016) |
+  | RELS | BERNARD, Anne. « Une partie liée à un ensemble » (`@inbook`, 2018, `related = {ENS}`) |
   | N | DURAND, Paul. *Réponse*, dont le champ `note` contient `\cite[12]{B}` (hors périmètre, T-23) |
 
 - **Notation** : « A, B, A » veut dire trois notes successives citant A, puis B, puis A. La note examinée est la dernière. « A[45] » cite A avec la page 45. Les noms en majuscules (DUPONT) sont en petites capitales dans le PDF.
@@ -53,7 +57,8 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
 | Cause | Ce qui ne va pas | Cas | Nombre |
 |---|---|---|---|
 | [T-05](#t-05--une-citation-dans-le-texte-compte-pour-les-notes) | une citation dans le texte n'est pas « déjà citée » pour les notes | seq15, 15b, 16 | 3 |
-| [P-28, T-28, P-26](#p-28-t-28-p-26--articles-chapitres-entrées-de-dictionnaire) | forme d'un article, d'un chapitre, d'une entrée de dictionnaire | article-complet (P-28, T-31, T-19), article-page et article-url-page (P-28, T-31), chapitre-complet (T-28, T-19), chapitre-page et chapitre-sans-annee-page (T-28), liee-page (T-16, T-28), dictionnaire-complet (P-26, T-28, T-19), dictionnaire-page (P-26, T-28), dictionnaire-sans-auteur-page (P-26) | 10 |
+| [P-28, T-28, P-26](#p-28-t-28-p-26--articles-chapitres-entrées-de-dictionnaire) | forme d'un article, d'un chapitre, d'une entrée de dictionnaire | article-complet (P-28, T-31, T-19), article-page et article-url-page (P-28, T-31), chapitre-complet (T-28, T-19), chapitre-page et chapitre-sans-annee-page (T-28), dictionnaire-complet (P-26, T-28, T-19), dictionnaire-page (P-26, T-28), dictionnaire-sans-auteur-page (P-26) | 9 |
+| [P-25](#p-25--types-hors-guide-inbook) | `@inbook` : forme standard de biblatex au lieu de celle d'un chapitre | ensemble-meme-auteur (P-25), liee-page et liee-ensemble-page (P-25, T-16) | 3 |
 | [T-06](#t-06--point-final-après-une-url-dans-le-texte) | point final après une URL dans le corps du texte | livre-url-texte | 1 |
 | [T-04](#t-04--op-cit-dun-rapport-ou-dune-page-web-sans-auteur) | rapport ou page web sans auteur : pas de petites capitales | seq17-opcit, seq19, opcit-rapport-court, loccit-web, fin-note-titre-exclamation, rapport-complet-page | 6 |
 | [T-18](#t-18--titre-qui-finit-par----ou---) | point absent après un titre entre guillemets qui finit par « ? » ou « ! » (issue #50) | opcit-titre-question, opcit-titre-exclamation (avec T-04) | 2 |
@@ -76,7 +81,7 @@ La colonne « Nombre » compte les cas de la colonne « Cas », c'est-à-dire ce
 - **T-22** : en note, le style calcule la position d'*Ibid.* (`\scpo@checkibid`) au lieu de `\ifciteibid`.
 - **Par contrecoup**, la ponctuation orpheline à la fin des pilotes a disparu : T-06 (sauf après une URL, voir [T-06](#t-06--point-final-après-une-url-dans-le-texte)) et P-24 (seq23b, 23c, 23i, 23k), P-44 (seq26), T-08 et T-25 (seq24, sigle-premiere-page).
 
-**Après relecture de la PR #55** : *Ibid.* ne s'imprime que si la note précédente cite cette œuvre et aucune autre, `\citetitle` et `\citeauthor` compris (T-22 : ibid-apres-deux-cite, ibid-autre-citetitle…) ; page citée imprimée une seule fois avec un ensemble (ensemble-page) et avec `citepages=separate`, et laissée à l'œuvre citée quand l'entrée a une œuvre liée (liee-page) ; « Seuil. p. 45 » sans année (P-18, chapitre-sans-annee-page) ; « VIII-204 p. » (T-30, livre-pagetotal-romain, these-pagetotal-romain).
+**Après relecture de la PR #55** : *Ibid.* ne s'imprime que si la note précédente cite cette œuvre et aucune autre, `\citetitle` et `\citeauthor` compris (T-22 : ibid-apres-deux-cite, ibid-autre-citetitle…) ; page citée imprimée une seule fois avec un ensemble (ensemble-page) et avec `citepages=separate`, et laissée à l'œuvre citée quand l'entrée a une œuvre liée (liee-page) ; « Seuil. p. 45 » sans année (P-18, chapitre-sans-annee-page) ; « VIII-204 p. » (T-30, livre-pagetotal-romain, these-pagetotal-romain, rapport-pagetotal-env). Puis : notes distinguées même avec un numéro explicite (`tabularx` avec `hyperref`, `\footnotetext[n]` : loc-notes-numero) ; page de `\citetitle[46]{A}` prise en compte (ibid-citetitle-avec-page, ibid-citetitle-sans-page) ; `\mancite` compte comme une autre œuvre (ibid-mancite-tete, ibid-mancite-milieu).
 
 **P-03, P-20, P-21** (issue #52) : *Idem* et *Loc. cit.* sont désactivés par défaut, et *Op. cit.* s'imprime pour toute œuvre déjà citée, même après une autre œuvre du même auteur. Sont devenus conformes : seq08, seq09, seq14 (P-03), seq21 (P-20), seq11, seq25c, opcit-article et loccit-livre (P-21). Dans le style : options `idem` et `loccit` (T-10), qui règlent `idemtracker` et `loccittracker` ; bibmacro `cite` sans le test `\ifopcit` ; titre toujours imprimé dans `cite:loccit`. L'option `loccit=true` est vérifiée par `loc-option-loccit`, `idem=true` par `loc-option-idem` (forme à décider), un livre sans auteur par opcit-anonyme. Le titre d'une partie de livre (`@inbook`) ou d'une préface (`@suppbook`) est entre guillemets devant *Op. cit.* comme devant *Loc. cit.* (CSL note-french, l. 403-409 ; opcit-inbook, opcit-suppbook, option-loccit-inbook).
 
@@ -125,7 +130,6 @@ Forme de la citation complète, sans et avec page citée ; la page citée elle-m
 | article-url-page | … *Revue test*. 2016, vol. 4 nº 2. p. 12. URL : … | … *Revue test*, 2016, vol. 4, nº 2. p. 12. URL : … |
 | chapitre-page | … in Jean LECA (dir.). … 2010, p. 15. | … in Jean LECA. … 2010, p. 15. |
 | chapitre-sans-annee-page | … in Jean LECA (dir.). *Un livre collectif*. Paris : Seuil. p. 45. | … in Jean LECA. … Seuil. p. 45. |
-| liee-page | BERNARD, Anne. « Une partie liée » in *Livre entier*. Paris : Seuil. 2012, p. 45. DUPONT, Jean. … | BERNARD, Anne (2012). « Une partie liée ». In : *Livre entier*. Paris : Seuil, p. 40-50, p. 45. DUPONT, Jean. … (`@inbook` : forme standard de biblatex) |
 | dictionnaire-page | … « Démocratie » in Jean LECA (dir.). … 2011, p. 25. | … *Démocratie* in Jean LECA. … 2011, p. 25. |
 | dictionnaire-sans-auteur-page | « Collection » in *Encyclopédie des arts*. … | *Collection* in. *Encyclopédie des arts*. … |
 | article-complet | MARTIN, Claire. « Un article ». *Revue test*. 2015, vol. 3 nº 1. p. 1‑5. | … *Revue test*, 2015, vol. 3, nº 1, pp. 1-5. |
@@ -133,6 +137,20 @@ Forme de la citation complète, sans et avec page citée ; la page citée elle-m
 | dictionnaire-complet | DURAND, Paul. « Démocratie » in Jean LECA (dir.). *Encyclopédie politique*. Paris : Seuil. 2011, p. 24‑26. | … *Démocratie* in Jean LECA. … 2011. p. p. 24-26. |
 
 **Où ça se joue** : pilotes `article` et `incollection` de `sciencespo.bbx` ; `@inreference` n'a pas de pilote propre (repli de biblatex sur `incollection`), d'où l'italique du titre et « p. p. ».
+
+---
+
+## P-25 — Types hors guide : `@inbook`
+
+**Règle** (`decisions.md`, P-25) : un type que le guide ne montre pas prend la forme Sciences Po la plus proche, ici celle du chapitre.
+
+| Cas | Attendu | Obtenu |
+|---|---|---|
+| liee-page | BERNARD, Anne. « Une partie liée » in *Livre entier*. Paris : Seuil. 2012, p. 45. DUPONT, Jean. … | BERNARD, Anne (2012). « Une partie liée ». In : *Livre entier*. Paris : Seuil, p. 40-50, p. 45. DUPONT, Jean. … (`@inbook` : forme standard de biblatex) |
+| liee-ensemble-page | BERNARD, Anne. « Une partie liée à un ensemble » in *Livre entier*. Paris : Seuil. 2018, p. 45. BERNARD, Anne. *Tome premier*. … 210 p. ; … 220 p. | BERNARD, Anne (2018). « … ». In : *Livre entier*. Paris : Seuil, p. 40-50, p. 45. … (membres conformes) |
+| ensemble-meme-auteur | BERNARD, Anne. « Partie un » in *Livre entier*. Paris : Seuil. 2015 ; BERNARD, Anne. « Partie deux » … 2016. | BERNARD, Anne (2015). « Partie un ». In : … ; BERNARD, Anne (2016). « Partie deux ». In : … |
+
+Ces cas gardent aussi une autre règle, déjà conforme : la page citée reste sur l'œuvre citée, et le nom d'un auteur répété dans un ensemble n'est jamais remplacé par un tiret.
 
 ---
 
@@ -245,7 +263,8 @@ Huit `\cite` successifs **dans le texte** : A, A, A2, B, A, A[45], B, A[45]. Seu
 | article-page, article-url-page | P-28 + T-31 |
 | article-complet | P-28 + T-31 + T-19 |
 | chapitre-page, chapitre-sans-annee-page | T-28 (« (dir.) ») |
-| liee-page | T-16 + T-28 (forme de `@inbook`) |
+| ensemble-meme-auteur | P-25 |
+| liee-page, liee-ensemble-page | P-25 + T-16 |
 | livre-url-texte | T-06 |
 | chapitre-complet | T-28 + T-19 |
 | dictionnaire-page | P-26 + T-28 |
@@ -262,8 +281,8 @@ Huit `\cite` successifs **dans le texte** : A, A, A2, B, A, A[45], B, A[45]. Seu
 | seq23 | T-07 |
 
 **Ordre suggéré pour le styliste** :
-1. La forme des articles (P-28, T-31), des chapitres (T-28) et des entrées de dictionnaire (P-26), avec les plages (T-19) : 11 cas passent.
-2. T-04, T-21, T-12, T-18 (issue #50) : des corrections ciblées, 12 cas.
+1. La forme des articles (P-28, T-31), des chapitres (T-28) et des entrées de dictionnaire (P-26), avec les plages (T-19) : 12 cas passent ; `@inbook` (P-25, avec T-16) : 3 cas de plus.
+2. T-04, T-21, T-12, T-18 (issue #50) : des corrections ciblées, 12 cas ; T-06 après une URL, 1 cas.
 3. T-05, T-07 : la logique texte/notes, la plus délicate (réglage des trackers), 4 cas.
 
 L'option `loccit` (T-10) est testée par `loc-option-loccit`, et le réglage natif `loccittracker=context` par `loc-loccit`.

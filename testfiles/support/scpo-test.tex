@@ -95,6 +95,19 @@
         \unhcopy\z@}%
     \else
       \SCPO@footnotetext{#1}%
+    \fi}%
+  % Avec un numéro explicite (\footnotetext[9], notes de tabularx), hyperref
+  % passe par \H@@footnotetext, sans \@footnotetext.
+  \let\SCPO@Hfootnotetext\H@@footnotetext
+  \long\def\H@@footnotetext#1{%
+    \ifSCPO@verifier
+      \global\SCPO@verifierfalse
+      \SCPO@Hfootnotetext{%
+        \setbox\z@\hbox{#1}%
+        \SCPO@montrer{note \the\c@footnote}%
+        \unhcopy\z@}%
+    \else
+      \SCPO@Hfootnotetext{#1}%
     \fi}}
 
 \makeatother

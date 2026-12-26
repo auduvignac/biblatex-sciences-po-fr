@@ -174,3 +174,23 @@ note 2: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
 == ibid-meme-citetitle | A, note avec citetitle{A}, A : Ibid. (T-22)
 % T-22 : aucune autre œuvre n'est citée entre-temps
 note 3: <i>Ibid.</i>
+
+== ibid-citetitle-avec-page | A, note avec citetitle[46]{A}, A : Op. cit. (T-22)
+% T-22 : pas d'Ibid. sans page après une citation avec page
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+
+== ibid-citetitle-sans-page | A[45], note avec citetitle{A}, A[45] : la page est répétée (P-19)
+% P-19 : la note précédente n'a pas de page
+note 3: <i>Ibid.</i> p.~45.
+
+== ibid-citetitle-meme-note | cite{A}, citetitle[46]{A}, cite{A} dans une note : Op. cit. en 3e (T-22)
+% T-22 ; \citetitle : titre et page
+note 2: <i>Ibid.</i>\,; <i>Premier livre</i>, p.~46\,; <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+
+== ibid-mancite-tete | note avec mancite puis cite{A}, puis A : Op. cit. (T-22)
+% T-22 : la note précédente cite deux œuvres
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+
+== ibid-mancite-milieu | note avec cite{B}, mancite et cite{A}, puis A : Op. cit. (T-22)
+% T-22
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>

@@ -136,4 +136,19 @@ x\footnote{\cite{A} ; voir \citetitle{B}.} y\VERIFIER\footcite{A}
 \CAS{ibid-meme-citetitle}{A, note avec citetitle{A}, A : Ibid. (T-22)}
 x\footcite{A} y\footnote{Voir \citetitle{A}.} z\VERIFIER\footcite{A}
 
+\CAS{ibid-citetitle-avec-page}{A, note avec citetitle[46]{A}, A : Op. cit. (T-22)}
+x\footcite{A} y\footnote{Voir \citetitle[46]{A}.} z\VERIFIER\footcite{A}
+
+\CAS{ibid-citetitle-sans-page}{A[45], note avec citetitle{A}, A[45] : la page est répétée (P-19)}
+x\footcite[45]{A} y\footnote{Voir \citetitle{A}.} z\VERIFIER\footcite[45]{A}
+
+\CAS{ibid-citetitle-meme-note}{cite{A}, citetitle[46]{A}, cite{A} dans une note : Op. cit. en 3e (T-22)}
+x\footcite{A} y\VERIFIER\footnote{\cite{A} ; \citetitle[46]{A} ; \cite{A}.}
+
+\CAS{ibid-mancite-tete}{note avec mancite puis cite{A}, puis A : Op. cit. (T-22)}
+x\footcite{A} y\footnote{\mancite Durand ; \cite{A}.} z\VERIFIER\footcite{A}
+
+\CAS{ibid-mancite-milieu}{note avec cite{B}, mancite et cite{A}, puis A : Op. cit. (T-22)}
+x\footcite{A} y\footnote{\cite{B} ; \mancite Durand ; \cite{A}.} z\VERIFIER\footcite{A}
+
 \end{document}

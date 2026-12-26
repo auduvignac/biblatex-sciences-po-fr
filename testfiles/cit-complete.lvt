@@ -82,11 +82,25 @@ x\VERIFIER\footcite[45]{CHN}
 x\VERIFIER\footcite[45]{ENS}
 
 \CAS{liee-page}{REL[45] : entrée avec related, la page reste sur l'œuvre citée (T-16)}
-\ECART{T-16, T-28}
+\ECART{P-25, T-16}
 x\VERIFIER\footcite[45]{REL}
 
 \CAS{livre-url-texte}{LU dans le texte : sans point final après l'URL (T-06)}
 \ECART{T-06}
 x \VERIFIERTEXTE{\cite{LU}}
+
+\CAS{rapport-pagetotal-env}{RENV : pagetotal en texte sans « p. » (T-30)}
+x\VERIFIER\footcite{RENV}
+
+\CAS{livre-pagetotal-crochets}{LCR : pagetotal avec crochets (T-30)}
+x\VERIFIER\footcite{LCR}
+
+\CAS{ensemble-meme-auteur}{ENSI : ensemble de deux inbook du même auteur, nom répété, sans tiret (P-25)}
+\ECART{P-25}
+x\VERIFIER\footcite{ENSI}
+
+\CAS{liee-ensemble-page}{RELS[45] : œuvre liée à un ensemble, la page une seule fois (T-16)}
+\ECART{P-25, T-16}
+x\VERIFIER\footcite[45]{RELS}
 
 \end{document}

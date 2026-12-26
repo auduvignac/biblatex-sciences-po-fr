@@ -107,7 +107,7 @@ note 1: <sc>Bernard</sc>, Anne. <i>Tome premier</i>. Paris~: Seuil. 2013. 210~p.
 
 == liee-page | REL[45] : entrée avec related, la page reste sur l'œuvre citée (T-16)
 % T-16 : la page citée précède l'œuvre liée, qui garde son nombre de pages. Ni
-% le guide ni la CSL ne prévoient d'œuvre liée ; forme de @inbook : T-16, T-28
+% le guide ni la CSL ne prévoient d'œuvre liée ; forme de @inbook : P-25
 note 1: <sc>Bernard</sc>, Anne. «~Une partie liée~» in <i>Livre entier</i>. Paris~: Seuil. 2012, p.\,45. <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100~p.
 actuel: note 1: <sc>Bernard</sc>, Anne (2012). «~Une partie liée~». In~: <i>Livre entier</i>. Paris~: Seuil, p.~40-50, p.~45. <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100~p.
 
@@ -115,3 +115,21 @@ actuel: note 1: <sc>Bernard</sc>, Anne (2012). «~Une partie liée~». In~: <i>L
 % T-06 : le point imprimé après l'URL reste dans le texte
 texte: <sc>Bernard</sc>, Anne. <i>Livre en ligne</i>. Paris~: Seuil. 2006. 265~p. URL~: <tt>https://example.org/livre</tt> [consulté le 4 mai 2023]
 actuel: texte: <sc>Bernard</sc>, Anne. <i>Livre en ligne</i>. Paris~: Seuil. 2006. 265~p. URL~: <tt>https://example.org/livre</tt> [consulté le 4 mai 2023].
+
+== rapport-pagetotal-env | RENV : pagetotal en texte sans « p. » (T-30)
+% T-30 : « p. » ajouté sauf s'il est déjà saisi
+note 1: <sc>Durand</sc>, Paul. <i>Rapport approximatif</i>. Institut test. 2017. env. 100~p.
+
+== livre-pagetotal-crochets | LCR : pagetotal avec crochets (T-30)
+% T-30
+note 1: <sc>Bernard</sc>, Anne. <i>Livre à crochets</i>. Paris~: Seuil. 2010. [8]-204~p.
+
+== ensemble-meme-auteur | ENSI : ensemble de deux inbook du même auteur, nom répété, sans tiret (P-25)
+% P-25 : forme du chapitre ; le nom ne devient jamais « — »
+note 1: <sc>Bernard</sc>, Anne. «~Partie un~» in <i>Livre entier</i>. Paris~: Seuil. 2015\,; <sc>Bernard</sc>, Anne. «~Partie deux~» in <i>Livre entier</i>. Paris~: Seuil. 2016.
+actuel: note 1: <sc>Bernard</sc>, Anne (2015). «~Partie un~». In~: <i>Livre entier</i>. Paris~: Seuil\,; <sc>Bernard</sc>, Anne (2016). «~Partie deux~». In~: <i>Livre entier</i>. Paris~: Seuil.
+
+== liee-ensemble-page | RELS[45] : œuvre liée à un ensemble, la page une seule fois (T-16)
+% T-16, comme liee-page ; P-25 : forme de @inbook
+note 1: <sc>Bernard</sc>, Anne. «~Une partie liée à un ensemble~» in <i>Livre entier</i>. Paris~: Seuil. 2018, p.\,45. <sc>Bernard</sc>, Anne. <i>Tome premier</i>. Paris~: Seuil. 2013. 210~p.\,; <sc>Bernard</sc>, Anne. <i>Tome second</i>. Paris~: Seuil. 2014. 220~p.
+actuel: note 1: <sc>Bernard</sc>, Anne (2018). «~Une partie liée à un ensemble~». In~: <i>Livre entier</i>. Paris~: Seuil, p.~40-50, p.~45. <sc>Bernard</sc>, Anne. <i>Tome premier</i>. Paris~: Seuil. 2013. 210~p.\,; <sc>Bernard</sc>, Anne. <i>Tome second</i>. Paris~: Seuil. 2014. 220~p.
