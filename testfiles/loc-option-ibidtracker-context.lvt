@@ -1,0 +1,14 @@
+% Réglage natif ibidtracker=context (le style charge constrict) : une page
+% citée interdit toujours Ibid. sans page (T-22).
+\documentclass{article}
+\def\SCPOoptions{ibidtracker=context}
+\input{scpo-test}
+\begin{document}
+
+\CAS{ibidtracker-context}{A, A : Ibid.}
+x\footcite{A} y\VERIFIER\footcite{A}
+
+\CAS{ibidtracker-context-citetitle}{A[45], note avec citetitle{B}, A : Op. cit. (T-22)}
+x\footcite[45]{A} y\footnote{Voir \citetitle{B}.} z\VERIFIER\footcite{A}
+
+\end{document}

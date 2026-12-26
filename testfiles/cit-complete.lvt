@@ -103,4 +103,16 @@ x\VERIFIER\footcite{ENSI}
 \ECART{P-25, T-16}
 x\VERIFIER\footcite[45]{RELS}
 
+\CAS{these-pagetotal-feuillets}{THF : thèse comptée en feuillets, tel quel (T-30)}
+x\VERIFIER\footcite{THF}
+
+\CAS{livre-pagetotal-non-pagine}{LNP : pagetotal sans nombre, tel quel (T-30)}
+x\VERIFIER\footcite{LNP}
+
+\CAS{livre-pagetotal-crochets-fin}{LCF : pagetotal qui finit par un nombre entre crochets (T-30)}
+x\VERIFIER\footcite{LCF}
+
+\CAS{livre-pagetotal-colonnes}{LCO : bookpagination=column, pagetotal en texte (T-30)}
+x\VERIFIER\footcite{LCO}
+
 \end{document}

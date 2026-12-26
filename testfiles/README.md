@@ -190,6 +190,7 @@ Le styliste ne modifie jamais `testfiles/`, pas même pour retirer une marque
 | `loc-notes-numero` | notes de numéro explicite : `\footnotetext[n]`, notes de `tabularx` avec `hyperref` (T-22) |
 | `loc-option-ibidpage-true`, `loc-option-ibidpage-false` | option native `ibidpage` : page omise ou répétée après *Ibid.* (P-19) |
 | `loc-option-citepages-separate` | option native `citepages=separate` : page citée imprimée une seule fois (T-16) |
+| `loc-option-ibidtracker-context` | réglage natif `ibidtracker=context` : pas d'*Ibid.* sans page après une page (T-22) |
 | `loc-option-loccit` | option du style `loccit=true` (T-10) : *Loc. cit.* avec le titre, *Idem* toujours désactivé |
 | `loc-option-idem` | option du style `idem=true` (T-10) : *Idem* / *Eadem* (forme à décider), *Loc. cit.* toujours désactivé |
 

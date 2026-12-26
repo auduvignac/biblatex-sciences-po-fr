@@ -133,3 +133,19 @@ actuel: note 1: <sc>Bernard</sc>, Anne (2015). «~Partie un~». In~: <i>Livre en
 % T-16, comme liee-page ; P-25 : forme de @inbook
 note 1: <sc>Bernard</sc>, Anne. «~Une partie liée à un ensemble~» in <i>Livre entier</i>. Paris~: Seuil. 2018, p.\,45. <sc>Bernard</sc>, Anne. <i>Tome premier</i>. Paris~: Seuil. 2013. 210~p.\,; <sc>Bernard</sc>, Anne. <i>Tome second</i>. Paris~: Seuil. 2014. 220~p.
 actuel: note 1: <sc>Bernard</sc>, Anne (2018). «~Une partie liée à un ensemble~». In~: <i>Livre entier</i>. Paris~: Seuil, p.~40-50, p.~45. <sc>Bernard</sc>, Anne. <i>Tome premier</i>. Paris~: Seuil. 2013. 210~p.\,; <sc>Bernard</sc>, Anne. <i>Tome second</i>. Paris~: Seuil. 2014. 220~p.
+
+== these-pagetotal-feuillets | THF : thèse comptée en feuillets, tel quel (T-30)
+% T-30 : « p. » seulement si la valeur finit par un nombre
+note 1: <sc>Moreau</sc>, Lise. <i>Une thèse en feuillets</i>. Thèse de doctorat. Rennes~: Rennes 2. 2021. 312~f.
+
+== livre-pagetotal-non-pagine | LNP : pagetotal sans nombre, tel quel (T-30)
+% T-30
+note 1: <sc>Bernard</sc>, Anne. <i>Livre sans pagination</i>. Paris~: Seuil. 2017. non paginé.
+
+== livre-pagetotal-crochets-fin | LCF : pagetotal qui finit par un nombre entre crochets (T-30)
+% T-30
+note 1: <sc>Bernard</sc>, Anne. <i>Livre à cahier final</i>. Paris~: Seuil. 2019. 204 [viii]~p.
+
+== livre-pagetotal-colonnes | LCO : bookpagination=column, pagetotal en texte (T-30)
+% T-30 : unité de bookpagination, comme pour un nombre en chiffres
+note 1: <sc>Bernard</sc>, Anne. <i>Livre en colonnes</i>. Paris~: Seuil. 2020. env. 100~col.

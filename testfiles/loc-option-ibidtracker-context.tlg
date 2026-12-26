@@ -1,0 +1,8 @@
+% Attendu écrit à la main : dev/decisions.md, T-22.
+
+== ibidtracker-context | A, A : Ibid.
+note 2: <i>Ibid.</i>
+
+== ibidtracker-context-citetitle | A[45], note avec citetitle{B}, A : Op. cit. (T-22)
+% T-22 : pas d'Ibid. sans page après une citation avec page
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
