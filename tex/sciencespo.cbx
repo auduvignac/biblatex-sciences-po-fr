@@ -106,27 +106,37 @@
 % - un rang (\scpo@rank), qui avance une seule fois par note : ni une note
 %   imbriquée, ni \blxmkbibnote dans la note de \footcite ne le font avancer.
 % Les notes de fin ont leur propre série, distincte des notes de bas de page.
+% Les rangs sont des compteurs LaTeX : ils sont rétablis avec les autres quand
+% un contenu est composé plusieurs fois (tabularx, tabulary, amsmath, csquotes).
 \newcount\scpo@notecount
 \newcommand*{\scpo@currentnote}{}
-\newcount\scpo@footrank
-\newcount\scpo@endrank
+\newcounter{scpo@footrank}
+\newcounter{scpo@endrank}
+% beamer compose une diapositive une fois par étape (\pause)
+\ifdef{\resetcounteronoverlays}
+  {\resetcounteronoverlays{scpo@footrank}%
+   \resetcounteronoverlays{scpo@endrank}}
+  {}
 \newcommand*{\scpo@rank}{0}
 \newtoggle{scpo@endnote}
 \newcommand*{\scpo@newnote}[1]{%
   \iftoggle{blx@footnote}
     {}
-    {\global\advance#1\@ne
-     \edef\scpo@rank{\the#1}}%
+    {\stepcounter{#1}%
+     \edef\scpo@rank{\the\value{#1}}}%
   \toggletrue{blx@footnote}%
   \global\advance\scpo@notecount\@ne
   \edef\scpo@currentnote{\the\scpo@notecount}}
+% Dans une note de fin, une note de bas de page n'est pas imbriquée : elle
+% appartient à l'autre série
 \newcommand*{\scpo@footnotetrue}{%
-  \scpo@newnote\scpo@footrank
+  \iftoggle{scpo@endnote}{\togglefalse{blx@footnote}}{}%
+  \scpo@newnote{scpo@footrank}%
   \togglefalse{scpo@endnote}}
 % Une note de fin n'est jamais imbriquée
 \newcommand*{\scpo@endnotetrue}{%
   \togglefalse{blx@footnote}%
-  \scpo@newnote\scpo@endrank
+  \scpo@newnote{scpo@endrank}%
   \toggletrue{scpo@endnote}}
 \newcommand*{\scpo@patchnote}[2]{%
   \ifpatchable{#1}{\toggletrue{blx@footnote}}
@@ -135,7 +145,7 @@
     {}}
 % \footcite, dans une note de bas de page ou de fin (notetype) : la commande de
 % note a déjà fixé la série
-\scpo@patchnote{\blxmkbibnote}{\scpo@newnote\scpo@footrank}
+\scpo@patchnote{\blxmkbibnote}{\scpo@newnote{scpo@footrank}}
 % Commandes de note que biblatex modifie dans son propre \AtEndPreamble,
 % exécuté avant celui-ci
 \AtEndPreamble{%
@@ -328,16 +338,9 @@
   \csgdef{scpo@lastmulti@\scpo@context}{1}}
 
 % Contenu composé deux fois (tabularx, citation de csquotes) : la mémoire est
-% rétablie avec celles de biblatex, ainsi que le rang des notes.
-\newcommand*{\scpo@savedranks}{}
-\protected\appto\abx@savetrackers{%
-  \scpo@copymemory{}{saved@}%
-  \xdef\scpo@savedranks{%
-    \global\scpo@footrank\the\scpo@footrank\relax
-    \global\scpo@endrank\the\scpo@endrank\relax}}
-\protected\appto\abx@resttrackers{%
-  \scpo@copymemory{saved@}{}%
-  \scpo@savedranks}
+% rétablie avec celles de biblatex.
+\protected\appto\abx@savetrackers{\scpo@copymemory{}{saved@}}
+\protected\appto\abx@resttrackers{\scpo@copymemory{saved@}{}}
 
 % cite de verbose-trad1, sans le test \ifopcit : biblatex ne retient que la
 % dernière œuvre citée de chaque auteur, alors qu'Op. cit. s'imprime pour toute
