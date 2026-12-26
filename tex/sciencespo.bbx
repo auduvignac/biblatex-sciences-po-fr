@@ -314,6 +314,27 @@
        {\printonlinedefaultblock}}%
 }
 
+% --- PAGE CITÉE DANS UNE CITATION COMPLÈTE (T-16) ---
+% scpo:pages{<séparateur>}{<pages de l'entrée>} : la page citée (postnote),
+% après le séparateur et avec une espace fine, remplace le nombre de pages ou
+% les pages de la partie. Les pilotes qui n'appellent pas cette macro laissent
+% scpo:postnote (cbx) imprimer la page à la fin.
+\newbibmacro*{scpo:pages}[2]{%
+  \iftoggle{scpo@locator}
+    {\setunit{#1\midsentence}%
+     \begingroup
+     \renewcommand*{\ppspace}{\addnbthinspace}%
+     \printfield{postnote}%
+     \endgroup
+     \global\booltrue{scpo@locatorprinted}}
+    {#2}}
+
+% Nombre de pages d'un livre ou d'une thèse : pagetotal, sinon pages (T-30)
+\newbibmacro*{scpo:pagetotal}{%
+  \iffieldundef{pagetotal}
+    {\printfield{pages}}
+    {\printfield{pagetotal}}}
+
 % --- DRIVER POUR LIVRE (@book) ---
 \DeclareBibliographyDriver{book}{%
   \usebibmacro{bibindex}%
@@ -337,12 +358,11 @@
     {\adddot\space\printfield{year}}%
     {\adddot\space\printtext{\mkbibbrackets{\printfield{origyear}}}\space\printfield{year}}%
   \iffieldundef{note}{}{\adddot\space\printfield{note}}%
-  \adddot%
-  \addspace%
-  \printfield{pages}%
+  \setunit{\adddot\space}%
+  \usebibmacro{scpo:pages}{\adddot\space}{\usebibmacro{scpo:pagetotal}}%
   \iffieldundef{series}
     {}%
-    {\addspace\printtext{\mkbibparens{\printfield{series}%
+    {\setunit{\adddot\space}\printtext{\mkbibparens{\printfield{series}%
       \iffieldundef{number}{}{\addcomma\space\printfield{number}}}}}%
   \iffieldundef{url}{}{\newunit\newblock\printonlineaccess}%
   \usebibmacro{finentry}%
@@ -367,12 +387,13 @@
   \printlist{publisher}%
   \adddot\space%
   \printfield{year}%
-  \adddot%
-  \addspace%
-  \iffieldpages{pages}
-    {\printtext{\bibstring{pages}\addnbspace}}
-    {\printtext{\bibstring{page}\addnbspace}}%
-  \printfield{pages}%
+  \usebibmacro{scpo:pages}{\addcomma\space}{%
+    \adddot%
+    \addspace%
+    \iffieldpages{pages}
+      {\printtext{\bibstring{pages}\addnbspace}}
+      {\printtext{\bibstring{page}\addnbspace}}%
+    \printfield{pages}}%
   \iffieldundef{series}
     {}
     {\adddot\space\mkbibparens{\printfield{series}%
@@ -398,17 +419,19 @@
   \printarticleissuetitle%
   \addcomma\space%
   \iffieldundef{monthtext}{\printfield{month}\addspace\printfield{year}}{\printfield{monthtext}}%
-  \addcomma\space%
-  \iffieldundef{volume}{}{\printtext{vol.\addnbspace}\printfield{volume}\addcomma\space}%
+  \setunit{\addcomma\space}%
+  \iffieldundef{volume}{}{\printtext{vol.\addnbspace\printfield{volume}}}%
+  \setunit{\addcomma\space}%
   \iffieldundef{number}{}{\printtext{n\textsuperscript{o}\addnbspace\printfield{number}}}%
-  \iffieldundef{pages}
-    {}
-    {%
-      \addcomma\space%
-      \iffieldpages{pages}
-        {\printtext{pp.\addnbspace}}
-        {\printtext{p.\addnbspace}}%
-      \printfield{pages}}%
+  \setunit{\addcomma\space}%
+  \usebibmacro{scpo:pages}{\adddot\space}{%
+    \iffieldundef{pages}
+      {}
+      {%
+        \iffieldpages{pages}
+          {\printtext{pp.\addnbspace}}
+          {\printtext{p.\addnbspace}}%
+        \printfield{pages}}}%
   % Pour les articles institutionnels: afficher le nom complet de l'institution
   % après les informations de revue quand un sigle court a été utilisé en tête.
   \ifboolexpr{
@@ -420,9 +443,9 @@
     and
     not test {\iflistundef{institution}}
   }
-    {\adddot\space\printlist{institution}}
+    {\setunit{\adddot\space}\printlist{institution}}
     {}%
-  \iffieldundef{url}{}{\adddot\space\printonlineaccess}%
+  \iffieldundef{url}{}{\setunit{\adddot\space}\printonlineaccess}%
   \usebibmacro{finentry}%
 }
 
@@ -449,12 +472,11 @@
     {}%
   \adddot\space%
   \printfield{year}%
-  \iffieldundef{pages}
-    {}
-    {\adddot\space\printfield{pages}}%
+  \setunit{\adddot\space}%
+  \usebibmacro{scpo:pages}{\adddot\space}{\usebibmacro{scpo:pagetotal}}%
   \iffieldundef{url}
     {}
-    {\adddot\space\printonlineaccess}%
+    {\setunit{\adddot\space}\printonlineaccess}%
   \usebibmacro{finentry}%
 }
 
@@ -528,9 +550,7 @@
   \setunit{\adddot\space}%
   \printfield{note}%
   \setunit{\adddot\space}%
-  \iffieldundef{pagetotal}
-    {\printfield{pages}}
-    {\printfield{pagetotal}}%
+  \usebibmacro{scpo:pages}{\adddot\space}{\usebibmacro{scpo:pagetotal}}%
   \iffieldundef{url}{}{\newunit\newblock\printonlineaccess}%
   \usebibmacro{finentry}%
 }
