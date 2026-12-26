@@ -1,0 +1,13 @@
+% Attendu écrit à la main : dev/decisions.md, T-01, T-22, P-06 (issue #56).
+
+== perpage-note-libre | B, A ; page suivante : note libre, A : Op. cit. (T-01)
+% T-01 : la note précédente ne cite rien
+note 2: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+
+== perpage-suivante | B, A ; première note de la page suivante : A : Ibid. (P-06)
+% P-06 : Ibid. reste autorisé sur une nouvelle page
+note 1: <i>Ibid.</i>
+
+== perpage-suivante-page | A[45] ; première note de la page suivante : A[45] : Ibid. seul (P-06, P-19)
+% P-06, P-19
+note 1: <i>Ibid.</i>

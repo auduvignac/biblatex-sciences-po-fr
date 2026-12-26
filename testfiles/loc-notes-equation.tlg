@@ -1,0 +1,8 @@
+% Attendu écrit à la main : dev/decisions.md, T-01, T-22 (issue #56).
+
+== equation-ibid | A, puis dans un align : A, note libre : Ibid. (T-22)
+note 2: <i>Ibid.</i>
+
+== equation-note-libre | A, puis dans un align : note libre, A : Op. cit. (T-01)
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+actuel: note 3: <i>Ibid.</i>

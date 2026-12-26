@@ -1,0 +1,33 @@
+% Attendu écrit à la main : dev/decisions.md, T-01, T-22, P-06 (issue #56).
+
+== chapitre-note-libre | B, A ; chapitre suivant : note libre, A : Op. cit. (T-01)
+% T-01 : la note précédente ne cite rien
+note 2: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+
+== chapitre-note-libre-page | A[45] ; chapitre suivant : note libre, A[45] : Op. cit. p. 45 (T-01)
+% T-01 ; T-14
+note 2: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i> p.~45.
+
+== chapitre-deux-notes-libres | A ; chapitre suivant : deux notes libres, A : Op. cit. (T-01)
+% T-01
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+
+== chapitre-suivant | B, A ; première note du chapitre suivant : A : Ibid. (T-22)
+% T-22 : la CSL ignore les chapitres, comme les pages (P-06)
+note 1: <i>Ibid.</i>
+
+== chapitre-suivant-page | A[45] ; première note du chapitre suivant : A[46] : Ibid. p. 46 (T-22)
+% T-22, T-15
+note 1: <i>Ibid.</i> p.~46.
+
+== chapitre-suivant-multicite | A et B ; première note du chapitre suivant : B : Op. cit. (T-22)
+% T-22 : la note précédente cite deux œuvres
+note 1: <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. <i>Op.~cit.</i>
+
+== chapitre-suite | A ; chapitre suivant : B, B : Ibid. (T-22)
+% T-22 : deux notes successives du deuxième chapitre
+note 2: <i>Ibid.</i>
+
+== chapitre-suite-note-libre | A ; chapitre suivant : B, note libre, B : Op. cit. (T-01)
+% T-01
+note 3: <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. <i>Op.~cit.</i>

@@ -19,4 +19,7 @@ x\footcite{A,B} y\footnotemark[9]\VERIFIER\footnotetext[9]{\cite{B}.}
 \CAS{tabularx-ibid}{dans un tabularx, A, puis A : Ibid. (T-22)}
 \begin{tabularx}{8cm}{X}x\footnote{\cite{A}.\VERIFIER} y\footcite{A}\\\end{tabularx}
 
+\CAS{tabularx-note-libre}{A, note libre, A dans un tabularx : Op. cit. (T-01)}
+\begin{tabularx}{8cm}{X}x\footcite{A} y\footnote{Note libre.\VERIFIER} z\footcite{A}\\\end{tabularx}
+
 \end{document}

@@ -1,0 +1,22 @@
+% Numérotation des notes qui repart à 1 à chaque page (footmisc, issue #56).
+\documentclass{article}
+\usepackage[perpage]{footmisc}
+\input{scpo-test}
+\begin{document}
+
+\CAS{perpage-note-libre}{B, A ; page suivante : note libre, A : Op. cit. (T-01)}
+x\footcite{B} y\footcite{A}
+\newpage
+z\footnote{Note libre.} t\VERIFIER\footcite{A}
+
+\CAS{perpage-suivante}{B, A ; première note de la page suivante : A : Ibid. (P-06)}
+x\footcite{B} y\footcite{A}
+\newpage
+z\VERIFIER\footcite{A}
+
+\CAS{perpage-suivante-page}{A[45] ; première note de la page suivante : A[45] : Ibid. seul (P-06, P-19)}
+x\footcite[45]{A}
+\newpage
+y\VERIFIER\footcite[45]{A}
+
+\end{document}

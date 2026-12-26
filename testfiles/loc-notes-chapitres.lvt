@@ -1,0 +1,47 @@
+% Numérotation des notes qui repart à 1 à chaque chapitre (issue #56) :
+% Ibid. dépend de la suite réelle des notes, pas de leur numéro.
+\documentclass[oneside]{report}
+\input{scpo-test}
+\begin{document}
+
+\CAS{chapitre-note-libre}{B, A ; chapitre suivant : note libre, A : Op. cit. (T-01)}
+x\footcite{B} y\footcite{A}
+\chapter{Deux}
+z\footnote{Note libre.} t\VERIFIER\footcite{A}
+
+\CAS{chapitre-note-libre-page}{A[45] ; chapitre suivant : note libre, A[45] : Op. cit. p. 45 (T-01)}
+x\footcite[45]{A}
+\chapter{Deux}
+y\footnote{Note libre.} z\VERIFIER\footcite[45]{A}
+
+\CAS{chapitre-deux-notes-libres}{A ; chapitre suivant : deux notes libres, A : Op. cit. (T-01)}
+x\footcite{A}
+\chapter{Deux}
+y\footnote{Note libre.} z\footnote{Autre note libre.} t\VERIFIER\footcite{A}
+
+\CAS{chapitre-suivant}{B, A ; première note du chapitre suivant : A : Ibid. (T-22)}
+x\footcite{B} y\footcite{A}
+\chapter{Deux}
+z\VERIFIER\footcite{A}
+
+\CAS{chapitre-suivant-page}{A[45] ; première note du chapitre suivant : A[46] : Ibid. p. 46 (T-22)}
+x\footcite[45]{A}
+\chapter{Deux}
+y\VERIFIER\footcite[46]{A}
+
+\CAS{chapitre-suivant-multicite}{A et B ; première note du chapitre suivant : B : Op. cit. (T-22)}
+x\footcite{A,B}
+\chapter{Deux}
+y\VERIFIER\footcite{B}
+
+\CAS{chapitre-suite}{A ; chapitre suivant : B, B : Ibid. (T-22)}
+x\footcite{A}
+\chapter{Deux}
+y\footcite{B} z\VERIFIER\footcite{B}
+
+\CAS{chapitre-suite-note-libre}{A ; chapitre suivant : B, note libre, B : Op. cit. (T-01)}
+x\footcite{A}
+\chapter{Deux}
+y\footcite{B} z\footnote{Note libre.} t\VERIFIER\footcite{B}
+
+\end{document}
