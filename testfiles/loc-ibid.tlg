@@ -93,3 +93,40 @@ note 2: <i>Ibid.</i> chap.~3.
 % T-22 : pas d'Ibid. sans page après une citation avec page (position de la CSL) : Op. cit.
 note 2: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
 actuel: note 2: <i>Ibid.</i>
+
+== ibid-puis-sans-page | A, A[45], A : Op. cit. après une citation avec page (T-22)
+% T-22 : la citation précédente (note 2) a une page, celle-ci non
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+actuel: note 3: <i>Ibid.</i>
+
+== ibid-retour | A[45], A, A : Ibid. à nouveau, deux citations sans page (T-22)
+% T-22 : la note 2 n'a pas de page, la position redevient ibid
+note 3: <i>Ibid.</i>
+
+== ibid-apres-chapitre | A[chap. 3], puis A : Op. cit., une indication vaut une page (T-22, T-20)
+% T-22 : position de la CSL, qui ne distingue pas page et chapitre (locator)
+note 2: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+actuel: note 2: <i>Ibid.</i>
+
+== ibid-apres-footfullcite-page | footfullcite A[45], puis A : Op. cit. (T-22)
+% T-22
+note 2: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+actuel: note 2: <i>Ibid.</i>
+
+== ibid-multicite-page | A, puis footcites[45]{A}{GSF1} : Ibid. p. 45 en tête (T-22)
+% T-22 ; T-15 : « Ibid. p. 45 »
+note 2: <i>Ibid.</i> p.~45\,; <sc>Martin</sc>, Claire. <i>Premier essai</i>. Paris~: Seuil. 2010.
+actuel: note 2: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i> p.~45\,; <sc>Martin</sc>, Claire. <i>Premier essai</i>. Paris~: Seuil. 2010.
+
+== ibid-multicite-meme-page | A[45], puis footcites[45]{A}{GSF1} : Ibid. seul en tête (T-22, P-19)
+% T-22 ; P-19 : même page
+note 2: <i>Ibid.</i>\,; <sc>Martin</sc>, Claire. <i>Premier essai</i>. Paris~: Seuil. 2010.
+actuel: note 2: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i> p.~45\,; <sc>Martin</sc>, Claire. <i>Premier essai</i>. Paris~: Seuil. 2010.
+
+== ibid-multicite-sans-page | A[45], puis footcite{A,GSF1} : Op. cit. en tête, sans page après une page (T-22)
+% T-22 : les deux règles ensemble ; ne doit pas devenir Ibid.
+note 2: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>\,; <sc>Martin</sc>, Claire. <i>Premier essai</i>. Paris~: Seuil. 2010.
+
+== ibid-sigle-apres-page | SH[45], puis SH : le sigle seul (T-08, T-22)
+% T-08 : le sigle tient lieu d'Ibid. et d'Op. cit.
+note 2: DPT.

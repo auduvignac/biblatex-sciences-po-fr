@@ -219,3 +219,88 @@
   year      = {2012},
   pages     = {5-9},
 }
+
+% Citation complète avec page citée (T-16, T-30) : ce qui suit la page.
+% Date en mai : pas d'abréviation, pour ne pas mêler P-17 à ces cas.
+@book{LC,
+  author    = {Bernard, Anne},
+  title     = {Livre en collection},
+  location  = {Paris},
+  publisher = {Seuil},
+  year      = {2005},
+  pagetotal = {119},
+  series    = {Collection test},
+}
+
+@book{LU,
+  author    = {Bernard, Anne},
+  title     = {Livre en ligne},
+  location  = {Paris},
+  publisher = {Seuil},
+  year      = {2006},
+  pagetotal = {265},
+  url       = {https://example.org/livre},
+  urldate   = {2023-05-04},
+}
+
+@article{ART,
+  author       = {Martin, Claire},
+  title        = {Un article},
+  journaltitle = {Revue test},
+  year         = {2015},
+  volume       = {3},
+  number       = {1},
+  pages        = {1-5},
+}
+
+@article{ARU,
+  author       = {Martin, Claire},
+  title        = {Un article en ligne},
+  journaltitle = {Revue test},
+  year         = {2016},
+  volume       = {4},
+  number       = {2},
+  pages        = {10-15},
+  url          = {https://example.org/article},
+  urldate      = {2023-05-04},
+}
+
+% Entrées de dictionnaire, avec et sans auteur (guide 2026, p. 5-6 ; P-26)
+@inreference{DIC,
+  author    = {Durand, Paul},
+  title     = {Démocratie},
+  editor    = {Leca, Jean},
+  booktitle = {Encyclopédie politique},
+  location  = {Paris},
+  publisher = {Seuil},
+  year      = {2011},
+  pages     = {24-26},
+}
+
+@inreference{DICSA,
+  title     = {Collection},
+  booktitle = {Encyclopédie des arts},
+  location  = {Paris},
+  publisher = {Seuil},
+  year      = {2009},
+  pages     = {30-32},
+}
+
+@thesis{TH,
+  author      = {Moreau, Lise},
+  title       = {Une controverse},
+  type        = {Thèse de doctorat},
+  location    = {Rennes},
+  institution = {Rennes 2},
+  year        = {2018},
+  pages       = {489},
+}
+
+% Rapport avec auteur (sans T-04) et nombre de pages
+@report{RA,
+  author      = {Durand, Paul},
+  title       = {Rapport test},
+  institution = {Institut test},
+  year        = {2018},
+  pagetotal   = {134},
+}

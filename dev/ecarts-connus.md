@@ -1,13 +1,13 @@
 # Écarts connus du style
 
-*Dernière mise à jour : 2026-12-26, 37 écarts, 2 cas à décider, 1 cas hors périmètre.*
+*Dernière mise à jour : 2026-12-26, 56 écarts, 2 cas à décider, 1 cas hors périmètre.*
 
 Ce document explique les écarts connus que la CI signale (job `conformite` rouge tant qu'il en reste, décision T-11). Il est **tenu à jour par le testeur** : chaque fois qu'il ajoute une marque `\ECART` ou en retire une (protocole de `testfiles/README.md`), il met ce fichier à jour dans le même commit. En cas de désaccord, la suite de tests fait foi : `make check SCPO_VERBOSE=1` et le rapport `build/l3build/test/<test>.xetex.rapport` donnent l'état exact.
 
 ## Comment lire ce document
 
 - Un **écart connu** est un cas de test dont le rendu attendu (écrit d'après `dev/decisions.md`, le guide 2026 ou la CSL) diffère du rendu produit par le style aujourd'hui. Il est marqué `\ECART{…}` dans le test, avec **tous** les points de `decisions.md` nécessaires pour qu'il passe (par exemple `\ECART{T-05, T-07}`). Le résumé de la CI compte les écarts par point : un même cas y figure sous chacun de ses points. Le `.tlg` enregistre aussi le rendu fautif de chaque écart (lignes `actuel:`, la colonne « Obtenu » de ce document) : si ce rendu change sans devenir conforme, le test échoue (« écart modifié »), même dans le job `non-regression`.
-- Les **cas** (`seq03`, `seq10`…) renvoient au tableau des séquences de `dev/cartographie/04-locutions-latines.md` § 8. Ils sont rangés dans `testfiles/loc-ibid.lvt`, `loc-opcit.lvt`, `loc-contextes.lvt` et `loc-loccit.lvt` (chargé avec `loccittracker=context`) ; les options du style ont leurs fichiers : `loc-option-loccit.lvt` (`loccit=true`), `loc-option-idem.lvt` (`idem=true`), `loc-option-ibidpage-true.lvt` et `loc-option-ibidpage-false.lvt`. Les cas ajoutés depuis portent un nom descriptif (`opcit-article`, `loccit-livre`…).
+- Les **cas** (`seq03`, `seq10`…) renvoient au tableau des séquences de `dev/cartographie/04-locutions-latines.md` § 8. Ils sont rangés dans `testfiles/loc-ibid.lvt`, `loc-opcit.lvt`, `loc-contextes.lvt`, `cit-complete.lvt` (citation complète, avec et sans page, par type) et `loc-loccit.lvt` (chargé avec `loccittracker=context`) ; les options du style ont leurs fichiers : `loc-option-loccit.lvt` (`loccit=true`), `loc-option-idem.lvt` (`idem=true`), `loc-option-ibidpage-true.lvt` et `loc-option-ibidpage-false.lvt`. Les cas ajoutés depuis portent un nom descriptif (`opcit-article`, `loccit-livre`…).
 - Un cas **hors périmètre** (`\HORSPERIMETRE{T-xx}`) décrit un usage que `decisions.md` exclut (point T-xx) : son rendu n'est pas comparé ni compté, mais toute erreur TeX le fait échouer (le document doit compiler).
 - **Œuvres de test** (`testfiles/support/fixtures.bib`), décrites dans la forme de la bibliographie, qui est aussi celle de la citation complète en note (T-16) :
 
@@ -33,6 +33,11 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
   | ANO | *Livre anonyme*. Paris : Seuil. 1999. (livre sans auteur) |
   | CHI | BERNARD, Anne. « La partie du livre » in *Livre entier*. Paris : Seuil. 2012, p. 10‑20 (`@inbook`) |
   | SUP | BERNARD, Anne. « Une préface » in *Livre entier*. Paris : Seuil. 2012, p. 5‑9 (`@suppbook`) |
+  | LC, LU | BERNARD, Anne. *Livre en collection* (2005, 119 p., collection) ; *Livre en ligne* (2006, 265 p., URL) |
+  | ART, ARU | MARTIN, Claire. « Un article » ; « Un article en ligne » (avec URL). *Revue test* |
+  | DIC, DICSA | entrées de dictionnaire (`@inreference`) : DURAND, Paul. « Démocratie » in Jean LECA (dir.) ; « Collection », sans auteur ni directeur |
+  | TH | MOREAU, Lise. *Une controverse*. Thèse de doctorat, 489 p. |
+  | RA | DURAND, Paul. *Rapport test*. Institut test. 2018. 134 p. |
   | N | DURAND, Paul. *Réponse*, dont le champ `note` contient `\cite[12]{B}` (hors périmètre, T-23) |
 
 - **Notation** : « A, B, A » veut dire trois notes successives citant A, puis B, puis A. La note examinée est la dernière. « A[45] » cite A avec la page 45. Les noms en majuscules (DUPONT) sont en petites capitales dans le PDF.
@@ -42,18 +47,19 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
 | Cause | Ce qui ne va pas | Cas | Nombre |
 |---|---|---|---|
 | [T-05](#t-05--une-citation-dans-le-texte-compte-pour-les-notes) | une citation dans le texte n'est pas « déjà citée » pour les notes | seq15, 15b, 16 | 3 |
-| [T-16](#t-16--citation-complète--la-forme-du-guide) | citation complète avec page : « 2001., p. 45 » au lieu de « 2001. p. 45 » ; page d'un rapport ou d'un chapitre | seq06fp, 06p, 23f, 23ip, 23j (avec T-30), rapport-complet-page (avec T-04, P-16), chapitre-page (avec T-28) | 7 |
-| [T-30](#t-30--nombre-de-pages-dun-livre) | nombre de pages d'un livre (`pagetotal`) non imprimé | seq06a, 06f, 23i, 23k (ces deux-là avec T-06), 26 (avec P-44), multicite-second | 6 |
+| [T-16](#t-16--citation-complète--la-forme-du-guide) | citation complète avec page : « 2001., p. 45 » au lieu de « 2001. p. 45 » ; page d'un rapport ou d'un chapitre | seq06fp, 06p, 23f, 23ip, 23j (avec T-30), rapport-complet-page (avec T-04, P-16), chapitre-page (avec T-28), livre-collection-page, livre-url-page, livre-repli-page, livre-chapitre, these-page, rapport-pagetotal-page, article-page et article-url-page (avec P-28, T-31), dictionnaire-page (avec P-26, T-28), dictionnaire-sans-auteur-page (avec P-26) | 17 |
+| [T-30](#t-30--nombre-de-pages-dun-livre) | nombre de pages d'un livre (`pagetotal`) non imprimé | seq06a, 06f, 23i, 23k (ces deux-là avec T-06), 26 (avec P-44), multicite-second, livre-collection | 7 |
+| [P-28, T-28, P-26](#p-28-t-28-p-26--articles-chapitres-entrées-de-dictionnaire) | article, chapitre, entrée de dictionnaire sans page citée | article-complet (P-28, T-31, T-19), chapitre-complet (T-28, T-19), dictionnaire-complet (P-26, T-28, T-19) | 3 |
 | [T-04](#t-04--op-cit-dun-rapport-ou-dune-page-web-sans-auteur) | rapport ou page web sans auteur : pas de petites capitales | seq17-opcit, seq19, opcit-rapport-court, loccit-web, fin-note-titre-exclamation | 5 |
 | [T-18](#t-18--titre-qui-finit-par----ou---) | point absent après un titre entre guillemets qui finit par « ? » ou « ! » (issue #50) | opcit-titre-question, opcit-titre-exclamation (avec T-04) | 2 |
 | [T-19](#t-19--plages-de-pages) | plage de pages : trait d'union simple, plage abrégée non développée | opcit-plage, opcit-plage-abregee, ibid-plage | 3 |
 | [T-08, T-21, T-25](#t-08-t-21-t-25--sigles) | sigle : « 2004. (ci-après DPT) », « DPT, p. 45 » au lieu de « DPT. p. 45 », page mal placée en première citation | seq24, sigle-page, sigle-opcit, sigle-meme-page, sigle-premiere-page | 5 |
-| [T-22](#t-22--ibid-selon-la-position-de-la-csl) | *Ibid.* absent en tête d'une citation multiple, présent après une citation avec page | ibid-multicite (avec T-30), ibid-apres-page | 2 |
+| [T-22](#t-22--ibid-selon-la-position-de-la-csl) | *Ibid.* absent en tête d'une citation multiple, présent après une citation avec page | ibid-multicite (avec T-30), ibid-apres-page, ibid-puis-sans-page, ibid-apres-chapitre, ibid-apres-footfullcite-page, ibid-multicite-page, ibid-multicite-meme-page | 7 |
 | [P-24, T-06](#p-24-t-06--pas-de-point-final-dans-le-corps-du-texte) | citations dans le texte (`\fullcite`, `\parencite`) : point final et espace en trop | seq23b, 23c | 2 |
 | [T-12](#t-12--textcite--le-nom-dans-lordre-naturel) | `\textcite` : « DUPONT, Jean¹ » au lieu de « Jean Dupont¹ » | seq23e | 1 |
 | [T-06, T-07…](#seq23--citations-dans-le-corps-du-texte-t-06-t-07) | citations dans le texte : *Ibid.*, point final, nombre de pages | seq23 | 1 |
 
-La colonne « Nombre » compte les cas de la colonne « Cas », c'est-à-dire ceux qui relèvent surtout de cette cause ; un cas n'y figure qu'une fois. Le total par point, chaque cas étant compté sous chacun de ses points, est celui du résumé de la CI (par exemple, T-30 : 6 cas listés + seq23j, seq23 et ibid-multicite = 9).
+La colonne « Nombre » compte les cas de la colonne « Cas », c'est-à-dire ceux qui relèvent surtout de cette cause ; un cas n'y figure qu'une fois. Le total par point, chaque cas étant compté sous chacun de ses points, est celui du résumé de la CI (par exemple, T-30 : 7 cas listés + seq23j, seq23 et ibid-multicite = 10).
 
 **Attention aux dépendances** : beaucoup de cas ne passeront qu'après **plusieurs** corrections. seq15b ne passera qu'avec T-05 **et** T-07, seq23 qu'avec trois corrections. Le [tableau final](#ce-quil-faut-pour-que-chaque-cas-passe) indique, pour chaque cas, toutes les corrections nécessaires.
 
@@ -114,9 +120,26 @@ Le cas voisin **seq15c** (A en note, B dans le texte, A en note → « *Ibid.* �
 | rapport-complet-page | note (R2[12], rapport) | INSEE. *Démographie de la France en 2020*. Institut national de la statistique et des études économiques. 2021. p. 12. | Insee. … 2021, p. 12. (virgule ; et T-04, P-16) |
 | chapitre-page | note (CH[15], chapitre) | MARTIN, Claire. « La démocratie en question » in Jean LECA (dir.). *Un livre collectif*. Paris : Seuil. 2010, p. 15. | … in Jean LECA. … 2010. p. 10-20, p. 15. (pages du chapitre gardées ; « (dir.) » absent, T-28) |
 
+Par type et par élément suivant (`cit-complete.lvt`) :
+
+| Cas | Attendu (fin de la citation) | Obtenu |
+|---|---|---|
+| livre-collection-page | … Seuil. 2005. p. 45. (Collection test). | … 2005. (Collection test), p. 45. |
+| livre-url-page | … 2006. p. 45. URL : … [consulté le 4 mai 2023]. | … 2006. URL : … [consulté le 4 mai 2023], p. 45. |
+| livre-repli-page | … 1990. p. 45. | … 1990. 250 p. P. 45. |
+| livre-chapitre | … 2001. chap. 3. | … 2001., chap. 3. |
+| these-page | … Rennes : Rennes 2. 2018. p. 45. | … 2018. 489 p., p. 45. |
+| rapport-pagetotal-page | … 2018. p. 12. | … 2018. 134 p. p. 12. |
+| article-page | … *Revue test*. 2015, vol. 3 nº 1. p. 3. | … *Revue test*, 2015, vol. 3, nº 1, pp. 1-5, p. 3. |
+| article-url-page | … vol. 4 nº 2. p. 12. URL : … | … vol. 4, nº 2, pp. 10-15. URL : …, p. 12. |
+| dictionnaire-page | … « Démocratie » in Jean LECA (dir.). … 2011, p. 25. | … *Démocratie* in Jean LECA. … 2011. p. p. 24-26, p. 25. |
+| dictionnaire-sans-auteur-page | « Collection » in *Encyclopédie des arts*. … 2009, p. 31. | *Collection* in. *Encyclopédie des arts*. … 2009. p. p. 30-32, p. 31. |
+
+La page se place donc **dans** la citation complète, à l'endroit du nombre de pages, et non à la fin : la collection et l'URL la suivent.
+
 Chaque commande de citation simple du style est couverte : `\footcite` (seq06, seq06a, seq06p), `\footfullcite` (seq06f, seq06fp), `\cite` (seq23, seq23f), `\fullcite` (seq23b, seq23i, seq23ip), `\parencite` (seq23c), `\autocite` (seq23d), `\textcite` (seq23e), `\smartcite` (seq23g), `\footcitetext` (seq23h). Les commandes multiples de biblatex (`\cites`, `\parencites`, `\footcites`, `\footcitetexts`, `\smartcites`, `\textcites`) enchaînent ces commandes simples avec le séparateur `\multicitedelim` : seq23j (`\footcites`, en note) et seq23k (`\cites`, dans le texte) vérifient ce séparateur.
 
-L'omission du nombre de pages quand une page est citée est vérifiée sur les deux chemins du style : seq06p et seq23f (citations), seq06fp et seq23ip (pilotes de la bibliographie). La ponctuation devant la page selon le type l'est pour un livre (seq06p), un rapport (rapport-complet-page) et un chapitre (chapitre-page) ; l'article, l'entrée de dictionnaire et la presse restent à tester (lot presse pour cette dernière).
+L'omission du nombre de pages quand une page est citée est vérifiée sur les deux chemins du style : seq06p et seq23f (citations), seq06fp et seq23ip (pilotes de la bibliographie). La ponctuation devant la page selon le type l'est pour un livre (seq06p), un rapport (rapport-complet-page) et un chapitre (chapitre-page) ; l'article, l'entrée de dictionnaire et la thèse le sont dans `cit-complete.lvt` ; la presse reste à tester (lot presse).
 
 **Où ça se joue** : la page citée passe par `scpo:postnote`, qui met `postnotedelim` (virgule) après le point de l'année, ne retire pas les pages d'un chapitre et ne choisit pas la ponctuation selon le type.
 
@@ -133,11 +156,27 @@ L'omission du nombre de pages quand une page est citée est vérifiée sur les d
 | seq23i | texte (`\fullcite{A}`) | … Paris : Seuil. 2001. 100 p. | … 2001.␣ (et T-06) |
 | seq23k | texte (`\cites{A}{B}`) | … Seuil. 2001. 100 p. ; FITOUSSI, Jean-Paul. … Arléa. 1995. 318 p. | … 2001. ; … 1995.␣ (et T-06) |
 | seq26 | note (A ; A ; A[45]) | … Seuil. 2001. 100 p. ; *Ibid.* ; *Ibid.* p. 45. | … 2001. ; … (espace sécable avant « ; », P-44) |
+| livre-collection | note (LC, première citation) | … Seuil. 2005. 119 p. (Collection test). | … 2005. (Collection test). |
 | multicite-second | note (A, puis `\footcite{B,A}`) | FITOUSSI, Jean-Paul. … Arléa. 1995. 318 p. ; DUPONT, Jean. *Premier livre*. *Op. cit.* | … 1995. ; DUPONT… |
 
 Cumulent T-30 avec d'autres points : seq23 (lignes 1 et 4), seq23j, ibid-multicite.
 
 **Où ça se joue** : le pilote `book` de `sciencespo.bbx` n'imprime pas `pagetotal` (seul le format `[report]` existe) ; il imprime `pages` brut.
+
+---
+
+## P-28, T-28, P-26 — Articles, chapitres, entrées de dictionnaire
+
+Forme de la citation complète **sans** page citée, préalable à celle avec page (T-16).
+
+| Cas | Attendu | Obtenu |
+|---|---|---|
+| article-complet | MARTIN, Claire. « Un article ». *Revue test*. 2015, vol. 3 nº 1. p. 1‑5. | … *Revue test*, 2015, vol. 3, nº 1, pp. 1-5. |
+| chapitre-complet | MARTIN, Claire. « La démocratie en question » in Jean LECA (dir.). *Un livre collectif*. Paris : Seuil. 2010, p. 10‑20. | … in Jean LECA. … 2010. p. 10-20. |
+| dictionnaire-complet | DURAND, Paul. « Démocratie » in Jean LECA (dir.). *Encyclopédie politique*. Paris : Seuil. 2011, p. 24‑26. | … *Démocratie* in Jean LECA. … 2011. p. p. 24-26. |
+
+**Où ça se joue** : pilotes `article` et `incollection` de `sciencespo.bbx` ; `@inreference` n'a pas de pilote propre (repli de biblatex sur `incollection`), d'où l'italique du titre et « p. p. ».
+
 ---
 
 ## T-04 — *Op. cit.* d'un rapport ou d'une page web sans auteur
@@ -213,6 +252,13 @@ La forme d'une indication qui n'est pas une page (T-20 : « *Op. cit.* chap. 3. 
 |---|---|---|---|
 | ibid-multicite | A, puis `\footcite{A,B}` | *Ibid.* ; FITOUSSI, Jean-Paul. *Le débat interdit…* Paris : Arléa. 1995. 318 p. | DUPONT, Jean. *Premier livre*. *Op. cit.* ; … 1995. (et T-30) |
 | ibid-apres-page | A[45], puis A | DUPONT, Jean. *Premier livre*. *Op. cit.* | *Ibid.* |
+| ibid-puis-sans-page | A, A[45], A | (3e note) DUPONT, Jean. *Premier livre*. *Op. cit.* | *Ibid.* |
+| ibid-apres-chapitre | A[chap. 3], puis A | DUPONT, Jean. *Premier livre*. *Op. cit.* | *Ibid.* |
+| ibid-apres-footfullcite-page | `\footfullcite[45]{A}`, puis A | DUPONT, Jean. *Premier livre*. *Op. cit.* | *Ibid.* |
+| ibid-multicite-page | A, puis `\footcites[45]{A}{GSF1}` | *Ibid.* p. 45 ; MARTIN, Claire. … | DUPONT, Jean. *Premier livre*. *Op. cit.* p. 45 ; … |
+| ibid-multicite-meme-page | A[45], puis `\footcites[45]{A}{GSF1}` | *Ibid.* ; MARTIN, Claire. … | DUPONT, Jean. *Premier livre*. *Op. cit.* p. 45 ; … |
+
+Depuis P-19, « *Ibid.* » seul se lit « même page » : ce défaut trompe le lecteur, il est donc prioritaire. Déjà conformes, à ne pas casser : ibid-retour (A[45], A, A), ibid-multicite-sans-page (A[45], puis `\footcite{A,GSF1}`), ibid-sigle-apres-page (SH[45], puis SH).
 
 A en second dans une citation multiple (multicite-second) donne déjà *Op. cit.*
 
@@ -274,9 +320,15 @@ Aux lignes 1 et 4, le point de « 100 p. » et « 318 p. » est celui de l'abré
 
 | Cas | Corrections nécessaires |
 |---|---|
-| seq06fp, 06p, 23f, 23ip | T-16 |
+| seq06fp, 06p, 23f, 23ip, livre-collection-page, livre-url-page, livre-repli-page, livre-chapitre, these-page, rapport-pagetotal-page | T-16 |
+| article-page, article-url-page | T-16 + P-28 + T-31 |
+| article-complet | P-28 + T-31 + T-19 |
+| chapitre-complet | T-28 + T-19 |
+| dictionnaire-complet | P-26 + T-28 + T-19 |
+| dictionnaire-page | T-16 + P-26 + T-28 |
+| dictionnaire-sans-auteur-page | T-16 + P-26 |
 | seq23j | T-16 + T-30 |
-| seq06a, 06f, multicite-second | T-30 |
+| seq06a, 06f, multicite-second, livre-collection | T-30 |
 | seq23i, 23k | T-30 + T-06 |
 | seq26 | T-30 + P-44 |
 | rapport-complet-page | T-16 + T-04 (avec P-16) |
@@ -292,14 +344,14 @@ Aux lignes 1 et 4, le point de « 100 p. » et « 318 p. » est celui de l'abré
 | opcit-titre-exclamation | T-18 + T-04 (avec P-16) |
 | opcit-plage, opcit-plage-abregee, ibid-plage | T-19 |
 | ibid-multicite | T-22 + T-30 |
-| ibid-apres-page | T-22 |
+| ibid-apres-page, ibid-puis-sans-page, ibid-apres-chapitre, ibid-apres-footfullcite-page, ibid-multicite-page, ibid-multicite-meme-page | T-22 |
 | seq15, 16 | T-05 |
 | seq15b | T-05 + T-07 |
 | seq23 | T-06 + T-07 + T-30 |
 
 **Ordre suggéré pour le styliste** :
-1. T-30 (`pagetotal` des livres) puis T-16 (page citée selon le type) : 8 cas passent (seq06a, 06f, multicite-second, seq06fp, 06p, 23f, 23ip, 23j), 13 avec leurs points associés.
-2. T-04, P-44, T-08, T-21, T-25, P-24, T-12, T-18 (issue #50), T-19, T-22 : des corrections ciblées.
+1. Lot 2 : T-30 (`pagetotal` des livres), T-16 (page citée selon le type), T-22 (*Ibid.* selon la position) : 22 cas passent.
+2. T-04, P-44, T-08, T-21, T-25, P-24, T-12, T-18 (issue #50), T-19 : des corrections ciblées.
 3. T-05, T-06, T-07 : la logique texte/notes, la plus délicate (réglage des trackers).
 
 L'option `loccit` (T-10) est testée par `loc-option-loccit`, et le réglage natif `loccittracker=context` par `loc-loccit`.

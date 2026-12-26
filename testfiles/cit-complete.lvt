@@ -1,0 +1,66 @@
+% Citation complète en note, sans et avec page citée (dev/decisions.md, T-16,
+% T-30), par type d'entrée ; suite de seq06* (loc-opcit.lvt).
+\documentclass{article}
+\input{scpo-test}
+\begin{document}
+
+\CAS{livre-collection}{LC : nombre de pages, puis collection (T-30)}
+\ECART{T-30}
+x\VERIFIER\footcite{LC}
+
+\CAS{livre-collection-page}{LC[45] : la page remplace le nombre de pages, avant la collection (T-16)}
+\ECART{T-16}
+x\VERIFIER\footcite[45]{LC}
+
+\CAS{livre-url-page}{LU[45] : la page précède l'URL (T-16)}
+\ECART{T-16}
+x\VERIFIER\footcite[45]{LU}
+
+\CAS{livre-repli-page}{AP[45] : la page remplace aussi pages saisi en texte (T-16, T-30)}
+\ECART{T-16}
+x\VERIFIER\footcite[45]{AP}
+
+\CAS{livre-chapitre}{A[chap. 3] : indication qui n'est pas une page dans une citation complète (T-16, T-20)}
+\ECART{T-16}
+x\VERIFIER\footcite[chap.~3]{A}
+
+\CAS{article-complet}{ART : article de revue (P-28)}
+\ECART{P-28, T-31, T-19}
+x\VERIFIER\footcite{ART}
+
+\CAS{article-page}{ART[3] : la page remplace celles de l'article, après « . » (T-16)}
+\ECART{T-16, P-28, T-31}
+x\VERIFIER\footcite[3]{ART}
+
+\CAS{article-url-page}{ARU[12] : article en ligne, la page précède l'URL (T-16)}
+\ECART{T-16, P-28, T-31}
+x\VERIFIER\footcite[12]{ARU}
+
+\CAS{chapitre-complet}{CH : chapitre sans page citée (T-28)}
+\ECART{T-28, T-19}
+x\VERIFIER\footcite{CH}
+
+\CAS{dictionnaire-complet}{DIC : entrée de dictionnaire avec auteur (P-26)}
+\ECART{P-26, T-28, T-19}
+x\VERIFIER\footcite{DIC}
+
+\CAS{dictionnaire-page}{DIC[25] : la page remplace celles de l'entrée, après une virgule (T-16)}
+\ECART{T-16, P-26, T-28}
+x\VERIFIER\footcite[25]{DIC}
+
+\CAS{dictionnaire-sans-auteur-page}{DICSA[31] : entrée sans auteur ni directeur, avec page (T-16, P-26)}
+\ECART{T-16, P-26}
+x\VERIFIER\footcite[31]{DICSA}
+
+\CAS{these-page}{TH[45] : thèse, la page remplace le nombre de pages (T-16)}
+\ECART{T-16}
+x\VERIFIER\footcite[45]{TH}
+
+\CAS{rapport-auteur}{RA : rapport avec nombre de pages (T-16)}
+x\VERIFIER\footcite{RA}
+
+\CAS{rapport-pagetotal-page}{RA[12] : la page remplace le nombre de pages d'un rapport (T-16)}
+\ECART{T-16}
+x\VERIFIER\footcite[12]{RA}
+
+\end{document}
