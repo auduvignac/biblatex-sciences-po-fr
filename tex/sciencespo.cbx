@@ -53,7 +53,8 @@
 
 % \scpo@lastpage@foot et \scpo@lastpage@text : « clé:page » de la dernière
 % citation en note et dans le texte, vide sans page. Avec la clé, une autre
-% œuvre citée à la même page n'est jamais prise pour la même citation.
+% œuvre citée à la même page n'est jamais prise pour la même citation. En note,
+% précédé de \@mpfn : les notes de minipage ont leur propre série.
 \newcommand*{\scpo@lastpage@foot}{}
 \newcommand*{\scpo@lastpage@text}{}
 
@@ -69,14 +70,18 @@
 
 \newcommand*{\scpo@trackpage}[1]{%
   \let\scpo@page\@empty
-  % \footcite[45]{A,B} : la page ne vaut que pour la dernière œuvre
+  % \footcite[45]{A,B} : la page ne vaut que pour la dernière œuvre.
+  % « chap. 3 » ou « 45, je souligne » : toujours imprimé.
   \ifboolexpr{
-    test {\iffieldundef{postnote}}
-    or test {\ifnumless{\value{citecount}}{\value{citetotal}}}
+    test {\iffieldpages{postnote}}
+    and not test {\ifnumless{\value{citecount}}{\value{citetotal}}}
   }
-    {}
     {\savefield*{postnote}{\scpo@page}%
-     \edef\scpo@page{\thefield{entrykey}:\expandonce\scpo@page}}%
+     \edef\scpo@page{\thefield{entrykey}:\expandonce\scpo@page}%
+     \iffootnote
+       {\edef\scpo@page{\@mpfn:\expandonce\scpo@page}}
+       {}}
+    {}%
   \ifboolexpr{
     not test {\ifdefempty{\scpo@page}}
     and test {\ifcsequal{scpo@page}{#1}}
@@ -85,12 +90,29 @@
     {\togglefalse{scpo@samepage}}%
   \global\cslet{#1}\scpo@page}
 
-% Pour toutes les commandes suivies par biblatex, \fullcite comprise ;
-% \textcite, qui suspend le suivi, l'est par le \footcite qu'elle appelle.
+% \textcite suspend le suivi, mais le \footcite qu'elle appelle le reprend :
+% elle ne doit pas vider la mémoire.
+\newtoggle{scpo@textcite}
+\renewbibmacro*{textcite:init}{%
+  \toggletrue{scpo@textcite}%
+  \citetrackerfalse
+  \pagetrackerfalse
+  \iffirstcitekey
+    {\global\undef\cbx@lasthash}
+    {}}
+
+\newcommand*{\scpo@forgetpage}[1]{\global\cslet{#1}\@empty}
+
+% Pour toutes les commandes suivies par biblatex, \fullcite comprise. Une
+% commande non suivie (\citetitle, \citeauthor, \cite dans un flottant) qui
+% imprime une page vide la mémoire : la page suivante est toujours imprimée.
 \AtEveryCitekey{%
   \ifbool{citetracker}
     {\scpo@pagecontext{\scpo@trackpage}}
-    {\togglefalse{scpo@samepage}}}
+    {\togglefalse{scpo@samepage}%
+     \ifboolexpr{ togl {scpo@textcite} or test {\iffieldundef{postnote}} }
+       {}
+       {\scpo@pagecontext{\scpo@forgetpage}}}}
 
 % Contenu composé deux fois (tabularx, citation de csquotes) : la page est
 % rétablie avec les autres mémoires de biblatex.
@@ -139,7 +161,10 @@
 
 % Formatage des titres courts en citations (CSL), avec ou sans locution.
 % @article, @incollection, @inbook, @inproceedings et @unpublished gardent les
-% guillemets de biblatex.def.
+% guillemets de biblatex.def, @patent aussi ; @suppbook, @suppcollection et
+% @suppperiodical, sans format dans biblatex.def, les reçoivent ici.
+\DeclareFieldFormat[suppbook,suppcollection,suppperiodical]{citetitle}{%
+  \mkbibquote{#1}}
 \DeclareFieldFormat{citetitle}{%
   \scpo@titleformat{#1}}
 \DeclareFieldFormat[online]{citetitle}{%
