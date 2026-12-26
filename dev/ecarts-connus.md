@@ -31,7 +31,8 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
   | WN | page web de la Présidence de la République, sans date : « Vive la boutique ! » |
   | AP | BERNARD, Anne. *Livre ancien*. Paris : Seuil. 1990. 250 p. (`pages = {250 p.}`, repli de T-30) |
   | ANO | *Livre anonyme*. Paris : Seuil. 1999. (livre sans auteur) |
-  | CHI | BERNARD, Anne. « La partie du livre », dans *Livre entier*. Paris : Seuil. 2012, p. 10‑20 (`@inbook`) |
+  | CHI | BERNARD, Anne. « La partie du livre » in *Livre entier*. Paris : Seuil. 2012, p. 10‑20 (`@inbook`) |
+  | SUP | BERNARD, Anne. « Une préface » in *Livre entier*. Paris : Seuil. 2012, p. 5‑9 (`@suppbook`) |
   | N | DURAND, Paul. *Réponse*, dont le champ `note` contient `\cite[12]{B}` (hors périmètre, T-23) |
 
 - **Notation** : « A, B, A » veut dire trois notes successives citant A, puis B, puis A. La note examinée est la dernière. « A[45] » cite A avec la page 45. Les noms en majuscules (DUPONT) sont en petites capitales dans le PDF.
@@ -60,9 +61,9 @@ La colonne « Nombre » compte les cas de la colonne « Cas », c'est-à-dire ce
 
 ## Corrigés : P-03, P-19, P-20, P-21 (issue #52), P-35, T-13, T-14, T-15 (issue #46), T-17 ; forme de T-16
 
-**P-03, P-20, P-21** (issue #52) : *Idem* et *Loc. cit.* sont désactivés par défaut, et *Op. cit.* s'imprime pour toute œuvre déjà citée, même après une autre œuvre du même auteur. Sont devenus conformes : seq08, seq09, seq14 (P-03), seq21 (P-20), seq11, seq25c, opcit-article et loccit-livre (P-21). Dans le style : options `idem` et `loccit` (T-10), qui règlent `idemtracker` et `loccittracker` ; bibmacro `cite` sans le test `\ifopcit` ; titre toujours imprimé dans `cite:loccit`. L'option `loccit=true` est vérifiée par `loc-option-loccit`, `idem=true` par `loc-option-idem` (forme à décider), un livre sans auteur par opcit-anonyme. Le titre d'une partie de livre (`@inbook`) est entre guillemets devant *Op. cit.* comme devant *Loc. cit.* (CSL note-french, l. 403-409 ; opcit-inbook, option-loccit-inbook).
+**P-03, P-20, P-21** (issue #52) : *Idem* et *Loc. cit.* sont désactivés par défaut, et *Op. cit.* s'imprime pour toute œuvre déjà citée, même après une autre œuvre du même auteur. Sont devenus conformes : seq08, seq09, seq14 (P-03), seq21 (P-20), seq11, seq25c, opcit-article et loccit-livre (P-21). Dans le style : options `idem` et `loccit` (T-10), qui règlent `idemtracker` et `loccittracker` ; bibmacro `cite` sans le test `\ifopcit` ; titre toujours imprimé dans `cite:loccit`. L'option `loccit=true` est vérifiée par `loc-option-loccit`, `idem=true` par `loc-option-idem` (forme à décider), un livre sans auteur par opcit-anonyme. Le titre d'une partie de livre (`@inbook`) ou d'une préface (`@suppbook`) est entre guillemets devant *Op. cit.* comme devant *Loc. cit.* (CSL note-french, l. 403-409 ; opcit-inbook, opcit-suppbook, option-loccit-inbook).
 
-**P-19** (issue #52) : « *Ibid.* » seul si la page est celle de la citation précédente, « *Ibid.* p. 46. » sinon (seq03, ibid-page-suite, ibid-page-footfullcite). Le style compare lui-même les pages, sans `loccittracker`. L'option `ibidpage` de `verbose-trad1` garde son sens : `ibidpage=false` répète toujours la page.
+**P-19** (issue #52) : « *Ibid.* » seul si la page est celle de la citation précédente, « *Ibid.* p. 46. » sinon (seq03, ibid-page-suite, ibid-page-footfullcite, ibid-meme-plage). La page est répétée dès qu'une autre page a pu être lue entre-temps (ibid-apres-citetitle, ibid-apres-minipage), et une indication qui n'est pas une page ou une plage l'est toujours (T-33 : ibid-meme-chapitre, ibid-commentaire). Le style compare lui-même les pages, sans `loccittracker`. L'option `ibidpage` de `verbose-trad1` garde son sens : `ibidpage=false` répète toujours la page.
 
 **T-16 révisée** (2026-12-23) : la citation complète en note reprend la forme de la bibliographie du guide (« Paris : Seuil. 2001. 100 p. »), et non plus la ponctuation du bloc `citation` de la CSL (« Paris : Seuil, 2001. 100 p »). Le style l'imprimait déjà : seq06, seq07, seq23d, seq23g et seq23h sont devenus conformes ; seq23b, 23c, 23e et seq24 ne relèvent plus de T-16. Il reste à T-16 la page citée (section T-16).
 

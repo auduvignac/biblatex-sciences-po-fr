@@ -22,6 +22,25 @@ note 3: <i>Ibid.</i>
 % P-19 : la page de \footfullcite compte aussi
 note 2: <i>Ibid.</i>
 
+== ibid-meme-plage | A[45--47], A[45--47] : Ibid. seul (même plage, P-19)
+note 2: <i>Ibid.</i>
+
+== ibid-meme-chapitre | A[chap. 3], A[chap. 3] : l'indication est répétée (T-33)
+% T-33 : seule une page ou une plage est omise (écart assumé à la CSL)
+note 2: <i>Ibid.</i> chap.~3.
+
+== ibid-commentaire | A[p. 45, je souligne] deux fois : le commentaire n'est pas perdu (T-33)
+% T-33 ; T-20 : imprimé tel que saisi
+note 2: <i>Ibid.</i> p.~45, je souligne.
+
+== ibid-apres-citetitle | A[45], note avec citetitle[46]{A}, A[45] : la page est répétée (P-19)
+% P-19 : une autre page a été imprimée entre-temps, « Ibid. » seul y renverrait
+note 3: <i>Ibid.</i> p.~45.
+
+== ibid-apres-minipage | A[45], A[46] dans une minipage, A[46] : la page est répétée (P-19)
+% P-19 : en bas de page, « Ibid. » seul suivrait la note 1 (p. 45)
+note 2: <i>Ibid.</i> p.~46.
+
 == seq04 | A[45], A[46] : Ibid. p. 46
 note 2: <i>Ibid.</i> p.~46.
 

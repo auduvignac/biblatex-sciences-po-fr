@@ -109,6 +109,9 @@ x\footcite{A} y\footcite{B} z\VERIFIER\footcite[45-47]{A}
 \CAS{opcit-inbook}{CHI, B, CHI[15] : Op. cit. d'une partie de livre, titre entre guillemets (P-35)}
 x\footcite{CHI} y\footcite{B} z\VERIFIER\footcite[15]{CHI}
 
+\CAS{opcit-suppbook}{SUP, B, SUP[6] : Op. cit. d'une préface, titre entre guillemets (P-35)}
+x\footcite{SUP} y\footcite{B} z\VERIFIER\footcite[6]{SUP}
+
 \CAS{opcit-chapitre}{A, B, A[chap. 3] : Op. cit. avec une indication qui n'est pas une page (T-20)}
 x\footcite{A} y\footcite{B} z\VERIFIER\footcite[chap.~3]{A}
 

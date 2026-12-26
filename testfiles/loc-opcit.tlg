@@ -134,6 +134,10 @@ actuel: note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i> p.~
 % Titre d'une partie entre guillemets : CSL note-french, l. 403-409
 note 3: <sc>Bernard</sc>, Anne. «~La partie du livre~». <i>Op.~cit.</i> p.~15.
 
+== opcit-suppbook | SUP, B, SUP[6] : Op. cit. d'une préface, titre entre guillemets (P-35)
+% Titre d'une partie entre guillemets : CSL note-french, l. 403-409
+note 3: <sc>Bernard</sc>, Anne. «~Une préface~». <i>Op.~cit.</i> p.~6.
+
 == opcit-chapitre | A, B, A[chap. 3] : Op. cit. avec une indication qui n'est pas une page (T-20)
 % T-20 : telle que saisie, sans « p. » ; ponctuation d'une page (T-21)
 note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i> chap.~3.
