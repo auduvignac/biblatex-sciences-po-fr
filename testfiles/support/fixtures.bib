@@ -326,3 +326,77 @@
   year        = {2019},
   pagetotal   = {512},
 }
+
+% Relecture de la PR #55 : nombre de pages en texte ou en chiffres romains (T-30)
+@book{LR,
+  author    = {Bernard, Anne},
+  title     = {Livre à préface},
+  location  = {Paris},
+  publisher = {Seuil},
+  year      = {2008},
+  pagetotal = {VIII-204},
+}
+
+@book{LP,
+  author    = {Bernard, Anne},
+  title     = {Livre au total saisi},
+  location  = {Paris},
+  publisher = {Seuil},
+  year      = {2009},
+  pagetotal = {204~p.},
+}
+
+@thesis{THR,
+  author      = {Moreau, Lise},
+  title       = {Une thèse à préface},
+  type        = {Thèse de doctorat},
+  location    = {Rennes},
+  institution = {Rennes 2},
+  year        = {2020},
+  pagetotal   = {XII-300},
+}
+
+% Chapitre sans année (P-18)
+@incollection{CHN,
+  author    = {Martin, Claire},
+  title     = {Un chapitre sans date},
+  editor    = {Leca, Jean},
+  booktitle = {Un livre collectif},
+  location  = {Paris},
+  publisher = {Seuil},
+  pages     = {40-50},
+}
+
+% Ensemble et œuvre liée (page citée, T-16)
+@book{ENSA,
+  author    = {Bernard, Anne},
+  title     = {Tome premier},
+  location  = {Paris},
+  publisher = {Seuil},
+  year      = {2013},
+  pagetotal = {210},
+}
+
+@book{ENSB,
+  author    = {Bernard, Anne},
+  title     = {Tome second},
+  location  = {Paris},
+  publisher = {Seuil},
+  year      = {2014},
+  pagetotal = {220},
+}
+
+@set{ENS,
+  entryset = {ENSA,ENSB},
+}
+
+@inbook{REL,
+  author    = {Bernard, Anne},
+  title     = {Une partie liée},
+  booktitle = {Livre entier},
+  location  = {Paris},
+  publisher = {Seuil},
+  year      = {2012},
+  pages     = {40-50},
+  related   = {A},
+}

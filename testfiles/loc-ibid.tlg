@@ -134,3 +134,43 @@ note 2: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>\,; <sc>Mart
 == ibid-apres-multicite | footcite{A,GSF1}, GSF1, GSF1 : Ibid. en 3e note (T-22)
 % T-22 : la note 2 ne cite que GSF1
 note 3: <i>Ibid.</i>
+
+== ibid-apres-deux-cite | note citant A puis B par deux cite, puis B : Op. cit. (T-22)
+% T-22 : comme après \footcite{A,B} (seq14) ; la note précédente cite deux œuvres
+note 2: <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. <i>Op.~cit.</i>
+
+== ibid-apres-deux-cite-meme | note citant deux fois A, puis A : Ibid. (T-22)
+% T-22 : la note précédente ne cite que A
+note 2: <i>Ibid.</i>
+
+== ibid-meme-note-suite | B en 2e et 3e citation d'une note qui commence par A : Ibid. (T-22, T-02)
+% T-22 : dans une note, la citation se compare à celle qui la précède
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>\,; <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. <i>Op.~cit.</i>\,; <i>Ibid.</i>
+
+== ibid-meme-note-multicite | cite{A,B} puis cite{B} dans une même note : Ibid. (T-22)
+% T-22 : même résultat qu'avec trois \cite (ibid-meme-note-suite)
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>\,; <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. <i>Op.~cit.</i>\,; <i>Ibid.</i>
+
+== ibid-autre-citetitle | A, note avec citetitle{B}, A : Op. cit. (T-22)
+% T-22 : la note 2 cite B ; Ibid. y renverrait
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+
+== ibid-autre-citeauthor | A, note avec citeauthor{B}, A : Op. cit. (T-22)
+% T-22
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+
+== ibid-autre-citetitle-page | A[45], note avec citetitle[46]{B}, A[45] : Op. cit. p. 45 (T-22)
+% T-22
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i> p.~45.
+
+== ibid-citetitle-puis-cite | note avec citetitle{B} puis cite{A}, puis A : Op. cit. (T-22)
+% T-22 : la note précédente cite deux œuvres
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+
+== ibid-cite-puis-citetitle | note avec cite{A} puis citetitle{B}, puis A : Op. cit. (T-22)
+% T-22
+note 2: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+
+== ibid-meme-citetitle | A, note avec citetitle{A}, A : Ibid. (T-22)
+% T-22 : aucune autre œuvre n'est citée entre-temps
+note 3: <i>Ibid.</i>

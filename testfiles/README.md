@@ -188,6 +188,7 @@ Le styliste ne modifie jamais `testfiles/`, pas même pour retirer une marque
 | `loc-loccit` | *Loc. cit.* réactivé par `loccittracker=context` (P-21 avec le titre, T-17) |
 | `cit-complete` | citation complète en note par type (livre, article, chapitre, entrée de dictionnaire, thèse, rapport), sans et avec page citée (T-16, T-30) |
 | `loc-option-ibidpage-true`, `loc-option-ibidpage-false` | option native `ibidpage` : page omise ou répétée après *Ibid.* (P-19) |
+| `loc-option-citepages-separate` | option native `citepages=separate` : page citée imprimée une seule fois (T-16) |
 | `loc-option-loccit` | option du style `loccit=true` (T-10) : *Loc. cit.* avec le titre, *Idem* toujours désactivé |
 | `loc-option-idem` | option du style `idem=true` (T-10) : *Idem* / *Eadem* (forme à décider), *Loc. cit.* toujours désactivé |
 

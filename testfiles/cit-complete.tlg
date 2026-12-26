@@ -83,3 +83,35 @@ note 1: <sc>Moreau</sc>, Lise. <i>Une autre controverse</i>. Thèse de doctorat.
 == multicite-page-derniere | footcite[45]{A,B} : la page ne vaut que pour la dernière œuvre (T-16, T-30)
 % T-16, T-30 : A garde son nombre de pages, B reçoit la page citée
 note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100~p.\,; <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa. 1995. p.\,45.
+
+== livre-pagetotal-romain | LR : pagetotal en chiffres romains et arabes (T-30)
+% T-30 : « p. » ajouté à un nombre qui n'est pas en chiffres seuls
+note 1: <sc>Bernard</sc>, Anne. <i>Livre à préface</i>. Paris~: Seuil. 2008. VIII-204~p.
+
+== these-pagetotal-romain | THR : de même pour une thèse (T-30)
+% T-30
+note 1: <sc>Moreau</sc>, Lise. <i>Une thèse à préface</i>. Thèse de doctorat. Rennes~: Rennes 2. 2020. XII-300~p.
+
+== livre-pagetotal-texte | LP : pagetotal saisi avec « p. » : tel quel (T-30)
+% T-30 : pas de second « p. »
+note 1: <sc>Bernard</sc>, Anne. <i>Livre au total saisi</i>. Paris~: Seuil. 2009. 204~p.
+
+== chapitre-sans-annee-page | CHN[45] : chapitre sans année, pas de virgule orpheline (P-18, T-16)
+% P-18 ; T-28 pour « (dir.) »
+note 1: <sc>Martin</sc>, Claire. «~Un chapitre sans date~» in Jean <sc>Leca</sc> (dir.). <i>Un livre collectif</i>. Paris~: Seuil. p.\,45.
+actuel: note 1: <sc>Martin</sc>, Claire. «~Un chapitre sans date~» in Jean <sc>Leca</sc>. <i>Un livre collectif</i>. Paris~: Seuil. p.\,45.
+
+== ensemble-page | ENS[45] : ensemble (@set), la page une seule fois, sur le dernier membre (T-16)
+% T-16, comme \footcite[45]{A,B} : le premier membre garde son nombre de pages
+note 1: <sc>Bernard</sc>, Anne. <i>Tome premier</i>. Paris~: Seuil. 2013. 210~p.\,; <sc>Bernard</sc>, Anne. <i>Tome second</i>. Paris~: Seuil. 2014. p.\,45.
+
+== liee-page | REL[45] : entrée avec related, la page reste sur l'œuvre citée (T-16)
+% T-16 : la page citée précède l'œuvre liée, qui garde son nombre de pages. Ni
+% le guide ni la CSL ne prévoient d'œuvre liée ; forme de @inbook : T-16, T-28
+note 1: <sc>Bernard</sc>, Anne. «~Une partie liée~» in <i>Livre entier</i>. Paris~: Seuil. 2012, p.\,45. <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100~p.
+actuel: note 1: <sc>Bernard</sc>, Anne (2012). «~Une partie liée~». In~: <i>Livre entier</i>. Paris~: Seuil, p.~40-50, p.~45. <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100~p.
+
+== livre-url-texte | LU dans le texte : sans point final après l'URL (T-06)
+% T-06 : le point imprimé après l'URL reste dans le texte
+texte: <sc>Bernard</sc>, Anne. <i>Livre en ligne</i>. Paris~: Seuil. 2006. 265~p. URL~: <tt>https://example.org/livre</tt> [consulté le 4 mai 2023]
+actuel: texte: <sc>Bernard</sc>, Anne. <i>Livre en ligne</i>. Paris~: Seuil. 2006. 265~p. URL~: <tt>https://example.org/livre</tt> [consulté le 4 mai 2023].

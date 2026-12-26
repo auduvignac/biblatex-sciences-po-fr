@@ -1,0 +1,14 @@
+% Option native citepages=separate de verbose-trad1 : la page citée ne doit pas
+% s'imprimer deux fois (T-16).
+\documentclass{article}
+\def\SCPOoptions{citepages=separate}
+\input{scpo-test}
+\begin{document}
+
+\CAS{citepages-separate-page}{A[45] : la page une seule fois, à la place du nombre de pages (T-16)}
+x\VERIFIER\footcite[45]{A}
+
+\CAS{citepages-separate-ibid}{A, A[46] : Ibid. p. 46 (T-15)}
+x\footcite{A} y\VERIFIER\footcite[46]{A}
+
+\end{document}

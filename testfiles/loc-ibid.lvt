@@ -106,4 +106,34 @@ x\footcite[45]{A} y\VERIFIER\footcite[45]{A,GSF1}
 \CAS{ibid-apres-multicite}{footcite{A,GSF1}, GSF1, GSF1 : Ibid. en 3e note (T-22)}
 x\footcite{A,GSF1} y\footcite{GSF1} z\VERIFIER\footcite{GSF1}
 
+\CAS{ibid-apres-deux-cite}{note citant A puis B par deux cite, puis B : Op. cit. (T-22)}
+x\footnote{\cite{A} ; \cite{B}.} y\VERIFIER\footcite{B}
+
+\CAS{ibid-apres-deux-cite-meme}{note citant deux fois A, puis A : Ibid. (T-22)}
+x\footnote{\cite{A} ; \cite{A}.} y\VERIFIER\footcite{A}
+
+\CAS{ibid-meme-note-suite}{B en 2e et 3e citation d'une note qui commence par A : Ibid. (T-22, T-02)}
+x\footcite{A} y\footcite{B} z\VERIFIER\footnote{\cite{A} ; \cite{B} ; \cite{B}.}
+
+\CAS{ibid-meme-note-multicite}{cite{A,B} puis cite{B} dans une même note : Ibid. (T-22)}
+x\footcite{A} y\footcite{B} z\VERIFIER\footnote{\cite{A,B} ; \cite{B}.}
+
+\CAS{ibid-autre-citetitle}{A, note avec citetitle{B}, A : Op. cit. (T-22)}
+x\footcite{A} y\footnote{Voir \citetitle{B}.} z\VERIFIER\footcite{A}
+
+\CAS{ibid-autre-citeauthor}{A, note avec citeauthor{B}, A : Op. cit. (T-22)}
+x\footcite{A} y\footnote{Voir \citeauthor{B}.} z\VERIFIER\footcite{A}
+
+\CAS{ibid-autre-citetitle-page}{A[45], note avec citetitle[46]{B}, A[45] : Op. cit. p. 45 (T-22)}
+x\footcite[45]{A} y\footnote{Voir \citetitle[46]{B}.} z\VERIFIER\footcite[45]{A}
+
+\CAS{ibid-citetitle-puis-cite}{note avec citetitle{B} puis cite{A}, puis A : Op. cit. (T-22)}
+x\footcite{A} y\footnote{\citetitle{B} ; \cite{A}.} z\VERIFIER\footcite{A}
+
+\CAS{ibid-cite-puis-citetitle}{note avec cite{A} puis citetitle{B}, puis A : Op. cit. (T-22)}
+x\footnote{\cite{A} ; voir \citetitle{B}.} y\VERIFIER\footcite{A}
+
+\CAS{ibid-meme-citetitle}{A, note avec citetitle{A}, A : Ibid. (T-22)}
+x\footcite{A} y\footnote{Voir \citetitle{A}.} z\VERIFIER\footcite{A}
+
 \end{document}
