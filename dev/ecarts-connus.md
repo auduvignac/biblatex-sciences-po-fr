@@ -1,13 +1,13 @@
 # Écarts connus du style
 
-*Dernière mise à jour : 2026-12-26, 32 écarts, 2 cas à décider, 1 cas hors périmètre.*
+*Dernière mise à jour : 2026-12-26, 33 écarts, 2 cas à décider, 1 cas hors périmètre.*
 
 Ce document explique les écarts connus que la CI signale (job `conformite` rouge tant qu'il en reste, décision T-11). Il est **tenu à jour par le testeur** : chaque fois qu'il ajoute une marque `\ECART` ou en retire une (protocole de `testfiles/README.md`), il met ce fichier à jour dans le même commit. En cas de désaccord, la suite de tests fait foi : `make check SCPO_VERBOSE=1` et le rapport `build/l3build/test/<test>.xetex.rapport` donnent l'état exact.
 
 ## Comment lire ce document
 
 - Un **écart connu** est un cas de test dont le rendu attendu (écrit d'après `dev/decisions.md`, le guide 2026 ou la CSL) diffère du rendu produit par le style aujourd'hui. Il est marqué `\ECART{…}` dans le test, avec **tous** les points de `decisions.md` nécessaires pour qu'il passe (par exemple `\ECART{T-05, T-07}`). Le résumé de la CI compte les écarts par point : un même cas y figure sous chacun de ses points. Le `.tlg` enregistre aussi le rendu fautif de chaque écart (lignes `actuel:`, la colonne « Obtenu » de ce document) : si ce rendu change sans devenir conforme, le test échoue (« écart modifié »), même dans le job `non-regression`.
-- Les **cas** (`seq03`, `seq10`…) renvoient au tableau des séquences de `dev/cartographie/04-locutions-latines.md` § 8. Ils sont rangés dans `testfiles/loc-ibid.lvt`, `loc-opcit.lvt`, `loc-contextes.lvt`, `loc-notes-chapitres.lvt`, `loc-notes-perpage.lvt`, `loc-notes-numero.lvt` (`\footnotetext[n]`, `tabularx`), `cit-complete.lvt` (citation complète, avec et sans page, par type) et `loc-loccit.lvt` (chargé avec `loccittracker=context`) ; les options du style ont leurs fichiers : `loc-option-loccit.lvt` (`loccit=true`), `loc-option-idem.lvt` (`idem=true`), `loc-option-ibidpage-true.lvt`, `loc-option-ibidpage-false.lvt`, `loc-option-citepages-separate.lvt` et `loc-option-ibidtracker-context.lvt`. Les cas ajoutés depuis portent un nom descriptif (`opcit-article`, `loccit-livre`…).
+- Les **cas** (`seq03`, `seq10`…) renvoient au tableau des séquences de `dev/cartographie/04-locutions-latines.md` § 8. Ils sont rangés dans `testfiles/loc-ibid.lvt`, `loc-opcit.lvt`, `loc-contextes.lvt`, `loc-notes-chapitres.lvt`, `loc-notes-perpage.lvt`, `loc-notes-equation.lvt`, `loc-notes-numero.lvt` (`\footnotetext[n]`, `tabularx`), `cit-complete.lvt` (citation complète, avec et sans page, par type) et `loc-loccit.lvt` (chargé avec `loccittracker=context`) ; les options du style ont leurs fichiers : `loc-option-loccit.lvt` (`loccit=true`), `loc-option-idem.lvt` (`idem=true`), `loc-option-ibidpage-true.lvt`, `loc-option-ibidpage-false.lvt`, `loc-option-citepages-separate.lvt` et `loc-option-ibidtracker-context.lvt`. Les cas ajoutés depuis portent un nom descriptif (`opcit-article`, `loccit-livre`…).
 - Un cas **hors périmètre** (`\HORSPERIMETRE{T-xx}`) décrit un usage que `decisions.md` exclut (point T-xx) : son rendu n'est pas comparé ni compté, mais toute erreur TeX le fait échouer (le document doit compiler).
 - **Œuvres de test** (`testfiles/support/fixtures.bib`), décrites dans la forme de la bibliographie, qui est aussi celle de la citation complète en note (T-16) :
 
@@ -67,6 +67,7 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
 | [T-19](#t-19--plages-de-pages) | plage de pages : trait d'union simple, plage abrégée non développée | opcit-plage, opcit-plage-abregee, ibid-plage | 3 |
 | [T-21](#t-21--page-après-un-sigle) | « DPT, p. 45 » au lieu de « DPT. p. 45 » | sigle-page, sigle-opcit, sigle-meme-page | 3 |
 | [T-12](#t-12--textcite--le-nom-dans-lordre-naturel) | `\textcite` : « DUPONT, Jean¹ » au lieu de « Jean Dupont¹ » | seq23e | 1 |
+| [T-01](#t-01--contenu-composé-plusieurs-fois) | *Ibid.* après une note libre, dans un contenu composé plusieurs fois (`beamer`, `amsmath`) | equation-note-libre | 1 |
 | [T-07](#seq23--citations-dans-le-corps-du-texte-t-07) | *Ibid.* dans le corps du texte | seq23 | 1 |
 
 La colonne « Nombre » compte les cas de la colonne « Cas », c'est-à-dire ceux qui relèvent surtout de cette cause ; un cas n'y figure qu'une fois. Le total par point, chaque cas étant compté sous chacun de ses points, est celui du résumé de la CI (par exemple, T-19 : 3 cas listés + article-complet, chapitre-complet et dictionnaire-complet = 6).
@@ -153,6 +154,20 @@ Forme de la citation complète, sans et avec page citée ; la page citée elle-m
 | ensemble-meme-auteur | BERNARD, Anne. « Partie un » in *Livre entier*. Paris : Seuil. 2015 ; BERNARD, Anne. « Partie deux » … 2016. | BERNARD, Anne (2015). « Partie un ». In : … ; BERNARD, Anne (2016). « Partie deux ». In : … |
 
 Ces cas gardent aussi une autre règle, déjà conforme : la page citée reste sur l'œuvre citée, et le nom d'un auteur répété dans un ensemble n'est jamais remplacé par un tiret.
+
+---
+
+## T-01 — Contenu composé plusieurs fois
+
+**Règle** (`decisions.md`, T-01) : une note sans citation interrompt *Ibid.*
+
+| Cas | Séquence | Attendu | Obtenu |
+|---|---|---|---|
+| equation-note-libre | A, puis dans un `align` : note libre, A | DUPONT, Jean. *Premier livre*. *Op. cit.* | *Ibid.* |
+
+**Où cela se voit** : dans `beamer`, à partir de la deuxième étape d'une diapositive (`\pause`) ; la première étape est juste. LaTeX n'imprime pas le texte des notes placées dans un `align` : le test ne le lit que dans le `.log`, mais il reproduit la même cause.
+
+**Où ça se joue** : LaTeX rétablit ses compteurs, donc le rang des notes, entre deux compositions, mais pas la mémoire des citations du style : le second passage se compare au premier.
 
 ---
 
@@ -268,6 +283,7 @@ Huit `\cite` successifs **dans le texte** : A, A, A2, B, A, A[45], B, A[45]. Seu
 | ensemble-meme-auteur | P-25 |
 | liee-page, liee-ensemble-page | P-25 + T-16 |
 | livre-url-texte | T-06 |
+| equation-note-libre | T-01 |
 | chapitre-complet | T-28 + T-19 |
 | dictionnaire-page | P-26 + T-28 |
 | dictionnaire-complet | P-26 + T-28 + T-19 |

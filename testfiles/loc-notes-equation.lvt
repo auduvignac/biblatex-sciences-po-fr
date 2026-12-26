@@ -1,0 +1,29 @@
+% Notes dans un environnement d'amsmath, que LaTeX compose deux fois (mesure,
+% puis composition) : le rang des notes ne doit pas avancer deux fois (issue
+% #56, relecture de la PR #57).
+\documentclass{article}
+\usepackage{amsmath}
+\input{scpo-test}
+\makeatletter
+% La mesure n'imprime rien : seule la composition finale est vérifiée. \mbox
+% plutôt que \text, qui compose son contenu quatre fois (\mathchoice).
+\newcommand*\VERIFIERFINAL{\ifmeasuring@\else\VERIFIER\fi}
+\makeatother
+\begin{document}
+
+\CAS{equation-ibid}{A, puis dans un align : A, note libre : Ibid. (T-22)}
+x\footcite{A}
+\begin{align}
+  a &= \mbox{b\VERIFIERFINAL\footcite{A}} \\
+  c &= \mbox{d\footnote{Note libre.}}
+\end{align}
+
+\CAS{equation-note-libre}{A, puis dans un align : note libre, A : Op. cit. (T-01)}
+\ECART{T-01}
+x\footcite{A}
+\begin{align}
+  a &= \mbox{b\footnote{Note libre.}} \\
+  c &= \mbox{d\VERIFIERFINAL\footcite{A}}
+\end{align}
+
+\end{document}
