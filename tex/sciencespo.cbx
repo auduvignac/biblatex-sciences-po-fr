@@ -56,6 +56,7 @@
 % - lastother : 1 si une commande non suivie (\citetitle...) a nommé une autre
 %   œuvre depuis ;
 % - lastnote : le numéro de la note ;
+% - lastrank : son rang dans sa série (\scpo@rank) ;
 % - lastnoteid : son identité (\scpo@noteid) ;
 % - lastend : 1 si c'est une note de fin, 0 pour une note de bas de page ;
 % - lastnotekey : la première œuvre de cette note ;
@@ -63,7 +64,7 @@
 %   commande.
 \newcommand*{\scpo@domemory}{%
   \docsvlist{lastkey,lastlocator,lastpage,lastother,%
-    lastnote,lastnoteid,lastend,lastnotekey,lastmulti}}
+    lastnote,lastrank,lastnoteid,lastend,lastnotekey,lastmulti}}
 \newcommand*{\scpo@copymemory}[2]{%
   \def\do##1{%
     \global\csletcs{scpo@#2##1@foot}{scpo@#1##1@foot}%
@@ -75,7 +76,8 @@
   \csgdef{scpo@lastlocator@#1}{0}%
   \csgdef{scpo@lastother@#1}{0}%
   \csgdef{scpo@lastmulti@#1}{0}%
-  \csgdef{scpo@lastnote@#1}{0}}
+  \csgdef{scpo@lastnote@#1}{0}%
+  \csgdef{scpo@lastrank@#1}{0}}
 \scpo@clearmemory{foot}
 \scpo@clearmemory{text}
 
@@ -96,28 +98,35 @@
 \newtoggle{scpo@samework}% même œuvre que la citation précédente
 \newtoggle{scpo@samenote}% dans la même note que la citation précédente
 
-% Identité de la note : son numéro seul confondrait deux notes si la
+% Identité et rang de la note. Son numéro seul confondrait deux notes si la
 % numérotation repart de 1 (chapitre, page, minipage). biblatex lève
-% blx@footnote au début de chaque note, dans le groupe de la note : au même
-% endroit, le style lui donne un rang, local à ce groupe. Une note imbriquée ne
-% change donc pas celui de la note qui la contient.
+% blx@footnote au début de chaque note, avec ou sans citation, dans le groupe de
+% la note : au même endroit, le style lui donne, localement à ce groupe,
+% - une identité (\scpo@currentnote), différente pour une note imbriquée ;
+% - un rang (\scpo@rank), qui avance une seule fois par note : ni une note
+%   imbriquée, ni \blxmkbibnote dans la note de \footcite ne le font avancer.
+% Les notes de fin ont leur propre série, distincte des notes de bas de page.
 \newcount\scpo@notecount
 \newcommand*{\scpo@currentnote}{}
-\newcommand*{\scpo@newnote}{%
+\newcount\scpo@footrank
+\newcount\scpo@endrank
+\newcommand*{\scpo@rank}{0}
+\newtoggle{scpo@endnote}
+\newcommand*{\scpo@newnote}[1]{%
+  \iftoggle{blx@footnote}
+    {}
+    {\global\advance#1\@ne
+     \edef\scpo@rank{\the#1}}%
   \toggletrue{blx@footnote}%
   \global\advance\scpo@notecount\@ne
   \edef\scpo@currentnote{\the\scpo@notecount}}
-% Notes de fin : une série distincte des notes de bas de page. Au moment où
-% elles sont composées, le compteur footnote n'avance plus : le style les
-% numérote lui-même. Les notes de minipage (\@mpfn) ont aussi leur série.
-\newcount\scpo@endcount
-\newtoggle{scpo@endnote}
 \newcommand*{\scpo@footnotetrue}{%
-  \scpo@newnote
+  \scpo@newnote\scpo@footrank
   \togglefalse{scpo@endnote}}
+% Une note de fin n'est jamais imbriquée
 \newcommand*{\scpo@endnotetrue}{%
-  \scpo@newnote
-  \global\advance\scpo@endcount\@ne
+  \togglefalse{blx@footnote}%
+  \scpo@newnote\scpo@endrank
   \toggletrue{scpo@endnote}}
 \newcommand*{\scpo@patchnote}[2]{%
   \ifpatchable{#1}{\toggletrue{blx@footnote}}
@@ -126,7 +135,7 @@
     {}}
 % \footcite, dans une note de bas de page ou de fin (notetype) : la commande de
 % note a déjà fixé la série
-\scpo@patchnote{\blxmkbibnote}{\scpo@newnote}
+\scpo@patchnote{\blxmkbibnote}{\scpo@newnote\scpo@footrank}
 % Commandes de note que biblatex modifie dans son propre \AtEndPreamble,
 % exécuté avant celui-ci
 \AtEndPreamble{%
@@ -157,16 +166,19 @@
           {\apptocmd{\noteentry}{\endgroup}{}{}}
           {}}
        {}}}
-% Documents balisés (\DocumentMetadata) : biblatex y passe par ce crochet
+% Documents balisés (\DocumentMetadata) : biblatex y passe par le crochet
+% fntext/begin ; fntext, au début du même groupe, le précède
 \ifdef\AddToHook
-  {\AddToHook{fntext/begin}{\scpo@footnotetrue}}
+  {\AddToHook{fntext}{\scpo@footnotetrue}}
   {}
 
+% Une note de fin n'a pas de numéro utilisable (le compteur footnote n'avance
+% plus) : son rang en tient lieu. Les notes de minipage (\@mpfn) ont leur série.
 \newcommand*{\scpo@setnote}{%
   \iftoggle{scpo@endnote}
     {\def\scpo@end{1}%
      \def\scpo@series{end}%
-     \edef\scpo@note{\the\scpo@endcount}}
+     \let\scpo@note\scpo@rank}
     {\def\scpo@end{0}%
      \edef\scpo@series{\@mpfn}%
      \edef\scpo@note{\the\value{\@mpfn}}}%
@@ -191,13 +203,17 @@
     {\csgdef{scpo@lastmulti@\scpo@context}{0}%
      \global\cslet{scpo@lastnotekey@\scpo@context}\scpo@key
      \global\cslet{scpo@lastnote@\scpo@context}\scpo@note
+     \global\cslet{scpo@lastrank@\scpo@context}\scpo@rank
      \global\cslet{scpo@lastnoteid@\scpo@context}\scpo@noteid
      \global\cslet{scpo@lastend@\scpo@context}\scpo@end}}
 
 % Position ibid en note (T-22) : même œuvre que la citation immédiatement
 % précédente, dans la même note, ou dans la note précédente (T-01) si celle-ci
 % ne cite aucune autre œuvre et appartient à la même série (bas de page ou
-% fin) ; jamais sans page après une citation avec page.
+% fin) ; jamais sans page après une citation avec page. La note précédente est
+% celle du rang précédent, même si la numérotation est repartie de 1. Le numéro
+% reste vérifié : il écarte Ibid. après un \footnotemark seul, ou une note dont
+% la commande n'est pas reconnue et dont le rang n'a pas avancé.
 % \ifciteibid écarte toute citation multiple : il ne sert que dans le texte et
 % avec un autre réglage d'ibidtracker que constrict, celui du style.
 \newcommand*{\scpo@checkibid}{%
@@ -214,6 +230,7 @@
          or (
            test {\ifcsstring{scpo@lastmulti@foot}{0}}
            and test {\ifcsequal{scpo@end}{scpo@lastend@foot}}
+           and test {\ifnumless{\scpo@rank-\scpo@lastrank@foot}{2}}
            and test {\ifnumless{\scpo@note-\scpo@lastnote@foot}{2}}
          )
        )
@@ -305,14 +322,22 @@
   \scpo@clearmemory{\scpo@context}%
   \scpo@setnote
   \global\cslet{scpo@lastnote@\scpo@context}\scpo@note
+  \global\cslet{scpo@lastrank@\scpo@context}\scpo@rank
   \global\cslet{scpo@lastnoteid@\scpo@context}\scpo@noteid
   \global\cslet{scpo@lastend@\scpo@context}\scpo@end
   \csgdef{scpo@lastmulti@\scpo@context}{1}}
 
 % Contenu composé deux fois (tabularx, citation de csquotes) : la mémoire est
-% rétablie avec celles de biblatex.
-\protected\appto\abx@savetrackers{\scpo@copymemory{}{saved@}}
-\protected\appto\abx@resttrackers{\scpo@copymemory{saved@}{}}
+% rétablie avec celles de biblatex, ainsi que le rang des notes.
+\newcommand*{\scpo@savedranks}{}
+\protected\appto\abx@savetrackers{%
+  \scpo@copymemory{}{saved@}%
+  \xdef\scpo@savedranks{%
+    \global\scpo@footrank\the\scpo@footrank\relax
+    \global\scpo@endrank\the\scpo@endrank\relax}}
+\protected\appto\abx@resttrackers{%
+  \scpo@copymemory{saved@}{}%
+  \scpo@savedranks}
 
 % cite de verbose-trad1, sans le test \ifopcit : biblatex ne retient que la
 % dernière œuvre citée de chaque auteur, alors qu'Op. cit. s'imprime pour toute
