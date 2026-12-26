@@ -23,7 +23,7 @@ x\footcite{A} y \cite{B} z\VERIFIER\footcite{A}
 x \fullcite{A} y\VERIFIER\footcite{A}
 
 \CAS{seq23}{suite de citations dans le texte : Op. cit., jamais Ibid., sans point final (T-06, T-07)}
-\ECART{T-06, T-07, P-20, P-21, T-30}
+\ECART{T-06, T-07, T-30}
 a \VERIFIERTEXTE{\cite{A}} b \VERIFIERTEXTE{\cite{A}} c \VERIFIERTEXTE{\cite{A2}}
 d \VERIFIERTEXTE{\cite{B}} e \VERIFIERTEXTE{\cite{A}} f \VERIFIERTEXTE{\cite[45]{A}}
 g \VERIFIERTEXTE{\cite{B}} h \VERIFIERTEXTE{\cite[45]{A}}

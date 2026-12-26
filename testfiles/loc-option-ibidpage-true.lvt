@@ -1,0 +1,13 @@
+% Option native ibidpage=true de verbose-trad1, sans loccittracker (P-19).
+\documentclass{article}
+\def\SCPOoptions{ibidpage=true}
+\input{scpo-test}
+\begin{document}
+
+\CAS{ibidpage-true}{A[45], A[45] : Ibid. seul}
+x\footcite[45]{A} y\VERIFIER\footcite[45]{A}
+
+\CAS{ibidpage-true-autre-page}{A[45], A[46] : Ibid. p. 46}
+x\footcite[45]{A} y\VERIFIER\footcite[46]{A}
+
+\end{document}

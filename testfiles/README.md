@@ -70,13 +70,13 @@ d'italique, numéro d'appel de la note.
 
 ```latex
 \documentclass{article}
-% \def\SCPOoptions{ibidpage=true} % options de chargement supplémentaires
+% \def\SCPOoptions{loccit=true} % options de chargement supplémentaires
 \input{scpo-test}
 \begin{document}
 
-\CAS{seq21}{A, B, A2, B, A : Op. cit. malgré A2 cité entre-temps}
-\ECART{P-20}
-x\footcite{A} y\footcite{B} z\footcite{A2} w\footcite{B} v\VERIFIER\footcite{A}
+\CAS{ibid-apres-page}{A[45], puis A sans page : Op. cit., pas Ibid. (T-22)}
+\ECART{T-22}
+x\footcite[45]{A} y\VERIFIER\footcite{A}
 
 \end{document}
 ```
@@ -104,10 +104,10 @@ après avoir vérifié que la différence avec l'attendu est bien le défaut dé
 par les points de `\ECART` :
 
 ```
-== seq21 | A, B, A2, B, A : Op. cit. malgré A2 cité entre-temps
-% P-20 : Op. cit. toujours imprimé, même après une autre œuvre du même auteur
-note 5: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
-actuel: note 5: <sc>Dupont</sc>, Jean. <i>Premier livre</i>.
+== ibid-apres-page | A[45], puis A sans page : Op. cit., pas Ibid. (T-22)
+% T-22 : pas d'Ibid. sans page après une citation avec page
+note 2: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+actuel: note 2: <i>Ibid.</i>
 ```
 
 Ainsi, une régression ailleurs dans le rendu d'un cas déjà fautif ne passe pas
@@ -186,6 +186,8 @@ Le styliste ne modifie jamais `testfiles/`, pas même pour retirer une marque
 | `loc-opcit` | *Op. cit.* (forme, page, plage, chapitre, titre court, langue, titres qui finissent par « ? » ou « ! ») ; *Idem* et *Loc. cit.* désactivés par défaut ; sigles avec page (T-21, T-25) ; citation multiple ; citation complète avec page d'un rapport et d'un chapitre (T-16) ; citation dans un champ (hors périmètre, T-23) |
 | `loc-contextes` | citations dans le texte et leurs liens avec les notes (T-05 à T-07), sigle (T-08) |
 | `loc-loccit` | *Loc. cit.* réactivé par `loccittracker=context` (P-21 avec le titre, T-17) |
+| `loc-option-loccit` | option du style `loccit=true` (T-10) : *Loc. cit.* avec le titre, *Idem* toujours désactivé |
+| `loc-option-idem` | option du style `idem=true` (T-10) : *Idem* / *Eadem* (forme à décider), *Loc. cit.* toujours désactivé |
 
 Les identifiants `seqNN` renvoient au tableau des séquences de
 `dev/cartographie/04-locutions-latines.md`, § 8. Les autres identifiants

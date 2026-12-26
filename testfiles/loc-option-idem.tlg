@@ -1,0 +1,10 @@
+% Attendu écrit à la main : dev/decisions.md, T-10, P-03, P-21.
+
+== option-idem | A, A2, A : Idem réactivé (T-10)
+@adecider
+
+== option-idem-feminin | GSF1, GSF2, GSF1 : Eadem réactivé (T-10, P-04)
+@adecider
+
+== option-idem-sans-loccit | A[45], B, A[45] : Loc. cit. reste désactivé (T-10, P-21)
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i> p.~45.

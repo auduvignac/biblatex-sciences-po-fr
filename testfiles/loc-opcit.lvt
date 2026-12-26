@@ -29,11 +29,9 @@ x\VERIFIER\footfullcite{A}
 x\footcite{GSF1} y\VERIFIER\footcite{GSF2}
 
 \CAS{seq08}{A, A2, A : Op. cit. (Idem désactivé par défaut)}
-\ECART{P-03, P-20}
 x\footcite{A} y\footcite{A2} z\VERIFIER\footcite{A}
 
 \CAS{seq09}{GSF1, GSF2, GSF1 (gender=sf) : Op. cit. (Eadem désactivé par défaut)}
-\ECART{P-03, P-20}
 x\footcite{GSF1} y\footcite{GSF2} z\VERIFIER\footcite{GSF1}
 
 \CAS{seq10}{A, B, A : forme d'Op. cit.}
@@ -43,7 +41,6 @@ x\footcite{A} y\footcite{B} z\VERIFIER\footcite{A}
 x\footcite{A} y\footcite{B} z\footcite{A} w\VERIFIER\footcite{A}
 
 \CAS{seq11}{A[45], B, A[45] : Op. cit. p. 45 (Loc. cit. désactivé par défaut)}
-\ECART{P-21}
 x\footcite[45]{A} y\footcite{B} z\VERIFIER\footcite[45]{A}
 
 \CAS{seq11b}{A, B, A[45] : Op. cit. p. 45}
@@ -55,11 +52,9 @@ x\footcite{A} y\footcite{B}
 z\VERIFIER\footcite{A}
 
 \CAS{seq14}{citation A et B, puis B : Op. cit. (et non Idem)}
-\ECART{P-03}
 x\footcite{A,B} y\VERIFIER\footcite{B}
 
 \CAS{seq21}{A, B, A2, B, A : Op. cit. malgré A2 cité entre-temps}
-\ECART{P-20}
 x\footcite{A} y\footcite{B} z\footcite{A2} w\footcite{B} v\VERIFIER\footcite{A}
 
 \CAS{seq22}{AST, B, AST : Op. cit. avec le titre court}
@@ -72,7 +67,6 @@ x\footcite{ENG} y\footcite{B} z\VERIFIER\footcite{ENG}
 x\footcite{ENG} y\VERIFIER\footcite[5]{ENG}
 
 \CAS{seq25c}{ENG[5], B, ENG[5] : Op. cit. p. 5}
-\ECART{P-21}
 x\footcite[5]{ENG} y\footcite{B} z\VERIFIER\footcite[5]{ENG}
 
 \CAS{seq17-opcit}{rapport R sans auteur, B, R : tête de la citation, titre, Op. cit. (T-04)}
@@ -84,7 +78,6 @@ x\footcite{R} y\footcite{B} z\VERIFIER\footcite{R}
 x\footcite{W} y\footcite{B} z\VERIFIER\footcite{W}
 
 \CAS{opcit-article}{L[7], B, L[7] : Op. cit. d'un article, titre entre guillemets (P-21)}
-\ECART{P-21}
 x\footcite[7]{L} y\footcite{B} z\VERIFIER\footcite[7]{L}
 
 \CAS{opcit-multipage}{A, B, footcites[45]{A}[12]{B} : deux Op. cit. avec page dans une note (T-14)}
@@ -112,6 +105,12 @@ x\footcite{B} y\VERIFIER\footcite[45]{N}
 \CAS{opcit-plage}{A, B, A[45-47] : Op. cit. avec une plage de pages (T-19)}
 \ECART{T-19}
 x\footcite{A} y\footcite{B} z\VERIFIER\footcite[45-47]{A}
+
+\CAS{opcit-inbook}{CHI, B, CHI[15] : Op. cit. d'une partie de livre, titre entre guillemets (P-35)}
+x\footcite{CHI} y\footcite{B} z\VERIFIER\footcite[15]{CHI}
+
+\CAS{opcit-suppbook}{SUP, B, SUP[6] : Op. cit. d'une préface, titre entre guillemets (P-35)}
+x\footcite{SUP} y\footcite{B} z\VERIFIER\footcite[6]{SUP}
 
 \CAS{opcit-chapitre}{A, B, A[chap. 3] : Op. cit. avec une indication qui n'est pas une page (T-20)}
 x\footcite{A} y\footcite{B} z\VERIFIER\footcite[chap.~3]{A}
@@ -154,5 +153,8 @@ x\VERIFIER\footcite{WN}
 
 \CAS{pages-repli}{AP : nombre de pages saisi en texte dans pages, imprimé tel quel (T-30)}
 x\VERIFIER\footcite{AP}
+
+\CAS{opcit-anonyme}{ANO, B, ANO[3] : Op. cit. d'un livre sans auteur (P-20)}
+x\footcite{ANO} y\footcite{B} z\VERIFIER\footcite[3]{ANO}
 
 \end{document}

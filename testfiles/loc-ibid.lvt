@@ -9,8 +9,30 @@
 x\footcite{A} y\VERIFIER\footcite{A}
 
 \CAS{seq03}{A[45], A[45] : Ibid. seul (même page)}
-\ECART{P-19}
 x\footcite[45]{A} y\VERIFIER\footcite[45]{A}
+
+\CAS{ibid-page-suite}{A[45], A[46], A[46] : la page se compare à la citation précédente (P-19)}
+x\footcite[45]{A} y\footcite[46]{A} z\VERIFIER\footcite[46]{A}
+
+\CAS{ibid-page-footfullcite}{footfullcite A[45], puis A[45] : Ibid. seul (P-19)}
+x\footfullcite[45]{A} y\VERIFIER\footcite[45]{A}
+
+\CAS{ibid-meme-plage}{A[45--47], A[45--47] : Ibid. seul (même plage, P-19)}
+x\footcite[45--47]{A} y\VERIFIER\footcite[45--47]{A}
+
+\CAS{ibid-meme-chapitre}{A[chap. 3], A[chap. 3] : l'indication est répétée (T-33)}
+x\footcite[chap.~3]{A} y\VERIFIER\footcite[chap.~3]{A}
+
+\CAS{ibid-commentaire}{A[p. 45, je souligne] deux fois : le commentaire n'est pas perdu (T-33)}
+x\footcite[p.~45, je souligne]{A} y\VERIFIER\footcite[p.~45, je souligne]{A}
+
+\CAS{ibid-apres-citetitle}{A[45], note avec citetitle[46]{A}, A[45] : la page est répétée (P-19)}
+x\footcite[45]{A} y\footnote{Voir \citetitle[46]{A}.} z\VERIFIER\footcite[45]{A}
+
+\CAS{ibid-apres-minipage}{A[45], A[46] dans une minipage, A[46] : la page est répétée (P-19)}
+x\footcite[45]{A}
+\begin{minipage}{9cm}m\footcite[46]{A}\end{minipage}
+y\VERIFIER\footcite[46]{A}
 
 \CAS{seq04}{A[45], A[46] : Ibid. p. 46}
 x\footcite[45]{A} y\VERIFIER\footcite[46]{A}

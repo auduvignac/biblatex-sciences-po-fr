@@ -188,3 +188,34 @@
   year      = {1990},
   pages     = {250 p.},
 }
+
+% Livre sans auteur : la citation répétée commence par le titre (P-20)
+@book{ANO,
+  title     = {Livre anonyme},
+  location  = {Paris},
+  publisher = {Seuil},
+  year      = {1999},
+}
+
+% Partie de livre saisie en @inbook : titre entre guillemets devant Op. cit.
+% et Loc. cit. (CSL note-french, l. 403-409 ; relecture de la PR #53)
+@inbook{CHI,
+  author    = {Bernard, Anne},
+  title     = {La partie du livre},
+  booktitle = {Livre entier},
+  location  = {Paris},
+  publisher = {Seuil},
+  year      = {2012},
+  pages     = {10-20},
+}
+
+% Préface (@suppbook) : même forme de titre qu'une partie de livre
+@suppbook{SUP,
+  author    = {Bernard, Anne},
+  title     = {Une préface},
+  booktitle = {Livre entier},
+  location  = {Paris},
+  publisher = {Seuil},
+  year      = {2012},
+  pages     = {5-9},
+}

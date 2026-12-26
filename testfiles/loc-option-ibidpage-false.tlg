@@ -1,0 +1,8 @@
+% Attendu écrit à la main : dev/decisions.md, P-19 ; ibidpage=false garde le sens
+% de verbose-trad1 : la page est toujours imprimée.
+
+== ibidpage-false | A[45], A[45] : Ibid. avec la page répétée
+note 2: <i>Ibid.</i> p.~45.
+
+== ibidpage-false-autre-page | A[45], A[46] : Ibid. p. 46
+note 2: <i>Ibid.</i> p.~46.
