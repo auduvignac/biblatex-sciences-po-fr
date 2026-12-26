@@ -15,7 +15,7 @@ note 1: <sc>Bernard</sc>, Anne. <i>Livre en collection</i>. Paris~: Seuil. 2005.
 actuel: note 1: <sc>Bernard</sc>, Anne. <i>Livre en collection</i>. Paris~: Seuil. 2005. (Collection test), p.~45.
 
 == livre-url-page | LU[45] : la page précède l'URL (T-16)
-% T-16 ; CSL : yearpage avant access (l. 423-430)
+% T-16 ; CSL : yearpage avant access (l. 428 et 431)
 note 1: <sc>Bernard</sc>, Anne. <i>Livre en ligne</i>. Paris~: Seuil. 2006. p.\,45. URL~: <tt>https://example.org/livre</tt> [consulté le 4 mai 2023].
 actuel: note 1: <sc>Bernard</sc>, Anne. <i>Livre en ligne</i>. Paris~: Seuil. 2006. URL~: <tt>https://example.org/livre</tt> [consulté le 4 mai 2023], p.~45.
 
@@ -31,7 +31,7 @@ actuel: note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001
 
 == article-complet | ART : article de revue (P-28)
 % Guide p. 4 : « Revue. 1959, vol.3 nº 1. p. 1‑5. » ; T-31 : « vol. 3 »
-note 1: <sc>Martin</sc>, Claire. «~Un article~». <i>Revue test</i>. 2015, vol.~3 n<sup>o</sup>~1. p.\,1‑5.
+note 1: <sc>Martin</sc>, Claire. «~Un article~». <i>Revue test</i>. 2015, vol.~3 n<sup>o</sup>~1. p.~1‑5.
 actuel: note 1: <sc>Martin</sc>, Claire. «~Un article~». <i>Revue test</i>, 2015, vol.~3, n<sup>o</sup>~1, pp.~1-5.
 
 == article-page | ART[3] : la page remplace celles de l'article, après « . » (T-16)
@@ -46,12 +46,12 @@ actuel: note 1: <sc>Martin</sc>, Claire. «~Un article en ligne~». <i>Revue tes
 
 == chapitre-complet | CH : chapitre sans page citée (T-28)
 % Guide p. 4 : « Droz. 2017, p. 103‑110 » (T-28), « (dir.) »
-note 1: <sc>Martin</sc>, Claire. «~La démocratie en question~» in Jean <sc>Leca</sc> (dir.). <i>Un livre collectif</i>. Paris~: Seuil. 2010, p.\,10‑20.
+note 1: <sc>Martin</sc>, Claire. «~La démocratie en question~» in Jean <sc>Leca</sc> (dir.). <i>Un livre collectif</i>. Paris~: Seuil. 2010, p.~10‑20.
 actuel: note 1: <sc>Martin</sc>, Claire. «~La démocratie en question~» in Jean <sc>Leca</sc>. <i>Un livre collectif</i>. Paris~: Seuil. 2010. p.~10-20.
 
 == dictionnaire-complet | DIC : entrée de dictionnaire avec auteur (P-26)
 % Guide p. 6 : « SUWAJ, Patrycja J. « Administration Theory » in … (dir.). … 2011, p. 24‑26. »
-note 1: <sc>Durand</sc>, Paul. «~Démocratie~» in Jean <sc>Leca</sc> (dir.). <i>Encyclopédie politique</i>. Paris~: Seuil. 2011, p.\,24‑26.
+note 1: <sc>Durand</sc>, Paul. «~Démocratie~» in Jean <sc>Leca</sc> (dir.). <i>Encyclopédie politique</i>. Paris~: Seuil. 2011, p.~24‑26.
 actuel: note 1: <sc>Durand</sc>, Paul. <i>Démocratie</i> in Jean <sc>Leca</sc>. <i>Encyclopédie politique</i>. Paris~: Seuil. 2011. p.~p.~24-26.
 
 == dictionnaire-page | DIC[25] : la page remplace celles de l'entrée, après une virgule (T-16)
@@ -65,7 +65,7 @@ note 1: «~Collection~» in <i>Encyclopédie des arts</i>. Paris~: Seuil. 2009, 
 actuel: note 1: <i>Collection</i> in. <i>Encyclopédie des arts</i>. Paris~: Seuil. 2009. p.~p.~30-32, p.~31.
 
 == these-page | TH[45] : thèse, la page remplace le nombre de pages (T-16)
-% T-16 ; CSL : yearpage traite thesis comme book (l. 199-226)
+% T-16 ; CSL : yearpage traite thesis comme book (l. 214-238)
 note 1: <sc>Moreau</sc>, Lise. <i>Une controverse</i>. Thèse de doctorat. Rennes~: Rennes 2. 2018. p.\,45.
 actuel: note 1: <sc>Moreau</sc>, Lise. <i>Une controverse</i>. Thèse de doctorat. Rennes~: Rennes 2. 2018. 489~p., p.~45.
 
@@ -77,3 +77,19 @@ note 1: <sc>Durand</sc>, Paul. <i>Rapport test</i>. Institut test. 2018. 134~p.
 % T-16 : jamais « 134 p. p. 12 »
 note 1: <sc>Durand</sc>, Paul. <i>Rapport test</i>. Institut test. 2018. p.\,12.
 actuel: note 1: <sc>Durand</sc>, Paul. <i>Rapport test</i>. Institut test. 2018. 134~p. p.~12.
+
+== rapport-collection-page | RS[12] : rapport en collection, la collection reste à sa place (T-16)
+% T-16 (2026-12-26) : la page remplace le nombre de pages, sans déplacer la
+% collection, imprimée après l'année pour un rapport
+note 1: <sc>Durand</sc>, Paul. <i>Rapport en collection</i>. Institut test. 2019 (Séries test). p.\,12.
+actuel: note 1: <sc>Durand</sc>, Paul. <i>Rapport en collection</i>. Institut test. 2019 (Séries test). 150~p. p.~12.
+
+== these-pagetotal | THP : nombre de pages d'une thèse dans pagetotal (T-30)
+% T-30 (2026-12-26) ; guide p. 5 : « Rennes 2. 2018. 489 p. »
+note 1: <sc>Moreau</sc>, Lise. <i>Une autre controverse</i>. Thèse de doctorat. Rennes~: Rennes 2. 2019. 512~p.
+actuel: note 1: <sc>Moreau</sc>, Lise. <i>Une autre controverse</i>. Thèse de doctorat. Rennes~: Rennes 2. 2019.
+
+== multicite-page-derniere | footcite[45]{A,B} : la page ne vaut que pour la dernière œuvre (T-16, T-30)
+% T-16, T-30 : A garde son nombre de pages, B reçoit la page citée
+note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100~p.\,; <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa. 1995. p.\,45.
+actuel: note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001.\,; <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa. 1995., p.~45.

@@ -105,4 +105,15 @@ x\footcite[45]{A} y\VERIFIER\footcite{A,GSF1}
 \CAS{ibid-sigle-apres-page}{SH[45], puis SH : le sigle seul (T-08, T-22)}
 x\footcite[45]{SH} y\VERIFIER\footcite{SH}
 
+\CAS{ibid-meme-note-sans-page}{A, puis A[45] et A dans une même note : Op. cit. en second (T-22)}
+\ECART{T-22}
+x\footcite{A} y\VERIFIER\footnote{\cite[45]{A} ; \cite{A}.}
+
+\CAS{ibid-multicite-page-derniere}{A[45], puis footcite[45]{A,GSF1} : la page est celle de GSF1, Op. cit. en tête (T-22, T-16)}
+\ECART{T-16}
+x\footcite[45]{A} y\VERIFIER\footcite[45]{A,GSF1}
+
+\CAS{ibid-apres-multicite}{footcite{A,GSF1}, GSF1, GSF1 : Ibid. en 3e note (T-22)}
+x\footcite{A,GSF1} y\footcite{GSF1} z\VERIFIER\footcite{GSF1}
+
 \end{document}

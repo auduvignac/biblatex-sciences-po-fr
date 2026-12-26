@@ -130,3 +130,17 @@ note 2: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>\,; <sc>Mart
 == ibid-sigle-apres-page | SH[45], puis SH : le sigle seul (T-08, T-22)
 % T-08 : le sigle tient lieu d'Ibid. et d'Op. cit.
 note 2: DPT.
+
+== ibid-meme-note-sans-page | A, puis A[45] et A dans une même note : Op. cit. en second (T-22)
+% T-22 : la position vaut aussi à l'intérieur d'une note
+note 2: <i>Ibid.</i> p.~45\,; <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+actuel: note 2: <i>Ibid.</i> p.~45\,; <i>Ibid.</i>
+
+== ibid-multicite-page-derniere | A[45], puis footcite[45]{A,GSF1} : la page est celle de GSF1, Op. cit. en tête (T-22, T-16)
+% T-22 : A est cité sans page après une page (déjà conforme) ; T-16 : page de GSF1
+note 2: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>\,; <sc>Martin</sc>, Claire. <i>Premier essai</i>. Paris~: Seuil. 2010. p.\,45.
+actuel: note 2: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>\,; <sc>Martin</sc>, Claire. <i>Premier essai</i>. Paris~: Seuil. 2010., p.~45.
+
+== ibid-apres-multicite | footcite{A,GSF1}, GSF1, GSF1 : Ibid. en 3e note (T-22)
+% T-22 : la note 2 ne cite que GSF1
+note 3: <i>Ibid.</i>
