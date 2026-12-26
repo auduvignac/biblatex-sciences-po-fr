@@ -106,6 +106,9 @@ x\footcite{B} y\VERIFIER\footcite[45]{N}
 \ECART{T-19}
 x\footcite{A} y\footcite{B} z\VERIFIER\footcite[45-47]{A}
 
+\CAS{opcit-inbook}{CHI, B, CHI[15] : Op. cit. d'une partie de livre, titre entre guillemets (P-35)}
+x\footcite{CHI} y\footcite{B} z\VERIFIER\footcite[15]{CHI}
+
 \CAS{opcit-chapitre}{A, B, A[chap. 3] : Op. cit. avec une indication qui n'est pas une page (T-20)}
 x\footcite{A} y\footcite{B} z\VERIFIER\footcite[chap.~3]{A}
 

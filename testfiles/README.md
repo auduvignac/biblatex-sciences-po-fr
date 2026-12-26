@@ -70,13 +70,13 @@ d'italique, numéro d'appel de la note.
 
 ```latex
 \documentclass{article}
-% \def\SCPOoptions{ibidpage=true} % options de chargement supplémentaires
+% \def\SCPOoptions{loccit=true} % options de chargement supplémentaires
 \input{scpo-test}
 \begin{document}
 
-\CAS{seq21}{A, B, A2, B, A : Op. cit. malgré A2 cité entre-temps}
-\ECART{P-20}
-x\footcite{A} y\footcite{B} z\footcite{A2} w\footcite{B} v\VERIFIER\footcite{A}
+\CAS{ibid-apres-page}{A[45], puis A sans page : Op. cit., pas Ibid. (T-22)}
+\ECART{T-22}
+x\footcite[45]{A} y\VERIFIER\footcite{A}
 
 \end{document}
 ```
@@ -104,10 +104,10 @@ après avoir vérifié que la différence avec l'attendu est bien le défaut dé
 par les points de `\ECART` :
 
 ```
-== seq21 | A, B, A2, B, A : Op. cit. malgré A2 cité entre-temps
-% P-20 : Op. cit. toujours imprimé, même après une autre œuvre du même auteur
-note 5: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
-actuel: note 5: <sc>Dupont</sc>, Jean. <i>Premier livre</i>.
+== ibid-apres-page | A[45], puis A sans page : Op. cit., pas Ibid. (T-22)
+% T-22 : pas d'Ibid. sans page après une citation avec page
+note 2: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+actuel: note 2: <i>Ibid.</i>
 ```
 
 Ainsi, une régression ailleurs dans le rendu d'un cas déjà fautif ne passe pas

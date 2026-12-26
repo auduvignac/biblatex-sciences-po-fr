@@ -1,0 +1,7 @@
+% Attendu écrit à la main : dev/decisions.md, P-19 (forme par défaut).
+
+== ibidpage-true | A[45], A[45] : Ibid. seul
+note 2: <i>Ibid.</i>
+
+== ibidpage-true-autre-page | A[45], A[46] : Ibid. p. 46
+note 2: <i>Ibid.</i> p.~46.

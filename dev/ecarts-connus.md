@@ -1,13 +1,13 @@
 # Écarts connus du style
 
-*Dernière mise à jour : 2026-12-23, 38 écarts, 2 cas à décider, 1 cas hors périmètre.*
+*Dernière mise à jour : 2026-12-26, 37 écarts, 2 cas à décider, 1 cas hors périmètre.*
 
 Ce document explique les écarts connus que la CI signale (job `conformite` rouge tant qu'il en reste, décision T-11). Il est **tenu à jour par le testeur** : chaque fois qu'il ajoute une marque `\ECART` ou en retire une (protocole de `testfiles/README.md`), il met ce fichier à jour dans le même commit. En cas de désaccord, la suite de tests fait foi : `make check SCPO_VERBOSE=1` et le rapport `build/l3build/test/<test>.xetex.rapport` donnent l'état exact.
 
 ## Comment lire ce document
 
 - Un **écart connu** est un cas de test dont le rendu attendu (écrit d'après `dev/decisions.md`, le guide 2026 ou la CSL) diffère du rendu produit par le style aujourd'hui. Il est marqué `\ECART{…}` dans le test, avec **tous** les points de `decisions.md` nécessaires pour qu'il passe (par exemple `\ECART{T-05, T-07}`). Le résumé de la CI compte les écarts par point : un même cas y figure sous chacun de ses points. Le `.tlg` enregistre aussi le rendu fautif de chaque écart (lignes `actuel:`, la colonne « Obtenu » de ce document) : si ce rendu change sans devenir conforme, le test échoue (« écart modifié »), même dans le job `non-regression`.
-- Les **cas** (`seq03`, `seq10`…) renvoient au tableau des séquences de `dev/cartographie/04-locutions-latines.md` § 8. Ils sont rangés dans `testfiles/loc-ibid.lvt`, `loc-opcit.lvt`, `loc-contextes.lvt` et `loc-loccit.lvt` (chargé avec `loccittracker=context`). Les cas ajoutés depuis portent un nom descriptif (`opcit-article`, `loccit-livre`…).
+- Les **cas** (`seq03`, `seq10`…) renvoient au tableau des séquences de `dev/cartographie/04-locutions-latines.md` § 8. Ils sont rangés dans `testfiles/loc-ibid.lvt`, `loc-opcit.lvt`, `loc-contextes.lvt` et `loc-loccit.lvt` (chargé avec `loccittracker=context`) ; les options du style ont leurs fichiers : `loc-option-loccit.lvt` (`loccit=true`), `loc-option-idem.lvt` (`idem=true`), `loc-option-ibidpage-true.lvt` et `loc-option-ibidpage-false.lvt`. Les cas ajoutés depuis portent un nom descriptif (`opcit-article`, `loccit-livre`…).
 - Un cas **hors périmètre** (`\HORSPERIMETRE{T-xx}`) décrit un usage que `decisions.md` exclut (point T-xx) : son rendu n'est pas comparé ni compté, mais toute erreur TeX le fait échouer (le document doit compiler).
 - **Œuvres de test** (`testfiles/support/fixtures.bib`), décrites dans la forme de la bibliographie, qui est aussi celle de la citation complète en note (T-16) :
 
@@ -30,6 +30,8 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
   | CH | MARTIN, Claire. « La démocratie en question » in Jean LECA (dir.). *Un livre collectif*. Paris : Seuil. 2010, p. 10‑20. (chapitre ; virgule devant les pages, T-28) |
   | WN | page web de la Présidence de la République, sans date : « Vive la boutique ! » |
   | AP | BERNARD, Anne. *Livre ancien*. Paris : Seuil. 1990. 250 p. (`pages = {250 p.}`, repli de T-30) |
+  | ANO | *Livre anonyme*. Paris : Seuil. 1999. (livre sans auteur) |
+  | CHI | BERNARD, Anne. « La partie du livre », dans *Livre entier*. Paris : Seuil. 2012, p. 10‑20 (`@inbook`) |
   | N | DURAND, Paul. *Réponse*, dont le champ `note` contient `\cite[12]{B}` (hors périmètre, T-23) |
 
 - **Notation** : « A, B, A » veut dire trois notes successives citant A, puis B, puis A. La note examinée est la dernière. « A[45] » cite A avec la page 45. Les noms en majuscules (DUPONT) sont en petites capitales dans le PDF.
@@ -39,7 +41,6 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
 | Cause | Ce qui ne va pas | Cas | Nombre |
 |---|---|---|---|
 | [T-05](#t-05--une-citation-dans-le-texte-compte-pour-les-notes) | une citation dans le texte n'est pas « déjà citée » pour les notes | seq15, 15b, 16 | 3 |
-| [P-19](#p-19--forme-dibid) | *Ibid.* : page répétée inutilement | seq03 | 1 |
 | [T-16](#t-16--citation-complète--la-forme-du-guide) | citation complète avec page : « 2001., p. 45 » au lieu de « 2001. p. 45 » ; page d'un rapport ou d'un chapitre | seq06fp, 06p, 23f, 23ip, 23j (avec T-30), rapport-complet-page (avec T-04, P-16), chapitre-page (avec T-28) | 7 |
 | [T-30](#t-30--nombre-de-pages-dun-livre) | nombre de pages d'un livre (`pagetotal`) non imprimé | seq06a, 06f, 23i, 23k (ces deux-là avec T-06), 26 (avec P-44), multicite-second | 6 |
 | [T-04](#t-04--op-cit-dun-rapport-ou-dune-page-web-sans-auteur) | rapport ou page web sans auteur : pas de petites capitales | seq17-opcit, seq19, opcit-rapport-court, loccit-web, fin-note-titre-exclamation | 5 |
@@ -57,9 +58,11 @@ La colonne « Nombre » compte les cas de la colonne « Cas », c'est-à-dire ce
 
 ---
 
-## Corrigés : P-03, P-20, P-21 (issue #52), P-35, T-13, T-14, T-15 (issue #46), T-17 ; forme de T-16
+## Corrigés : P-03, P-19, P-20, P-21 (issue #52), P-35, T-13, T-14, T-15 (issue #46), T-17 ; forme de T-16
 
-**P-03, P-20, P-21** (issue #52) : *Idem* et *Loc. cit.* sont désactivés par défaut, et *Op. cit.* s'imprime pour toute œuvre déjà citée, même après une autre œuvre du même auteur. Sont devenus conformes : seq08, seq09, seq14 (P-03), seq21 (P-20), seq11, seq25c, opcit-article et loccit-livre (P-21). Dans le style : options `idem` et `loccit` (T-10), qui règlent `idemtracker` et `loccittracker` ; bibmacro `cite` sans le test `\ifopcit` ; titre toujours imprimé dans `cite:loccit`. L'option `loccit=true` est vérifiée par `loc-option-loccit`, `idem=true` par `loc-option-idem` (forme à décider), un livre sans auteur par opcit-anonyme.
+**P-03, P-20, P-21** (issue #52) : *Idem* et *Loc. cit.* sont désactivés par défaut, et *Op. cit.* s'imprime pour toute œuvre déjà citée, même après une autre œuvre du même auteur. Sont devenus conformes : seq08, seq09, seq14 (P-03), seq21 (P-20), seq11, seq25c, opcit-article et loccit-livre (P-21). Dans le style : options `idem` et `loccit` (T-10), qui règlent `idemtracker` et `loccittracker` ; bibmacro `cite` sans le test `\ifopcit` ; titre toujours imprimé dans `cite:loccit`. L'option `loccit=true` est vérifiée par `loc-option-loccit`, `idem=true` par `loc-option-idem` (forme à décider), un livre sans auteur par opcit-anonyme. Le titre d'une partie de livre (`@inbook`) est entre guillemets devant *Op. cit.* comme devant *Loc. cit.* (CSL note-french, l. 403-409 ; opcit-inbook, option-loccit-inbook).
+
+**P-19** (issue #52) : « *Ibid.* » seul si la page est celle de la citation précédente, « *Ibid.* p. 46. » sinon (seq03, ibid-page-suite, ibid-page-footfullcite). Le style compare lui-même les pages, sans `loccittracker`. L'option `ibidpage` de `verbose-trad1` garde son sens : `ibidpage=false` répète toujours la page.
 
 **T-16 révisée** (2026-12-23) : la citation complète en note reprend la forme de la bibliographie du guide (« Paris : Seuil. 2001. 100 p. »), et non plus la ponctuation du bloc `citation` de la CSL (« Paris : Seuil, 2001. 100 p »). Le style l'imprimait déjà : seq06, seq07, seq23d, seq23g et seq23h sont devenus conformes ; seq23b, 23c, 23e et seq24 ne relèvent plus de T-16. Il reste à T-16 la page citée (section T-16).
 
@@ -93,21 +96,6 @@ Le cas voisin **seq15c** (A en note, B dans le texte, A en note → « *Ibid.* �
 **Où ça se joue** : les trackers. Il faut une mémoire « déjà cité » globale (`citetracker`, `opcittracker`) et un *Ibid.* limité aux notes.
 
 **Pour que ces cas passent** : T-05 ; seq15b demande aussi T-07 (pas d'*Ibid.* dans le texte).
-
----
-
-## P-19 — Forme d'*Ibid.*
-
-**Règle** (`decisions.md`, lot 2) : « *Ibid.* » seul si c'est la même page. Avec une autre page : « *Ibid.* p. 46 », sans virgule (T-15, corrigé).
-
-| Cas | Séquence | Attendu | Obtenu | Problème |
-|---|---|---|---|---|
-| seq03 | A[45], A[45] | *Ibid.* | *Ibid.* p. 45. | la page est répétée alors qu'elle n'a pas changé |
-
-**Où ça se joue** :
-- seq03 : l'option `ibidpage` de `verbose-trad1` compare les pages par `\ifloccit` ; elle n'a plus d'effet depuis que *Loc. cit.* est désactivé par défaut (P-21, issue #52), sauf avec `loccit=true`. Le style doit comparer les pages sans dépendre de `loccittracker`.
-
-seq17-ibid (rapport, « *Ibid.* p. 12. ») est conforme depuis T-15 : le style y omettait déjà la virgule, par la bibmacro `scpo:postnote`, qui met une espace simple avant la page d'un rapport ayant un nombre de pages.
 
 ---
 
@@ -285,7 +273,6 @@ Aux lignes 1 et 4, le point de « 100 p. » et « 318 p. » est celui de l'abré
 
 | Cas | Corrections nécessaires |
 |---|---|
-| seq03 | P-19 (comparaison des pages) |
 | seq06fp, 06p, 23f, 23ip | T-16 |
 | seq23j | T-16 + T-30 |
 | seq06a, 06f, multicite-second | T-30 |
@@ -310,8 +297,8 @@ Aux lignes 1 et 4, le point de « 100 p. » et « 318 p. » est celui de l'abré
 | seq23 | T-06 + T-07 + T-30 |
 
 **Ordre suggéré pour le styliste** :
-1. T-30 (`pagetotal` des livres) puis T-16 (page citée selon le type) : 7 cas passent (seq06a, 06f, multicite-second, seq06fp, 06p, 23f, 23ip), 13 avec leurs points associés.
-2. P-19, T-04, P-44, T-08, T-21, T-25, P-24, T-12, T-18 (issue #50), T-19, T-22 : des corrections ciblées.
+1. T-30 (`pagetotal` des livres) puis T-16 (page citée selon le type) : 8 cas passent (seq06a, 06f, multicite-second, seq06fp, 06p, 23f, 23ip, 23j), 13 avec leurs points associés.
+2. T-04, P-44, T-08, T-21, T-25, P-24, T-12, T-18 (issue #50), T-19, T-22 : des corrections ciblées.
 3. T-05, T-06, T-07 : la logique texte/notes, la plus délicate (réglage des trackers).
 
 L'option `loccit` (T-10) est testée par `loc-option-loccit`, et le réglage natif `loccittracker=context` par `loc-loccit`.

@@ -9,8 +9,13 @@
 x\footcite{A} y\VERIFIER\footcite{A}
 
 \CAS{seq03}{A[45], A[45] : Ibid. seul (même page)}
-\ECART{P-19}
 x\footcite[45]{A} y\VERIFIER\footcite[45]{A}
+
+\CAS{ibid-page-suite}{A[45], A[46], A[46] : la page se compare à la citation précédente (P-19)}
+x\footcite[45]{A} y\footcite[46]{A} z\VERIFIER\footcite[46]{A}
+
+\CAS{ibid-page-footfullcite}{footfullcite A[45], puis A[45] : Ibid. seul (P-19)}
+x\footfullcite[45]{A} y\VERIFIER\footcite[45]{A}
 
 \CAS{seq04}{A[45], A[46] : Ibid. p. 46}
 x\footcite[45]{A} y\VERIFIER\footcite[46]{A}

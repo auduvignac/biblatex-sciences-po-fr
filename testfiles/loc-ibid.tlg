@@ -13,7 +13,14 @@ note 2: <i>Ibid.</i>
 == seq03 | A[45], A[45] : Ibid. seul (même page)
 % P-19 : « Ibid. seul si même page »
 note 2: <i>Ibid.</i>
-actuel: note 2: <i>Ibid.</i> p.~45.
+
+== ibid-page-suite | A[45], A[46], A[46] : la page se compare à la citation précédente (P-19)
+% P-19 : même page que la note 2, et non que la première citation
+note 3: <i>Ibid.</i>
+
+== ibid-page-footfullcite | footfullcite A[45], puis A[45] : Ibid. seul (P-19)
+% P-19 : la page de \footfullcite compte aussi
+note 2: <i>Ibid.</i>
 
 == seq04 | A[45], A[46] : Ibid. p. 46
 note 2: <i>Ibid.</i> p.~46.

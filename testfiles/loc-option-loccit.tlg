@@ -8,3 +8,10 @@ note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i> p.~46.
 
 == option-loccit-sans-idem | A, A2, A : Idem reste désactivé (T-10, P-03)
 note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+
+== option-loccit-inbook | CHI[15], B, CHI[15] : Loc. cit. d'une partie de livre, titre entre guillemets (P-21, T-17)
+% Titre d'une partie entre guillemets : CSL note-french, l. 403-409
+note 3: <sc>Bernard</sc>, Anne. «~La partie du livre~». <i>Loc. cit.</i>
+
+== option-loccit-ibid | A[45], A[45] : Ibid., pas Loc. cit., quand l'œuvre se suit (P-19)
+note 2: <i>Ibid.</i>
