@@ -12,3 +12,7 @@ note 2: <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, p
 
 == tabularx-ibid | dans un tabularx, A, puis A : Ibid. (T-22)
 note 2: <i>Ibid.</i>
+
+== tabularx-note-libre | A, note libre, A dans un tabularx : Op. cit. (T-01)
+% T-01 (issue #56)
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
