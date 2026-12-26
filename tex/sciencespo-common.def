@@ -9,6 +9,17 @@
 % True when a fullcite postnote should suppress terminal punctuation in drivers.
 \providebool{scpo@fullcitepostnote}
 
+% Page citee (postnote) qui porte sur l'entree en cours : vrai pour la derniere
+% oeuvre de \footcite[45]{A,B} seulement, jamais dans la bibliographie.
+\providetoggle{scpo@locator}
+
+% Cle de l'entree qui porte la page citee : l'entree citee, ou le dernier membre
+% d'un @set. Une entree liee (related) a une autre cle et garde ses pages.
+\providecommand*{\scpo@locatorkey}{}
+
+% Vrai quand le pilote a deja imprime la page citee (T-16).
+\providebool{scpo@locatorprinted}
+
 % Libelles francais pour les sorties par defaut.
 \NewBibliographyString{report}
 \NewBibliographyString{director}

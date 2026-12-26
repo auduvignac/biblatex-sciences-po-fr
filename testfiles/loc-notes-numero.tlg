@@ -1,0 +1,14 @@
+% Attendu écrit à la main : dev/decisions.md, T-22.
+
+== numero-explicite | footcite{A,B}, puis footnotetext[9]{cite{B}} : Op. cit. (T-22)
+% « note 1 » : le compteur n'avance pas avec un numéro explicite
+note 1: <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. <i>Op.~cit.</i>
+
+== tabularx-multicite | dans un tabularx, note citant A,B, puis B : Op. cit. (T-22)
+note 2: <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. <i>Op.~cit.</i>
+
+== tabularx-deux-cite | dans un tabularx, note avec cite{A} et cite{B}, puis B : Op. cit. (T-22)
+note 2: <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. <i>Op.~cit.</i>
+
+== tabularx-ibid | dans un tabularx, A, puis A : Ibid. (T-22)
+note 2: <i>Ibid.</i>

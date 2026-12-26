@@ -1,0 +1,7 @@
+% Attendu écrit à la main : dev/decisions.md, T-16 et T-15 (forme par défaut).
+
+== citepages-separate-page | A[45] : la page une seule fois, à la place du nombre de pages (T-16)
+note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. p.\,45.
+
+== citepages-separate-ibid | A, A[46] : Ibid. p. 46 (T-15)
+note 2: <i>Ibid.</i> p.~46.

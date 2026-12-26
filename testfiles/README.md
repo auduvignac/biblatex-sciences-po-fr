@@ -74,9 +74,9 @@ d'italique, numéro d'appel de la note.
 \input{scpo-test}
 \begin{document}
 
-\CAS{ibid-apres-page}{A[45], puis A sans page : Op. cit., pas Ibid. (T-22)}
-\ECART{T-22}
-x\footcite[45]{A} y\VERIFIER\footcite{A}
+\CAS{sigle-page}{SH, SH[45] : sigle avec page (T-21)}
+\ECART{T-21}
+x\footcite{SH} y\VERIFIER\footcite[45]{SH}
 
 \end{document}
 ```
@@ -104,10 +104,10 @@ après avoir vérifié que la différence avec l'attendu est bien le défaut dé
 par les points de `\ECART` :
 
 ```
-== ibid-apres-page | A[45], puis A sans page : Op. cit., pas Ibid. (T-22)
-% T-22 : pas d'Ibid. sans page après une citation avec page
-note 2: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
-actuel: note 2: <i>Ibid.</i>
+== sigle-page | SH, SH[45] : sigle avec page (T-21)
+% T-21 : la page est précédée de « . », visible après un sigle
+note 2: DPT. p.~45.
+actuel: note 2: DPT, p.~45.
 ```
 
 Ainsi, une régression ailleurs dans le rendu d'un cas déjà fautif ne passe pas
@@ -186,6 +186,11 @@ Le styliste ne modifie jamais `testfiles/`, pas même pour retirer une marque
 | `loc-opcit` | *Op. cit.* (forme, page, plage, chapitre, titre court, langue, titres qui finissent par « ? » ou « ! ») ; *Idem* et *Loc. cit.* désactivés par défaut ; sigles avec page (T-21, T-25) ; citation multiple ; citation complète avec page d'un rapport et d'un chapitre (T-16) ; citation dans un champ (hors périmètre, T-23) |
 | `loc-contextes` | citations dans le texte et leurs liens avec les notes (T-05 à T-07), sigle (T-08) |
 | `loc-loccit` | *Loc. cit.* réactivé par `loccittracker=context` (P-21 avec le titre, T-17) |
+| `cit-complete` | citation complète en note par type (livre, article, chapitre, entrée de dictionnaire, thèse, rapport), sans et avec page citée (T-16, T-30) |
+| `loc-notes-numero` | notes de numéro explicite : `\footnotetext[n]`, notes de `tabularx` avec `hyperref` (T-22) |
+| `loc-option-ibidpage-true`, `loc-option-ibidpage-false` | option native `ibidpage` : page omise ou répétée après *Ibid.* (P-19) |
+| `loc-option-citepages-separate` | option native `citepages=separate` : page citée imprimée une seule fois (T-16) |
+| `loc-option-ibidtracker-context` | réglage natif `ibidtracker=context` : pas d'*Ibid.* sans page après une page (T-22) |
 | `loc-option-loccit` | option du style `loccit=true` (T-10) : *Loc. cit.* avec le titre, *Idem* toujours désactivé |
 | `loc-option-idem` | option du style `idem=true` (T-10) : *Idem* / *Eadem* (forme à décider), *Loc. cit.* toujours désactivé |
 

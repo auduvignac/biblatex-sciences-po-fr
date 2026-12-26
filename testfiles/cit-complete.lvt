@@ -1,0 +1,118 @@
+% Citation complète en note, sans et avec page citée (dev/decisions.md, T-16,
+% T-30), par type d'entrée ; suite de seq06* (loc-opcit.lvt).
+\documentclass{article}
+\input{scpo-test}
+\begin{document}
+
+\CAS{livre-collection}{LC : nombre de pages, puis collection (T-30)}
+x\VERIFIER\footcite{LC}
+
+\CAS{livre-collection-page}{LC[45] : la page remplace le nombre de pages, avant la collection (T-16)}
+x\VERIFIER\footcite[45]{LC}
+
+\CAS{livre-url-page}{LU[45] : la page précède l'URL (T-16)}
+x\VERIFIER\footcite[45]{LU}
+
+\CAS{livre-repli-page}{AP[45] : la page remplace aussi pages saisi en texte (T-16, T-30)}
+x\VERIFIER\footcite[45]{AP}
+
+\CAS{livre-chapitre}{A[chap. 3] : indication qui n'est pas une page dans une citation complète (T-16, T-20)}
+x\VERIFIER\footcite[chap.~3]{A}
+
+\CAS{article-complet}{ART : article de revue (P-28)}
+\ECART{P-28, T-31, T-19}
+x\VERIFIER\footcite{ART}
+
+\CAS{article-page}{ART[3] : la page remplace celles de l'article, après « . » (T-16)}
+\ECART{P-28, T-31}
+x\VERIFIER\footcite[3]{ART}
+
+\CAS{article-url-page}{ARU[12] : article en ligne, la page précède l'URL (T-16)}
+\ECART{P-28, T-31}
+x\VERIFIER\footcite[12]{ARU}
+
+\CAS{chapitre-complet}{CH : chapitre sans page citée (T-28)}
+\ECART{T-28, T-19}
+x\VERIFIER\footcite{CH}
+
+\CAS{dictionnaire-complet}{DIC : entrée de dictionnaire avec auteur (P-26)}
+\ECART{P-26, T-28, T-19}
+x\VERIFIER\footcite{DIC}
+
+\CAS{dictionnaire-page}{DIC[25] : la page remplace celles de l'entrée, après une virgule (T-16)}
+\ECART{P-26, T-28}
+x\VERIFIER\footcite[25]{DIC}
+
+\CAS{dictionnaire-sans-auteur-page}{DICSA[31] : entrée sans auteur ni directeur, avec page (T-16, P-26)}
+\ECART{P-26}
+x\VERIFIER\footcite[31]{DICSA}
+
+\CAS{these-page}{TH[45] : thèse, la page remplace le nombre de pages (T-16)}
+x\VERIFIER\footcite[45]{TH}
+
+\CAS{rapport-auteur}{RA : rapport avec nombre de pages (T-16)}
+x\VERIFIER\footcite{RA}
+
+\CAS{rapport-pagetotal-page}{RA[12] : la page remplace le nombre de pages d'un rapport (T-16)}
+x\VERIFIER\footcite[12]{RA}
+
+\CAS{rapport-collection-page}{RS[12] : rapport en collection, la collection reste à sa place (T-16)}
+x\VERIFIER\footcite[12]{RS}
+
+\CAS{these-pagetotal}{THP : nombre de pages d'une thèse dans pagetotal (T-30)}
+x\VERIFIER\footcite{THP}
+
+\CAS{multicite-page-derniere}{footcite[45]{A,B} : la page ne vaut que pour la dernière œuvre (T-16, T-30)}
+x\VERIFIER\footcite[45]{A,B}
+
+\CAS{livre-pagetotal-romain}{LR : pagetotal en chiffres romains et arabes (T-30)}
+x\VERIFIER\footcite{LR}
+
+\CAS{these-pagetotal-romain}{THR : de même pour une thèse (T-30)}
+x\VERIFIER\footcite{THR}
+
+\CAS{livre-pagetotal-texte}{LP : pagetotal saisi avec « p. » : tel quel (T-30)}
+x\VERIFIER\footcite{LP}
+
+\CAS{chapitre-sans-annee-page}{CHN[45] : chapitre sans année, pas de virgule orpheline (P-18, T-16)}
+\ECART{T-28}
+x\VERIFIER\footcite[45]{CHN}
+
+\CAS{ensemble-page}{ENS[45] : ensemble (@set), la page une seule fois, sur le dernier membre (T-16)}
+x\VERIFIER\footcite[45]{ENS}
+
+\CAS{liee-page}{REL[45] : entrée avec related, la page reste sur l'œuvre citée (T-16)}
+\ECART{P-25, T-16}
+x\VERIFIER\footcite[45]{REL}
+
+\CAS{livre-url-texte}{LU dans le texte : sans point final après l'URL (T-06)}
+\ECART{T-06}
+x \VERIFIERTEXTE{\cite{LU}}
+
+\CAS{rapport-pagetotal-env}{RENV : pagetotal en texte sans « p. » (T-30)}
+x\VERIFIER\footcite{RENV}
+
+\CAS{livre-pagetotal-crochets}{LCR : pagetotal avec crochets (T-30)}
+x\VERIFIER\footcite{LCR}
+
+\CAS{ensemble-meme-auteur}{ENSI : ensemble de deux inbook du même auteur, nom répété, sans tiret (P-25)}
+\ECART{P-25}
+x\VERIFIER\footcite{ENSI}
+
+\CAS{liee-ensemble-page}{RELS[45] : œuvre liée à un ensemble, la page une seule fois (T-16)}
+\ECART{P-25, T-16}
+x\VERIFIER\footcite[45]{RELS}
+
+\CAS{these-pagetotal-feuillets}{THF : thèse comptée en feuillets, tel quel (T-30)}
+x\VERIFIER\footcite{THF}
+
+\CAS{livre-pagetotal-non-pagine}{LNP : pagetotal sans nombre, tel quel (T-30)}
+x\VERIFIER\footcite{LNP}
+
+\CAS{livre-pagetotal-crochets-fin}{LCF : pagetotal qui finit par un nombre entre crochets (T-30)}
+x\VERIFIER\footcite{LCF}
+
+\CAS{livre-pagetotal-colonnes}{LCO : bookpagination=column, pagetotal en texte (T-30)}
+x\VERIFIER\footcite{LCO}
+
+\end{document}

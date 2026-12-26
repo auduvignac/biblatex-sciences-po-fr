@@ -16,4 +16,10 @@ x\footcite{GSF1} y\footcite{GSF2} z\VERIFIER\footcite{GSF1}
 \CAS{option-idem-sans-loccit}{A[45], B, A[45] : Loc. cit. reste désactivé (T-10, P-21)}
 x\footcite[45]{A} y\footcite{B} z\VERIFIER\footcite[45]{A}
 
+\CAS{option-idem-meme-oeuvre}{A[45], puis A sans page : Op. cit., pas Idem pour la même œuvre (T-22)}
+x\footcite[45]{A} y\VERIFIER\footcite{A}
+
+\CAS{option-idem-apres-multicite}{footcite{A,B}, puis B : Op. cit., pas Idem pour la même œuvre (T-22)}
+x\footcite{A,B} y\VERIFIER\footcite{B}
+
 \end{document}

@@ -68,7 +68,6 @@ note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
 % « Seuil. 2001. 100 p. » (T-30 : `pagetotal`, non imprimé aujourd'hui, et
 % le « ; » suivant perd son espace fine, P-44) ; point final de note (T-09)
 note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100~p.\,; <i>Ibid.</i>\,; <i>Ibid.</i> p.~45.
-actuel: note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. ; <i>Ibid.</i>\,; <i>Ibid.</i> p.~45.
 
 == ibid-rapport-court | R2, R2[12] : Ibid. d'un rapport sans nombre de pages (T-15)
 % T-15 : « Ibid. p. 12. » sans nombre de pages, donc hors du cas des rapports
@@ -78,7 +77,6 @@ note 2: <i>Ibid.</i> p.~12.
 == ibid-multicite | A, puis footcite{A,B} : Ibid. en tête d'une citation multiple (T-22)
 % T-22 : Ibid. pour A (position ibid de la CSL) ; T-16 : citation complète de B
 note 2: <i>Ibid.</i>\,; <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa. 1995. 318~p.
-actuel: note 2: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>\,; <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. Paris~: Arléa. 1995.
 
 == ibid-plage | A, puis A[45-47] : Ibid. avec une plage de pages (T-19)
 % T-19 : plage en trait d'union insécable (U+2011), comme le guide (p. 4 et 6) et la locale CSL fr-FR
@@ -92,4 +90,107 @@ note 2: <i>Ibid.</i> chap.~3.
 == ibid-apres-page | A[45], puis A sans page : Op. cit., pas Ibid. (T-22)
 % T-22 : pas d'Ibid. sans page après une citation avec page (position de la CSL) : Op. cit.
 note 2: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
-actuel: note 2: <i>Ibid.</i>
+
+== ibid-puis-sans-page | A, A[45], A : Op. cit. après une citation avec page (T-22)
+% T-22 : la citation précédente (note 2) a une page, celle-ci non
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+
+== ibid-retour | A[45], A, A : Ibid. à nouveau, deux citations sans page (T-22)
+% T-22 : la note 2 n'a pas de page, la position redevient ibid
+note 3: <i>Ibid.</i>
+
+== ibid-apres-chapitre | A[chap. 3], puis A : Op. cit., une indication vaut une page (T-22, T-20)
+% T-22 : position de la CSL, qui ne distingue pas page et chapitre (locator)
+note 2: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+
+== ibid-apres-footfullcite-page | footfullcite A[45], puis A : Op. cit. (T-22)
+% T-22
+note 2: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+
+== ibid-multicite-page | A, puis footcites[45]{A}{GSF1} : Ibid. p. 45 en tête (T-22)
+% T-22 ; T-15 : « Ibid. p. 45 »
+note 2: <i>Ibid.</i> p.~45\,; <sc>Martin</sc>, Claire. <i>Premier essai</i>. Paris~: Seuil. 2010.
+
+== ibid-multicite-meme-page | A[45], puis footcites[45]{A}{GSF1} : Ibid. seul en tête (T-22, P-19)
+% T-22 ; P-19 : même page
+note 2: <i>Ibid.</i>\,; <sc>Martin</sc>, Claire. <i>Premier essai</i>. Paris~: Seuil. 2010.
+
+== ibid-multicite-sans-page | A[45], puis footcite{A,GSF1} : Op. cit. en tête, sans page après une page (T-22)
+% T-22 : les deux règles ensemble ; ne doit pas devenir Ibid.
+note 2: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>\,; <sc>Martin</sc>, Claire. <i>Premier essai</i>. Paris~: Seuil. 2010.
+
+== ibid-sigle-apres-page | SH[45], puis SH : le sigle seul (T-08, T-22)
+% T-08 : le sigle tient lieu d'Ibid. et d'Op. cit.
+note 2: DPT.
+
+== ibid-meme-note-sans-page | A, puis A[45] et A dans une même note : Op. cit. en second (T-22)
+% T-22 : la position vaut aussi à l'intérieur d'une note
+note 2: <i>Ibid.</i> p.~45\,; <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+
+== ibid-multicite-page-derniere | A[45], puis footcite[45]{A,GSF1} : la page est celle de GSF1, Op. cit. en tête (T-22, T-16)
+% T-22 : A est cité sans page après une page (déjà conforme) ; T-16 : page de GSF1
+note 2: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>\,; <sc>Martin</sc>, Claire. <i>Premier essai</i>. Paris~: Seuil. 2010. p.\,45.
+
+== ibid-apres-multicite | footcite{A,GSF1}, GSF1, GSF1 : Ibid. en 3e note (T-22)
+% T-22 : la note 2 ne cite que GSF1
+note 3: <i>Ibid.</i>
+
+== ibid-apres-deux-cite | note citant A puis B par deux cite, puis B : Op. cit. (T-22)
+% T-22 : comme après \footcite{A,B} (seq14) ; la note précédente cite deux œuvres
+note 2: <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. <i>Op.~cit.</i>
+
+== ibid-apres-deux-cite-meme | note citant deux fois A, puis A : Ibid. (T-22)
+% T-22 : la note précédente ne cite que A
+note 2: <i>Ibid.</i>
+
+== ibid-meme-note-suite | B en 2e et 3e citation d'une note qui commence par A : Ibid. (T-22, T-02)
+% T-22 : dans une note, la citation se compare à celle qui la précède
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>\,; <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. <i>Op.~cit.</i>\,; <i>Ibid.</i>
+
+== ibid-meme-note-multicite | cite{A,B} puis cite{B} dans une même note : Ibid. (T-22)
+% T-22 : même résultat qu'avec trois \cite (ibid-meme-note-suite)
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>\,; <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. <i>Op.~cit.</i>\,; <i>Ibid.</i>
+
+== ibid-autre-citetitle | A, note avec citetitle{B}, A : Op. cit. (T-22)
+% T-22 : la note 2 cite B ; Ibid. y renverrait
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+
+== ibid-autre-citeauthor | A, note avec citeauthor{B}, A : Op. cit. (T-22)
+% T-22
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+
+== ibid-autre-citetitle-page | A[45], note avec citetitle[46]{B}, A[45] : Op. cit. p. 45 (T-22)
+% T-22
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i> p.~45.
+
+== ibid-citetitle-puis-cite | note avec citetitle{B} puis cite{A}, puis A : Op. cit. (T-22)
+% T-22 : la note précédente cite deux œuvres
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+
+== ibid-cite-puis-citetitle | note avec cite{A} puis citetitle{B}, puis A : Op. cit. (T-22)
+% T-22
+note 2: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+
+== ibid-meme-citetitle | A, note avec citetitle{A}, A : Ibid. (T-22)
+% T-22 : aucune autre œuvre n'est citée entre-temps
+note 3: <i>Ibid.</i>
+
+== ibid-citetitle-avec-page | A, note avec citetitle[46]{A}, A : Op. cit. (T-22)
+% T-22 : pas d'Ibid. sans page après une citation avec page
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+
+== ibid-citetitle-sans-page | A[45], note avec citetitle{A}, A[45] : la page est répétée (P-19)
+% P-19 : la note précédente n'a pas de page
+note 3: <i>Ibid.</i> p.~45.
+
+== ibid-citetitle-meme-note | cite{A}, citetitle[46]{A}, cite{A} dans une note : Op. cit. en 3e (T-22)
+% T-22 ; \citetitle : titre et page
+note 2: <i>Ibid.</i>\,; <i>Premier livre</i>, p.~46\,; <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+
+== ibid-mancite-tete | note avec mancite puis cite{A}, puis A : Op. cit. (T-22)
+% T-22 : la note précédente cite deux œuvres
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+
+== ibid-mancite-milieu | note avec cite{B}, mancite et cite{A}, puis A : Op. cit. (T-22)
+% T-22
+note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>

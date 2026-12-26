@@ -84,7 +84,44 @@
     {\ifnumerals{#1}
        {#1\addnbspace\bibstring{pages}}
        {#1}}}
-\DeclareFieldFormat[report]{pagetotal}{#1\addnbspace\bibstring{pages}}
+% « p. » (ou l'unité de bookpagination) suit une valeur qui se termine par un
+% nombre arabe ou romain, crochets compris : « 204 », « VIII-204 »,
+% « env. 100 », « 204 [8] ». Toute autre valeur est imprimée telle quelle :
+% « 204 p. », « 312 f. », « 3 vol. » (T-30). Le nombre romain est un mot entier,
+% en minuscules ou en capitales : la première expression trouve le mot, la
+% seconde vérifie qu'il est bien formé (« civil » ne l'est pas).
+\ExplSyntaxOn
+\regex_const:Nn \c__scpo_final_word_regex
+  {
+    (?: \d | (?: ^ | [^A-Za-z0-9\\] ) (?: [ivxlcdm]+ | [IVXLCDM]+ ) )
+    [\]\}\s]* $
+  }
+\regex_const:Nn \c__scpo_final_number_regex
+  {
+    (?i)
+    (?: \d
+      | (?: ^ | [^a-z0-9\\] )
+        m* (?: cm | cd | d?c{0,3} ) (?: xc | xl | l?x{0,3} ) (?: ix | iv | v?i{0,3} )
+    )
+    [\]\}\s]* $
+  }
+\prg_generate_conditional_variant:Nnn \regex_match:Nn { No } { TF }
+\cs_new_protected:Npn \scpo@iffinalnumber #1#2#3
+  {
+    \regex_match:NoTF \c__scpo_final_word_regex { \tl_to_str:n {#1} }
+      { \regex_match:NoTF \c__scpo_final_number_regex { \tl_to_str:n {#1} } {#2} {#3} }
+      {#3}
+  }
+\ExplSyntaxOff
+% \mkpagetotal ne compte que des chiffres : il reçoit 2 (pluriel), et son
+% argument optionnel imprime la valeur à la place.
+\newcommand*{\scpo@pagetotaltext}[2]{#1}
+\DeclareFieldFormat[book,mvbook,thesis,report]{pagetotal}{%
+  \scpo@iffinalnumber{#1}
+    {\ifinteger{#1}
+       {\mkpagetotal[bookpagination]{#1}}
+       {\mkpagetotal[bookpagination][\scpo@pagetotaltext{#1}]{2}}}
+    {#1}}
 \DeclareFieldFormat[report]{pages}{%
   \ifnumeral{#1}
     {p\adddot\addnbspace#1}
@@ -314,6 +351,70 @@
        {\printonlinedefaultblock}}%
 }
 
+% --- PAGE CITÉE DANS UNE CITATION COMPLÈTE (T-16) ---
+% scpo:pages{<séparateur>}{<pages de l'entrée>} : la page citée (postnote),
+% après le séparateur et avec une espace fine, remplace le nombre de pages ou
+% les pages de la partie. Les pilotes qui n'appellent pas cette macro laissent
+% scpo:postnote (cbx) imprimer la page à la fin.
+\newbibmacro*{scpo:pages}[2]{%
+  \ifboolexpr{
+    togl {scpo@locator}
+    and test {\iffieldequals{entrykey}{\scpo@locatorkey}}
+  }
+    {\setunit{#1\midsentence}%
+     \begingroup
+     \renewcommand*{\ppspace}{\addnbthinspace}%
+     \printfield{postnote}%
+     \endgroup
+     \global\booltrue{scpo@locatorprinted}}
+    {#2}}
+
+% Autres types avec une entrée liée : la page citée précède l'entrée liée, sinon
+% elle semblerait lui appartenir.
+\renewbibmacro*{related:init}{%
+  \csundef{bbx:relatedloop}%
+  \ifboolexpr{
+    togl {scpo@locator}
+    and test {\iffieldequals{entrykey}{\scpo@locatorkey}}
+    and not test {\iffieldundef{related}}
+  }
+    {\setunit{\printdelim{postnotedelim}}%
+     \printfield{postnote}%
+     \global\booltrue{scpo@locatorprinted}}
+    {}}
+
+% --- DRIVER POUR ENSEMBLE (@set) ---
+% La page citée ne vaut que pour le dernier membre, comme dans
+% \footcite[45]{A,B} (T-16), et seulement si l'ensemble est l'entrée citée (et
+% non une entrée liée). Le reste vient d'authoryear.bbx.
+\newcounter{scpo@settotal}
+\newtoggle{scpo@setlocator}
+\DeclareBibliographyDriver{set}{%
+  \booltrue{bbx@inset}%
+  \iffieldequals{entrykey}{\scpo@locatorkey}
+    {\toggletrue{scpo@setlocator}}
+    {\togglefalse{scpo@setlocator}}%
+  \setcounter{scpo@settotal}{0}%
+  \def\do##1{\stepcounter{scpo@settotal}}%
+  \docsvfield{entryset}%
+  \entryset
+    {\ifboolexpr{
+       togl {scpo@setlocator}
+       and test {\ifnumequal{\thefield{entrysetcount}}{\value{scpo@settotal}}}
+     }
+       {\edef\scpo@locatorkey{\thefield{entrykey}}}
+       {}}
+    {}%
+  \newunit\newblock
+  \usebibmacro{setpageref}%
+  \finentry}
+
+% Nombre de pages d'un livre, d'une thèse ou d'un rapport : pagetotal, sinon pages (T-30)
+\newbibmacro*{scpo:pagetotal}{%
+  \iffieldundef{pagetotal}
+    {\printfield{pages}}
+    {\printfield{pagetotal}}}
+
 % --- DRIVER POUR LIVRE (@book) ---
 \DeclareBibliographyDriver{book}{%
   \usebibmacro{bibindex}%
@@ -337,12 +438,11 @@
     {\adddot\space\printfield{year}}%
     {\adddot\space\printtext{\mkbibbrackets{\printfield{origyear}}}\space\printfield{year}}%
   \iffieldundef{note}{}{\adddot\space\printfield{note}}%
-  \adddot%
-  \addspace%
-  \printfield{pages}%
+  \setunit{\adddot\space}%
+  \usebibmacro{scpo:pages}{\adddot\space}{\usebibmacro{scpo:pagetotal}}%
   \iffieldundef{series}
     {}%
-    {\addspace\printtext{\mkbibparens{\printfield{series}%
+    {\setunit{\adddot\space}\printtext{\mkbibparens{\printfield{series}%
       \iffieldundef{number}{}{\addcomma\space\printfield{number}}}}}%
   \iffieldundef{url}{}{\newunit\newblock\printonlineaccess}%
   \usebibmacro{finentry}%
@@ -367,12 +467,14 @@
   \printlist{publisher}%
   \adddot\space%
   \printfield{year}%
-  \adddot%
-  \addspace%
-  \iffieldpages{pages}
-    {\printtext{\bibstring{pages}\addnbspace}}
-    {\printtext{\bibstring{page}\addnbspace}}%
-  \printfield{pages}%
+  % « 2010, p. 45 », mais « Seuil. p. 45 » sans année (P-18)
+  \usebibmacro{scpo:pages}{\iffieldundef{year}{\adddot}{\addcomma}\space}{%
+    \adddot%
+    \addspace%
+    \iffieldpages{pages}
+      {\printtext{\bibstring{pages}\addnbspace}}
+      {\printtext{\bibstring{page}\addnbspace}}%
+    \printfield{pages}}%
   \iffieldundef{series}
     {}
     {\adddot\space\mkbibparens{\printfield{series}%
@@ -398,17 +500,19 @@
   \printarticleissuetitle%
   \addcomma\space%
   \iffieldundef{monthtext}{\printfield{month}\addspace\printfield{year}}{\printfield{monthtext}}%
-  \addcomma\space%
-  \iffieldundef{volume}{}{\printtext{vol.\addnbspace}\printfield{volume}\addcomma\space}%
+  \setunit{\addcomma\space}%
+  \iffieldundef{volume}{}{\printtext{vol.\addnbspace\printfield{volume}}}%
+  \setunit{\addcomma\space}%
   \iffieldundef{number}{}{\printtext{n\textsuperscript{o}\addnbspace\printfield{number}}}%
-  \iffieldundef{pages}
-    {}
-    {%
-      \addcomma\space%
-      \iffieldpages{pages}
-        {\printtext{pp.\addnbspace}}
-        {\printtext{p.\addnbspace}}%
-      \printfield{pages}}%
+  \setunit{\addcomma\space}%
+  \usebibmacro{scpo:pages}{\adddot\space}{%
+    \iffieldundef{pages}
+      {}
+      {%
+        \iffieldpages{pages}
+          {\printtext{pp.\addnbspace}}
+          {\printtext{p.\addnbspace}}%
+        \printfield{pages}}}%
   % Pour les articles institutionnels: afficher le nom complet de l'institution
   % après les informations de revue quand un sigle court a été utilisé en tête.
   \ifboolexpr{
@@ -420,9 +524,9 @@
     and
     not test {\iflistundef{institution}}
   }
-    {\adddot\space\printlist{institution}}
+    {\setunit{\adddot\space}\printlist{institution}}
     {}%
-  \iffieldundef{url}{}{\adddot\space\printonlineaccess}%
+  \iffieldundef{url}{}{\setunit{\adddot\space}\printonlineaccess}%
   \usebibmacro{finentry}%
 }
 
@@ -449,12 +553,11 @@
     {}%
   \adddot\space%
   \printfield{year}%
-  \iffieldundef{pages}
-    {}
-    {\adddot\space\printfield{pages}}%
+  \setunit{\adddot\space}%
+  \usebibmacro{scpo:pages}{\adddot\space}{\usebibmacro{scpo:pagetotal}}%
   \iffieldundef{url}
     {}
-    {\adddot\space\printonlineaccess}%
+    {\setunit{\adddot\space}\printonlineaccess}%
   \usebibmacro{finentry}%
 }
 
@@ -528,9 +631,7 @@
   \setunit{\adddot\space}%
   \printfield{note}%
   \setunit{\adddot\space}%
-  \iffieldundef{pagetotal}
-    {\printfield{pages}}
-    {\printfield{pagetotal}}%
+  \usebibmacro{scpo:pages}{\adddot\space}{\usebibmacro{scpo:pagetotal}}%
   \iffieldundef{url}{}{\newunit\newblock\printonlineaccess}%
   \usebibmacro{finentry}%
 }

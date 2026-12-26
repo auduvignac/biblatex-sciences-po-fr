@@ -47,48 +47,210 @@
 % garde son sens : ibidpage=false imprime toujours la page.
 \ExecuteBibliographyOptions{ibidpage=true}
 
-% Vrai si l'entrée en cours est citée à la même page que la citation
-% précédente du même contexte (local au groupe de l'entrée).
-\newtoggle{scpo@samepage}
-
-% \scpo@lastpage@foot et \scpo@lastpage@text : « clé:page » de la dernière
-% citation en note et dans le texte, vide sans page. Avec la clé, une autre
-% œuvre citée à la même page n'est jamais prise pour la même citation. En note,
-% précédé de \@mpfn : les notes de minipage ont leur propre série.
-\newcommand*{\scpo@lastpage@foot}{}
-\newcommand*{\scpo@lastpage@text}{}
+% Ce que le style retient de la dernière citation, dans les notes (foot) et
+% dans le texte (text) :
+% - lastkey : l'œuvre (« refsection:clé ») ;
+% - lastlocator : 1 si elle était citée avec une page ou une autre indication ;
+% - lastpage : sa page, avec sa clé, vide si ce n'est ni une page ni une plage.
+%   En note, précédée de la série de la note (\scpo@series) ;
+% - lastother : 1 si une commande non suivie (\citetitle...) a nommé une autre
+%   œuvre depuis ;
+% - lastnote : le numéro de la note ;
+% - lastnoteid : son identité (\scpo@noteid) ;
+% - lastend : 1 si c'est une note de fin, 0 pour une note de bas de page ;
+% - lastnotekey : la première œuvre de cette note ;
+% - lastmulti : 1 si cette note cite une autre œuvre encore, quelle que soit la
+%   commande.
+\newcommand*{\scpo@domemory}{%
+  \docsvlist{lastkey,lastlocator,lastpage,lastother,%
+    lastnote,lastnoteid,lastend,lastnotekey,lastmulti}}
+\newcommand*{\scpo@copymemory}[2]{%
+  \def\do##1{%
+    \global\csletcs{scpo@#2##1@foot}{scpo@#1##1@foot}%
+    \global\csletcs{scpo@#2##1@text}{scpo@#1##1@text}}%
+  \scpo@domemory}
+\newcommand*{\scpo@clearmemory}[1]{%
+  \def\do##1{\global\cslet{scpo@##1@#1}\@empty}%
+  \scpo@domemory
+  \csgdef{scpo@lastlocator@#1}{0}%
+  \csgdef{scpo@lastother@#1}{0}%
+  \csgdef{scpo@lastmulti@#1}{0}%
+  \csgdef{scpo@lastnote@#1}{0}}
+\scpo@clearmemory{foot}
+\scpo@clearmemory{text}
 
 % Mêmes contextes qu'ibidtracker : une seule mémoire avec true et strict.
-\newcommand*{\scpo@pagecontext}[1]{%
+% \mancite est hors citation, où \iffootnote n'est pas défini.
+\newcommand*{\scpo@setcontext}{%
   \ifboolexpr{
-    test {\iffootnote}
+    togl {blx@footnote}
     and not test {\ifdefequal{\blx@ibidtracker}{\blx@ibidtracker@global}}
     and not test {\ifdefequal{\blx@ibidtracker}{\blx@ibidtracker@strict}}
   }
-    {#1{scpo@lastpage@foot}}
-    {#1{scpo@lastpage@text}}}
+    {\def\scpo@context{foot}}
+    {\def\scpo@context{text}}}
 
-\newcommand*{\scpo@trackpage}[1]{%
-  \let\scpo@page\@empty
-  % \footcite[45]{A,B} : la page ne vaut que pour la dernière œuvre.
-  % « chap. 3 » ou « 45, je souligne » : toujours imprimé.
+% Locaux au groupe de l'entrée en cours :
+\newtoggle{scpo@samepage}% citée à la même page que la citation précédente
+\newtoggle{scpo@ibid}% position ibid de la CSL (T-22)
+\newtoggle{scpo@samework}% même œuvre que la citation précédente
+\newtoggle{scpo@samenote}% dans la même note que la citation précédente
+
+% Identité de la note : son numéro seul confondrait deux notes si la
+% numérotation repart de 1 (chapitre, page, minipage). biblatex lève
+% blx@footnote au début de chaque note, dans le groupe de la note : au même
+% endroit, le style lui donne un rang, local à ce groupe. Une note imbriquée ne
+% change donc pas celui de la note qui la contient.
+\newcount\scpo@notecount
+\newcommand*{\scpo@currentnote}{}
+\newcommand*{\scpo@newnote}{%
+  \toggletrue{blx@footnote}%
+  \global\advance\scpo@notecount\@ne
+  \edef\scpo@currentnote{\the\scpo@notecount}}
+% Notes de fin : une série distincte des notes de bas de page. Au moment où
+% elles sont composées, le compteur footnote n'avance plus : le style les
+% numérote lui-même. Les notes de minipage (\@mpfn) ont aussi leur série.
+\newcount\scpo@endcount
+\newtoggle{scpo@endnote}
+\newcommand*{\scpo@footnotetrue}{%
+  \scpo@newnote
+  \togglefalse{scpo@endnote}}
+\newcommand*{\scpo@endnotetrue}{%
+  \scpo@newnote
+  \global\advance\scpo@endcount\@ne
+  \toggletrue{scpo@endnote}}
+\newcommand*{\scpo@patchnote}[2]{%
+  \ifpatchable{#1}{\toggletrue{blx@footnote}}
+    {\patchcmd{#1}{\toggletrue{blx@footnote}}{#2}{}{}%
+     \scpo@patchnote{#1}{#2}}
+    {}}
+% \footcite, dans une note de bas de page ou de fin (notetype) : la commande de
+% note a déjà fixé la série
+\scpo@patchnote{\blxmkbibnote}{\scpo@newnote}
+% Commandes de note que biblatex modifie dans son propre \AtEndPreamble,
+% exécuté avant celui-ci
+\AtEndPreamble{%
+  \def\do#1{\ifdef{#1}{\scpo@patchnote{#1}{\scpo@footnotetrue}}{}}%
+  \docsvlist{%
+    \@footnotetext,\H@@footnotetext,\V@@footnotetext,%
+    \@mpfootnotetext,\H@@mpfootnotetext,%
+    \scr@saved@footnotetext,\l@dold@footnotetext,\l@doldold@footnotetext,%
+    \predefinedfootnotetext,\@fntORI,%
+    \@LTRfootnotetext,\@RTLfootnotetext,%
+    \m@mold@footnotetext,\@plainfootnotetext,\@twocolfootnotetext,%
+    \@threecolfootnotetext,\@parafootnotetext,%
+    \@makefnstartbox}%
+  \def\do#1{%
+    \ifcsdef{#1}
+      {\expandafter\scpo@patchnote\csname#1\endcsname{\scpo@footnotetrue}}
+      {}}%
+  \expandafter\do\expandafter{beamerx@\string\beamer@framefootnotetext}%
+  \expandafter\do\expandafter{beamerx@\string\@mpfootnotetext}%
+  % Paquet endnotes
+  \ifdef{\theendnotes}{\scpo@patchnote{\theendnotes}{\scpo@endnotetrue}}{}%
+  % \pagenote{\cite{...}}, que biblatex prend pour du texte : une note, comme
+  % avec le paquet endnotes. memoir ouvre lui-même un groupe par note.
+  \ifdef{\startnoteentrystart}
+    {\pretocmd{\startnoteentrystart}{\scpo@endnotetrue}{}{}}
+    {\ifdef{\noteentry}
+       {\pretocmd{\noteentry}{\begingroup\scpo@endnotetrue}
+          {\apptocmd{\noteentry}{\endgroup}{}{}}
+          {}}
+       {}}}
+% Documents balisés (\DocumentMetadata) : biblatex y passe par ce crochet
+\ifdef\AddToHook
+  {\AddToHook{fntext/begin}{\scpo@footnotetrue}}
+  {}
+
+\newcommand*{\scpo@setnote}{%
+  \iftoggle{scpo@endnote}
+    {\def\scpo@end{1}%
+     \def\scpo@series{end}%
+     \edef\scpo@note{\the\scpo@endcount}}
+    {\def\scpo@end{0}%
+     \edef\scpo@series{\@mpfn}%
+     \edef\scpo@note{\the\value{\@mpfn}}}%
+  \edef\scpo@noteid{\scpo@series:\scpo@note:\scpo@currentnote}}
+
+% Œuvre et note de l'entrée en cours, avant la mise à jour de la mémoire
+\newcommand*{\scpo@setposition}{%
+  \edef\scpo@key{\the\value{refsection}:\thefield{entrykey}}%
+  \ifcsequal{scpo@key}{scpo@lastkey@\scpo@context}
+    {\toggletrue{scpo@samework}}
+    {\togglefalse{scpo@samework}}%
+  \scpo@setnote
+  \ifcsequal{scpo@noteid}{scpo@lastnoteid@\scpo@context}
+    {\toggletrue{scpo@samenote}}
+    {\togglefalse{scpo@samenote}}}
+
+\newcommand*{\scpo@tracknote}{%
+  \iftoggle{scpo@samenote}
+    {\ifcsequal{scpo@key}{scpo@lastnotekey@\scpo@context}
+       {}
+       {\csgdef{scpo@lastmulti@\scpo@context}{1}}}
+    {\csgdef{scpo@lastmulti@\scpo@context}{0}%
+     \global\cslet{scpo@lastnotekey@\scpo@context}\scpo@key
+     \global\cslet{scpo@lastnote@\scpo@context}\scpo@note
+     \global\cslet{scpo@lastnoteid@\scpo@context}\scpo@noteid
+     \global\cslet{scpo@lastend@\scpo@context}\scpo@end}}
+
+% Position ibid en note (T-22) : même œuvre que la citation immédiatement
+% précédente, dans la même note, ou dans la note précédente (T-01) si celle-ci
+% ne cite aucune autre œuvre et appartient à la même série (bas de page ou
+% fin) ; jamais sans page après une citation avec page.
+% \ifciteibid écarte toute citation multiple : il ne sert que dans le texte et
+% avec un autre réglage d'ibidtracker que constrict, celui du style.
+\newcommand*{\scpo@checkibid}{%
+  \togglefalse{scpo@ibid}%
   \ifboolexpr{
-    test {\iffieldpages{postnote}}
-    and not test {\ifnumless{\value{citecount}}{\value{citetotal}}}
+    test {\iffootnote}
+    and test {\ifdefequal{\blx@ibidtracker}{\blx@ibidtracker@constrict}}
   }
+    {\ifboolexpr{
+       togl {scpo@samework}
+       and test {\ifcsstring{scpo@lastother@foot}{0}}
+       and (
+         togl {scpo@samenote}
+         or (
+           test {\ifcsstring{scpo@lastmulti@foot}{0}}
+           and test {\ifcsequal{scpo@end}{scpo@lastend@foot}}
+           and test {\ifnumless{\scpo@note-\scpo@lastnote@foot}{2}}
+         )
+       )
+     }
+       {\toggletrue{scpo@ibid}}
+       {}}
+    {\ifciteibid{\toggletrue{scpo@ibid}}{}}%
+  \ifboolexpr{
+    test {\iffootnote}
+    and not togl {scpo@locator}
+    and test {\ifcsstring{scpo@lastlocator@\scpo@context}{1}}
+  }
+    {\togglefalse{scpo@ibid}}
+    {}}
+
+\newcommand*{\scpo@trackcitation}{%
+  \scpo@checkibid
+  % « chap. 3 » ou « 45, je souligne » : toujours imprimé (T-33)
+  \let\scpo@page\@empty
+  \ifboolexpr{ togl {scpo@locator} and test {\iffieldpages{postnote}} }
     {\savefield*{postnote}{\scpo@page}%
-     \edef\scpo@page{\thefield{entrykey}:\expandonce\scpo@page}%
+     \edef\scpo@page{\scpo@key:\expandonce\scpo@page}%
      \iffootnote
-       {\edef\scpo@page{\@mpfn:\expandonce\scpo@page}}
+       {\edef\scpo@page{\scpo@series:\expandonce\scpo@page}}
        {}}
     {}%
   \ifboolexpr{
     not test {\ifdefempty{\scpo@page}}
-    and test {\ifcsequal{scpo@page}{#1}}
+    and test {\ifcsequal{scpo@page}{scpo@lastpage@\scpo@context}}
   }
     {\toggletrue{scpo@samepage}}
     {\togglefalse{scpo@samepage}}%
-  \global\cslet{#1}\scpo@page}
+  \scpo@tracknote
+  \csgdef{scpo@lastother@\scpo@context}{0}%
+  \global\cslet{scpo@lastkey@\scpo@context}\scpo@key
+  \global\cslet{scpo@lastpage@\scpo@context}\scpo@page
+  \csxdef{scpo@lastlocator@\scpo@context}{\iftoggle{scpo@locator}{1}{0}}}
 
 % \textcite suspend le suivi, mais le \footcite qu'elle appelle le reprend :
 % elle ne doit pas vider la mémoire.
@@ -101,40 +263,75 @@
     {\global\undef\cbx@lasthash}
     {}}
 
-\newcommand*{\scpo@forgetpage}[1]{\global\cslet{#1}\@empty}
+% Commande non suivie (\citetitle, \citeauthor, \cite dans un flottant) : elle
+% interrompt Ibid. si elle nomme une autre œuvre, ou devant une citation sans
+% page si elle-même en imprime une (T-22). Si elle nomme une autre œuvre,
+% lastlocator reste celui de la dernière citation : avec un ibidtracker autre
+% que constrict, lui seul écarte Ibid. La page suivante est toujours imprimée
+% (P-19).
+\newcommand*{\scpo@trackother}{%
+  \togglefalse{scpo@samepage}%
+  \togglefalse{scpo@ibid}%
+  \scpo@tracknote
+  \iftoggle{scpo@samework}
+    {}
+    {\csgdef{scpo@lastother@\scpo@context}{1}}%
+  \ifcsstring{scpo@lastother@\scpo@context}{0}
+    {\csxdef{scpo@lastlocator@\scpo@context}{\iftoggle{scpo@locator}{1}{0}}}
+    {}%
+  \global\cslet{scpo@lastpage@\scpo@context}\@empty}
 
-% Pour toutes les commandes suivies par biblatex, \fullcite comprise. Une
-% commande non suivie (\citetitle, \citeauthor, \cite dans un flottant) qui
-% imprime une page vide la mémoire : la page suivante est toujours imprimée.
+% Pour toutes les commandes suivies par biblatex, \fullcite comprise.
 \AtEveryCitekey{%
+  \global\boolfalse{scpo@locatorprinted}%
+  % \footcite[45]{A,B} : la page ne vaut que pour la dernière œuvre
+  \ifboolexpr{
+    test {\iffieldundef{postnote}}
+    or test {\ifnumless{\value{citecount}}{\value{citetotal}}}
+  }
+    {\togglefalse{scpo@locator}}
+    {\toggletrue{scpo@locator}}%
+  \edef\scpo@locatorkey{\thefield{entrykey}}%
+  \scpo@setcontext
+  \scpo@setposition
   \ifbool{citetracker}
-    {\scpo@pagecontext{\scpo@trackpage}}
-    {\togglefalse{scpo@samepage}%
-     \ifboolexpr{ togl {scpo@textcite} or test {\iffieldundef{postnote}} }
-       {}
-       {\scpo@pagecontext{\scpo@forgetpage}}}}
+    {\scpo@trackcitation}
+    {\iftoggle{scpo@textcite}{}{\scpo@trackother}}}
 
-% Contenu composé deux fois (tabularx, citation de csquotes) : la page est
-% rétablie avec les autres mémoires de biblatex.
-\protected\appto\abx@savetrackers{%
-  \global\let\scpo@saved@lastpage@foot\scpo@lastpage@foot
-  \global\let\scpo@saved@lastpage@text\scpo@lastpage@text}
-\protected\appto\abx@resttrackers{%
-  \global\let\scpo@lastpage@foot\scpo@saved@lastpage@foot
-  \global\let\scpo@lastpage@text\scpo@saved@lastpage@text}
+% \mancite : la citation manuelle interrompt Ibid. et compte comme une autre
+% œuvre dans sa note.
+\OnManualCitation{%
+  \scpo@setcontext
+  \scpo@clearmemory{\scpo@context}%
+  \scpo@setnote
+  \global\cslet{scpo@lastnote@\scpo@context}\scpo@note
+  \global\cslet{scpo@lastnoteid@\scpo@context}\scpo@noteid
+  \global\cslet{scpo@lastend@\scpo@context}\scpo@end
+  \csgdef{scpo@lastmulti@\scpo@context}{1}}
+
+% Contenu composé deux fois (tabularx, citation de csquotes) : la mémoire est
+% rétablie avec celles de biblatex.
+\protected\appto\abx@savetrackers{\scpo@copymemory{}{saved@}}
+\protected\appto\abx@resttrackers{\scpo@copymemory{saved@}{}}
 
 % cite de verbose-trad1, sans le test \ifopcit : biblatex ne retient que la
 % dernière œuvre citée de chaque auteur, alors qu'Op. cit. s'imprime pour toute
-% œuvre déjà citée (P-20). Le titre, toujours imprimé, lève l'ambiguïté.
+% œuvre déjà citée (P-20). Le titre, toujours imprimé, lève l'ambiguïté. Ibid.
+% selon la position calculée ci-dessus (T-22), et non selon \ifciteibid. Idem
+% (option idem) : même auteur, autre œuvre, donc jamais après la même œuvre.
 \renewbibmacro*{cite}{%
   \usebibmacro{cite:citepages}%
   \global\togglefalse{cbx:loccit}%
   \bibhypertarget{cite\the\value{instcount}}{%
     \ifciteseen
       {\iffieldundef{shorthand}
-         {\ifciteibid
+         {\iftoggle{scpo@ibid}
             {\usebibmacro{cite:ibid}}
-            {\ifboolexpr{ test {\ifciteidem} and not bool {cbx:noidem} }
+            {\ifboolexpr{
+               test {\ifciteidem}
+               and not bool {cbx:noidem}
+               and not togl {scpo@samework}
+             }
                {\usebibmacro{cite:idem}%
                 \usebibmacro{cite:title}}
                {\ifnameundef{labelname}
@@ -202,11 +399,15 @@
   {\usebibmacro{scpo:postnote}\boolfalse{scpo@fullcitepostnote}}
 
 % Postnote adapte uniquement dans les flux de citation du style :
+% - citation complète dont le pilote a déjà imprimé la page (T-16) : rien ;
 % - après Ibid. ou Op. cit., espace simple, sans virgule (T-14, T-15) ;
-% - pour les rapports avec pagination totale, "NN p. p.XX" (sans virgule) ;
-% - sinon (citation complète, T-16), postnotedelim.
+% - sigle d'un rapport avec pagination totale, sans virgule ;
+% - sinon (autres types, sigle), postnotedelim.
 \newbibmacro*{scpo:postnote}{%
-  \iffieldundef{postnote}
+  \ifboolexpr{
+    test {\iffieldundef{postnote}}
+    or bool {scpo@locatorprinted}
+  }
     {}
     {%
       \ifboolexpr{
@@ -218,7 +419,18 @@
         {\setunit{\addspace}}%
         {\setunit{\printdelim{postnotedelim}}}%
       \printfield{postnote}}%
+  \global\boolfalse{scpo@locatorprinted}%
   \global\boolfalse{scpo@citelocution}}
+
+% citepages=separate (verbose-trad1) : « cette citation p. 45 » seulement si le
+% pilote n'a pas déjà imprimé la page (T-16).
+\newbibmacro*{cite:postnote:pages}{%
+  \ifbool{scpo@locatorprinted}
+    {\usebibmacro{scpo:postnote}}
+    {\setunit{\printdelim{postnotedelim}}%
+     \bibstring{thiscite}%
+     \setunit{\addspace}%
+     \printfield{postnote}}}
 
 % Scope: remplace seulement le segment postnote des commandes cite-like.
 \renewbibmacro*{cite:postnote:ibidpage}{%

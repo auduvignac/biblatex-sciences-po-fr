@@ -1,0 +1,22 @@
+% Notes dont le numéro est donné explicitement : \footnotetext[n], et notes de
+% tabularx, que hyperref compose par un autre chemin (T-22, relecture de la
+% PR #55). tabularx compose ses notes après le tableau : \VERIFIER se place
+% donc à la fin de la note qui précède celle à vérifier.
+\documentclass{article}
+\usepackage{tabularx}
+\input{scpo-test}
+\begin{document}
+
+\CAS{numero-explicite}{footcite{A,B}, puis footnotetext[9]{cite{B}} : Op. cit. (T-22)}
+x\footcite{A,B} y\footnotemark[9]\VERIFIER\footnotetext[9]{\cite{B}.}
+
+\CAS{tabularx-multicite}{dans un tabularx, note citant A,B, puis B : Op. cit. (T-22)}
+\begin{tabularx}{8cm}{X}x\footnote{\cite{A,B}.\VERIFIER} y\footcite{B}\\\end{tabularx}
+
+\CAS{tabularx-deux-cite}{dans un tabularx, note avec cite{A} et cite{B}, puis B : Op. cit. (T-22)}
+\begin{tabularx}{8cm}{X}x\footnote{\cite{A} ; \cite{B}.\VERIFIER} y\footcite{B}\\\end{tabularx}
+
+\CAS{tabularx-ibid}{dans un tabularx, A, puis A : Ibid. (T-22)}
+\begin{tabularx}{8cm}{X}x\footnote{\cite{A}.\VERIFIER} y\footcite{A}\\\end{tabularx}
+
+\end{document}

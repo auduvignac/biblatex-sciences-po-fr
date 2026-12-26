@@ -219,3 +219,275 @@
   year      = {2012},
   pages     = {5-9},
 }
+
+% Citation complète avec page citée (T-16, T-30) : ce qui suit la page.
+% Date en mai : pas d'abréviation, pour ne pas mêler P-17 à ces cas.
+@book{LC,
+  author    = {Bernard, Anne},
+  title     = {Livre en collection},
+  location  = {Paris},
+  publisher = {Seuil},
+  year      = {2005},
+  pagetotal = {119},
+  series    = {Collection test},
+}
+
+@book{LU,
+  author    = {Bernard, Anne},
+  title     = {Livre en ligne},
+  location  = {Paris},
+  publisher = {Seuil},
+  year      = {2006},
+  pagetotal = {265},
+  url       = {https://example.org/livre},
+  urldate   = {2023-05-04},
+}
+
+@article{ART,
+  author       = {Martin, Claire},
+  title        = {Un article},
+  journaltitle = {Revue test},
+  year         = {2015},
+  volume       = {3},
+  number       = {1},
+  pages        = {1-5},
+}
+
+@article{ARU,
+  author       = {Martin, Claire},
+  title        = {Un article en ligne},
+  journaltitle = {Revue test},
+  year         = {2016},
+  volume       = {4},
+  number       = {2},
+  pages        = {10-15},
+  url          = {https://example.org/article},
+  urldate      = {2023-05-04},
+}
+
+% Entrées de dictionnaire, avec et sans auteur (guide 2026, p. 5-6 ; P-26)
+@inreference{DIC,
+  author    = {Durand, Paul},
+  title     = {Démocratie},
+  editor    = {Leca, Jean},
+  booktitle = {Encyclopédie politique},
+  location  = {Paris},
+  publisher = {Seuil},
+  year      = {2011},
+  pages     = {24-26},
+}
+
+@inreference{DICSA,
+  title     = {Collection},
+  booktitle = {Encyclopédie des arts},
+  location  = {Paris},
+  publisher = {Seuil},
+  year      = {2009},
+  pages     = {30-32},
+}
+
+@thesis{TH,
+  author      = {Moreau, Lise},
+  title       = {Une controverse},
+  type        = {Thèse de doctorat},
+  location    = {Rennes},
+  institution = {Rennes 2},
+  year        = {2018},
+  pages       = {489},
+}
+
+% Rapport avec auteur (sans T-04) et nombre de pages
+@report{RA,
+  author      = {Durand, Paul},
+  title       = {Rapport test},
+  institution = {Institut test},
+  year        = {2018},
+  pagetotal   = {134},
+}
+
+% Rapport avec collection : la page citée remplace le nombre de pages, sans
+% déplacer la collection (T-16)
+@report{RS,
+  author      = {Durand, Paul},
+  title       = {Rapport en collection},
+  institution = {Institut test},
+  year        = {2019},
+  series      = {Séries test},
+  pagetotal   = {150},
+}
+
+% Thèse avec le nombre de pages dans pagetotal (T-30 ; TH : repli, pages)
+@thesis{THP,
+  author      = {Moreau, Lise},
+  title       = {Une autre controverse},
+  type        = {Thèse de doctorat},
+  location    = {Rennes},
+  institution = {Rennes 2},
+  year        = {2019},
+  pagetotal   = {512},
+}
+
+% Relecture de la PR #55 : nombre de pages en texte ou en chiffres romains (T-30)
+@book{LR,
+  author    = {Bernard, Anne},
+  title     = {Livre à préface},
+  location  = {Paris},
+  publisher = {Seuil},
+  year      = {2008},
+  pagetotal = {VIII-204},
+}
+
+@book{LP,
+  author    = {Bernard, Anne},
+  title     = {Livre au total saisi},
+  location  = {Paris},
+  publisher = {Seuil},
+  year      = {2009},
+  pagetotal = {204~p.},
+}
+
+@thesis{THR,
+  author      = {Moreau, Lise},
+  title       = {Une thèse à préface},
+  type        = {Thèse de doctorat},
+  location    = {Rennes},
+  institution = {Rennes 2},
+  year        = {2020},
+  pagetotal   = {XII-300},
+}
+
+% Chapitre sans année (P-18)
+@incollection{CHN,
+  author    = {Martin, Claire},
+  title     = {Un chapitre sans date},
+  editor    = {Leca, Jean},
+  booktitle = {Un livre collectif},
+  location  = {Paris},
+  publisher = {Seuil},
+  pages     = {40-50},
+}
+
+% Ensemble et œuvre liée (page citée, T-16)
+@book{ENSA,
+  author    = {Bernard, Anne},
+  title     = {Tome premier},
+  location  = {Paris},
+  publisher = {Seuil},
+  year      = {2013},
+  pagetotal = {210},
+}
+
+@book{ENSB,
+  author    = {Bernard, Anne},
+  title     = {Tome second},
+  location  = {Paris},
+  publisher = {Seuil},
+  year      = {2014},
+  pagetotal = {220},
+}
+
+@set{ENS,
+  entryset = {ENSA,ENSB},
+}
+
+@inbook{REL,
+  author    = {Bernard, Anne},
+  title     = {Une partie liée},
+  booktitle = {Livre entier},
+  location  = {Paris},
+  publisher = {Seuil},
+  year      = {2012},
+  pages     = {40-50},
+  related   = {A},
+}
+
+% Deuxième relecture de la PR #55 : pagetotal en texte (T-30), ensembles et
+% œuvres liées (P-25, T-16)
+@report{RENV,
+  author      = {Durand, Paul},
+  title       = {Rapport approximatif},
+  institution = {Institut test},
+  year        = {2017},
+  pagetotal   = {env. 100},
+}
+
+@book{LCR,
+  author    = {Bernard, Anne},
+  title     = {Livre à crochets},
+  location  = {Paris},
+  publisher = {Seuil},
+  year      = {2010},
+  pagetotal = {[8]-204},
+}
+
+@inbook{ENSC,
+  author    = {Bernard, Anne},
+  title     = {Partie un},
+  booktitle = {Livre entier},
+  location  = {Paris},
+  publisher = {Seuil},
+  year      = {2015},
+}
+
+@inbook{ENSD,
+  author    = {Bernard, Anne},
+  title     = {Partie deux},
+  booktitle = {Livre entier},
+  location  = {Paris},
+  publisher = {Seuil},
+  year      = {2016},
+}
+
+@set{ENSI,
+  entryset = {ENSC,ENSD},
+}
+
+@inbook{RELS,
+  author    = {Bernard, Anne},
+  title     = {Une partie liée à un ensemble},
+  booktitle = {Livre entier},
+  location  = {Paris},
+  publisher = {Seuil},
+  year      = {2018},
+  pages     = {40-50},
+  related   = {ENS},
+}
+
+% pagetotal : « p. » seulement si la valeur finit par un nombre (T-30)
+@thesis{THF,
+  author      = {Moreau, Lise},
+  title       = {Une thèse en feuillets},
+  type        = {Thèse de doctorat},
+  location    = {Rennes},
+  institution = {Rennes 2},
+  year        = {2021},
+  pagetotal   = {312~f.},
+}
+
+@book{LNP,
+  author    = {Bernard, Anne},
+  title     = {Livre sans pagination},
+  location  = {Paris},
+  publisher = {Seuil},
+  year      = {2017},
+  pagetotal = {non paginé},
+}
+
+@book{LCF,
+  author    = {Bernard, Anne},
+  title     = {Livre à cahier final},
+  location  = {Paris},
+  publisher = {Seuil},
+  year      = {2019},
+  pagetotal = {204 [viii]},
+}
+
+@book{LCO,
+  author    = {Bernard, Anne},
+  title     = {Livre en colonnes},
+  location  = {Paris},
+  publisher = {Seuil},
+  year      = {2020},
+  pagetotal = {env. 100},
+  bookpagination = {column},
+}
