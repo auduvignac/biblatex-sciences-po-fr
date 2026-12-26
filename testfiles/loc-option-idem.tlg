@@ -8,3 +8,11 @@
 
 == option-idem-sans-loccit | A[45], B, A[45] : Loc. cit. reste désactivé (T-10, P-21)
 note 3: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i> p.~45.
+
+== option-idem-meme-oeuvre | A[45], puis A sans page : Op. cit., pas Idem pour la même œuvre (T-22)
+% T-22 ; Idem désigne une autre œuvre du même auteur
+note 2: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
+
+== option-idem-apres-multicite | footcite{A,B}, puis B : Op. cit., pas Idem pour la même œuvre (T-22)
+% Comme seq14, qui vaut sans l'option
+note 2: <sc>Fitoussi</sc>, Jean-Paul. <i>Le débat interdit~: monnaie, Europe, pauvreté</i>. <i>Op.~cit.</i>

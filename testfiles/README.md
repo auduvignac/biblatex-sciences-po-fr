@@ -74,9 +74,9 @@ d'italique, numéro d'appel de la note.
 \input{scpo-test}
 \begin{document}
 
-\CAS{ibid-apres-page}{A[45], puis A sans page : Op. cit., pas Ibid. (T-22)}
-\ECART{T-22}
-x\footcite[45]{A} y\VERIFIER\footcite{A}
+\CAS{sigle-page}{SH, SH[45] : sigle avec page (T-21)}
+\ECART{T-21}
+x\footcite{SH} y\VERIFIER\footcite[45]{SH}
 
 \end{document}
 ```
@@ -104,10 +104,10 @@ après avoir vérifié que la différence avec l'attendu est bien le défaut dé
 par les points de `\ECART` :
 
 ```
-== ibid-apres-page | A[45], puis A sans page : Op. cit., pas Ibid. (T-22)
-% T-22 : pas d'Ibid. sans page après une citation avec page
-note 2: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. <i>Op.~cit.</i>
-actuel: note 2: <i>Ibid.</i>
+== sigle-page | SH, SH[45] : sigle avec page (T-21)
+% T-21 : la page est précédée de « . », visible après un sigle
+note 2: DPT. p.~45.
+actuel: note 2: DPT, p.~45.
 ```
 
 Ainsi, une régression ailleurs dans le rendu d'un cas déjà fautif ne passe pas

@@ -55,14 +55,12 @@ x\footfullcite{A} y\VERIFIER\footcite{A}
 x\footcite{R} y\VERIFIER\footcite[12]{R}
 
 \CAS{seq26}{trois citations de A dans une même note : Ibid. avec majuscule (T-02)}
-\ECART{T-30, P-44}
 x\VERIFIER\footnote{\cite{A} ; \cite{A} ; \cite[45]{A}.}
 
 \CAS{ibid-rapport-court}{R2, R2[12] : Ibid. d'un rapport sans nombre de pages (T-15)}
 x\footcite{R2} y\VERIFIER\footcite[12]{R2}
 
 \CAS{ibid-multicite}{A, puis footcite{A,B} : Ibid. en tête d'une citation multiple (T-22)}
-\ECART{T-22, T-30}
 x\footcite{A} y\VERIFIER\footcite{A,B}
 
 \CAS{ibid-plage}{A, puis A[45-47] : Ibid. avec une plage de pages (T-19)}
@@ -73,30 +71,24 @@ x\footcite{A} y\VERIFIER\footcite[45-47]{A}
 x\footcite{A} y\VERIFIER\footcite[chap.~3]{A}
 
 \CAS{ibid-apres-page}{A[45], puis A sans page : Op. cit., pas Ibid. (T-22)}
-\ECART{T-22}
 x\footcite[45]{A} y\VERIFIER\footcite{A}
 
 \CAS{ibid-puis-sans-page}{A, A[45], A : Op. cit. après une citation avec page (T-22)}
-\ECART{T-22}
 x\footcite{A} y\footcite[45]{A} z\VERIFIER\footcite{A}
 
 \CAS{ibid-retour}{A[45], A, A : Ibid. à nouveau, deux citations sans page (T-22)}
 x\footcite[45]{A} y\footcite{A} z\VERIFIER\footcite{A}
 
 \CAS{ibid-apres-chapitre}{A[chap. 3], puis A : Op. cit., une indication vaut une page (T-22, T-20)}
-\ECART{T-22}
 x\footcite[chap.~3]{A} y\VERIFIER\footcite{A}
 
 \CAS{ibid-apres-footfullcite-page}{footfullcite A[45], puis A : Op. cit. (T-22)}
-\ECART{T-22}
 x\footfullcite[45]{A} y\VERIFIER\footcite{A}
 
 \CAS{ibid-multicite-page}{A, puis footcites[45]{A}{GSF1} : Ibid. p. 45 en tête (T-22)}
-\ECART{T-22}
 x\footcite{A} y\VERIFIER\footcites[45]{A}{GSF1}
 
 \CAS{ibid-multicite-meme-page}{A[45], puis footcites[45]{A}{GSF1} : Ibid. seul en tête (T-22, P-19)}
-\ECART{T-22}
 x\footcite[45]{A} y\VERIFIER\footcites[45]{A}{GSF1}
 
 \CAS{ibid-multicite-sans-page}{A[45], puis footcite{A,GSF1} : Op. cit. en tête, sans page après une page (T-22)}
@@ -106,11 +98,9 @@ x\footcite[45]{A} y\VERIFIER\footcite{A,GSF1}
 x\footcite[45]{SH} y\VERIFIER\footcite{SH}
 
 \CAS{ibid-meme-note-sans-page}{A, puis A[45] et A dans une même note : Op. cit. en second (T-22)}
-\ECART{T-22}
 x\footcite{A} y\VERIFIER\footnote{\cite[45]{A} ; \cite{A}.}
 
 \CAS{ibid-multicite-page-derniere}{A[45], puis footcite[45]{A,GSF1} : la page est celle de GSF1, Op. cit. en tête (T-22, T-16)}
-\ECART{T-16}
 x\footcite[45]{A} y\VERIFIER\footcite[45]{A,GSF1}
 
 \CAS{ibid-apres-multicite}{footcite{A,GSF1}, GSF1, GSF1 : Ibid. en 3e note (T-22)}

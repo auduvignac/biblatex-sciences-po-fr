@@ -10,19 +10,15 @@
 x\footcite{A} y\VERIFIER\footcite{A2}
 
 \CAS{seq06fp}{footfullcite A[45] : citation complète avec page en note, sans nombre de pages (T-16)}
-\ECART{T-16}
 x\VERIFIER\footfullcite[45]{A}
 
 \CAS{seq06p}{A[45] en première citation : citation complète avec page (T-16)}
-\ECART{T-16}
 x\VERIFIER\footcite[45]{A}
 
 \CAS{seq06a}{footcite A en première citation : citation complète avec nombre de pages (T-16)}
-\ECART{T-30}
 x\VERIFIER\footcite{A}
 
 \CAS{seq06f}{footfullcite A : citation complète en note, ponctuation de T-16, nombre de pages compris}
-\ECART{T-30}
 x\VERIFIER\footfullcite{A}
 
 \CAS{seq07}{GSF1, GSF2 (même auteure, gender=sf) : citation complète}
@@ -132,19 +128,17 @@ x\footcite{SH} y\footcite{B} z\VERIFIER\footcite[45]{SH}
 x\footcite[45]{SH} y\VERIFIER\footcite[45]{SH}
 
 \CAS{sigle-premiere-page}{SH[45] : première citation d'un ouvrage à sigle, avec page (T-25)}
-\ECART{T-25, T-08}
 x\VERIFIER\footcite[45]{SH}
 
 \CAS{multicite-second}{A, puis footcite{B,A} : A en second dans une citation multiple, Op. cit. (T-22, T-16)}
-\ECART{T-30}
 x\footcite{A} y\VERIFIER\footcite{B,A}
 
 \CAS{rapport-complet-page}{R2[12] : première citation d'un rapport, avec page (T-16)}
-\ECART{T-16, T-04, P-16}
+\ECART{T-04, P-16}
 x\VERIFIER\footcite[12]{R2}
 
 \CAS{chapitre-page}{CH[15] : première citation d'un chapitre, avec page (T-16)}
-\ECART{T-16, T-28}
+\ECART{T-28}
 x\VERIFIER\footcite[15]{CH}
 
 \CAS{fin-note-titre-exclamation}{WN : la note finit sur un titre entre guillemets terminé par « ! » (T-18, T-09)}
