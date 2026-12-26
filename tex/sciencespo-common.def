@@ -13,6 +13,10 @@
 % oeuvre de \footcite[45]{A,B} seulement, jamais dans la bibliographie.
 \providetoggle{scpo@locator}
 
+% Cle de l'entree qui porte la page citee : l'entree citee, ou le dernier membre
+% d'un @set. Une entree liee (related) a une autre cle et garde ses pages.
+\providecommand*{\scpo@locatorkey}{}
+
 % Vrai quand le pilote a deja imprime la page citee (T-16).
 \providebool{scpo@locatorprinted}
 

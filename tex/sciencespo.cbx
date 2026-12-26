@@ -53,10 +53,16 @@
 % - lastlocator : 1 si elle était citée avec une page ou une autre indication ;
 % - lastpage : sa page, avec sa clé, vide si ce n'est ni une page ni une plage.
 %   En note, précédée de \@mpfn : les notes de minipage ont leur série ;
-% - lastmulti : 1 si la même commande citait une autre œuvre ;
-% - lastnote : le numéro de la note.
+% - lastother : 1 si une commande non suivie (\citetitle...) a nommé une autre
+%   œuvre depuis ;
+% - lastnote : le numéro de la note ;
+% - lastnoteid : son identité (\scpo@noteid) ;
+% - lastnotekey : la première œuvre de cette note ;
+% - lastmulti : 1 si cette note cite une autre œuvre encore, quelle que soit la
+%   commande.
 \newcommand*{\scpo@domemory}{%
-  \docsvlist{lastkey,lastlocator,lastpage,lastmulti,lastnote}}
+  \docsvlist{lastkey,lastlocator,lastpage,lastother,%
+    lastnote,lastnoteid,lastnotekey,lastmulti}}
 \newcommand*{\scpo@copymemory}[2]{%
   \def\do##1{%
     \global\csletcs{scpo@#2##1@foot}{scpo@#1##1@foot}%
@@ -66,6 +72,7 @@
   \def\do##1{\global\cslet{scpo@##1@#1}\@empty}%
   \scpo@domemory
   \csgdef{scpo@lastlocator@#1}{0}%
+  \csgdef{scpo@lastother@#1}{0}%
   \csgdef{scpo@lastmulti@#1}{0}%
   \csgdef{scpo@lastnote@#1}{0}}
 \scpo@clearmemory{foot}
@@ -86,13 +93,47 @@
 \newtoggle{scpo@samepage}% citée à la même page que la citation précédente
 \newtoggle{scpo@ibid}% position ibid de la CSL (T-22)
 \newtoggle{scpo@samework}% même œuvre que la citation précédente
+\newtoggle{scpo@samenote}% dans la même note que la citation précédente
 
-% Position de l'entrée en cours, avant la mise à jour de la mémoire. En note
-% (T-22) : même œuvre que la citation précédente, seule citée par elle, dans la
-% même note ou dans la note précédente (T-01), ou que l'œuvre précédente de la
-% même commande ; jamais sans page après une citation avec page. \ifciteibid
-% écarte toute citation multiple : il ne sert que dans le texte et avec un
-% autre réglage d'ibidtracker que constrict, celui du style.
+% Rang de la note dans le document : le numéro seul confondrait deux notes si la
+% numérotation repart de 1 (chapitre, page, minipage). Sans ces points
+% d'ancrage (vieux noyau LaTeX, autre classe), le numéro et la série suffisent
+% dans les autres cas.
+\newcount\scpo@notecount
+\ifdef\AddToHook
+  {\AddToHook{cmd/@footnotetext/before}{\global\advance\scpo@notecount\@ne}%
+   \AddToHook{cmd/@mpfootnotetext/before}{\global\advance\scpo@notecount\@ne}%
+   \AddToHook{cmd/enoteformat/before}{\global\advance\scpo@notecount\@ne}%
+   \AddToHook{fntext/begin}{\global\advance\scpo@notecount\@ne}}
+  {}
+
+% Œuvre et note de l'entrée en cours, avant la mise à jour de la mémoire
+\newcommand*{\scpo@setposition}{%
+  \edef\scpo@key{\the\value{refsection}:\thefield{entrykey}}%
+  \ifcsequal{scpo@key}{scpo@lastkey@\scpo@context}
+    {\toggletrue{scpo@samework}}
+    {\togglefalse{scpo@samework}}%
+  \edef\scpo@note{\the\value{\@mpfn}}%
+  \edef\scpo@noteid{\@mpfn:\scpo@note:\the\scpo@notecount}%
+  \ifcsequal{scpo@noteid}{scpo@lastnoteid@\scpo@context}
+    {\toggletrue{scpo@samenote}}
+    {\togglefalse{scpo@samenote}}}
+
+\newcommand*{\scpo@tracknote}{%
+  \iftoggle{scpo@samenote}
+    {\ifcsequal{scpo@key}{scpo@lastnotekey@\scpo@context}
+       {}
+       {\csgdef{scpo@lastmulti@\scpo@context}{1}}}
+    {\csgdef{scpo@lastmulti@\scpo@context}{0}%
+     \global\cslet{scpo@lastnotekey@\scpo@context}\scpo@key
+     \global\cslet{scpo@lastnote@\scpo@context}\scpo@note
+     \global\cslet{scpo@lastnoteid@\scpo@context}\scpo@noteid}}
+
+% Position ibid en note (T-22) : même œuvre que la citation immédiatement
+% précédente, dans la même note, ou dans la note précédente (T-01) si celle-ci
+% ne cite aucune autre œuvre ; jamais sans page après une citation avec page.
+% \ifciteibid écarte toute citation multiple : il ne sert que dans le texte et
+% avec un autre réglage d'ibidtracker que constrict, celui du style.
 \newcommand*{\scpo@checkibid}{%
   \togglefalse{scpo@ibid}%
   \ifboolexpr{
@@ -100,12 +141,13 @@
     and test {\ifdefequal{\blx@ibidtracker}{\blx@ibidtracker@constrict}}
   }
     {\ifboolexpr{
-       test {\ifcsequal{scpo@key}{scpo@lastkey@foot}}
+       togl {scpo@samework}
+       and test {\ifcsstring{scpo@lastother@foot}{0}}
        and (
-         not test {\iffirstcitekey}
+         togl {scpo@samenote}
          or (
            test {\ifcsstring{scpo@lastmulti@foot}{0}}
-           and test {\ifnumless{\value{\@mpfn}-\scpo@lastnote@foot}{2}}
+           and test {\ifnumless{\scpo@note-\scpo@lastnote@foot}{2}}
          )
        )
      }
@@ -121,11 +163,7 @@
     {}}
 
 \newcommand*{\scpo@trackcitation}{%
-  \edef\scpo@key{\the\value{refsection}:\thefield{entrykey}}%
   \scpo@checkibid
-  \ifcsequal{scpo@key}{scpo@lastkey@\scpo@context}
-    {\toggletrue{scpo@samework}}
-    {\togglefalse{scpo@samework}}%
   % « chap. 3 » ou « 45, je souligne » : toujours imprimé (T-33)
   \let\scpo@page\@empty
   \ifboolexpr{ togl {scpo@locator} and test {\iffieldpages{postnote}} }
@@ -141,15 +179,11 @@
   }
     {\toggletrue{scpo@samepage}}
     {\togglefalse{scpo@samepage}}%
-  \iffirstcitekey
-    {\csgdef{scpo@lastmulti@\scpo@context}{0}}
-    {\ifcsequal{scpo@key}{scpo@lastkey@\scpo@context}
-       {}
-       {\csgdef{scpo@lastmulti@\scpo@context}{1}}}%
+  \scpo@tracknote
+  \csgdef{scpo@lastother@\scpo@context}{0}%
   \global\cslet{scpo@lastkey@\scpo@context}\scpo@key
   \global\cslet{scpo@lastpage@\scpo@context}\scpo@page
-  \csxdef{scpo@lastlocator@\scpo@context}{\iftoggle{scpo@locator}{1}{0}}%
-  \csxdef{scpo@lastnote@\scpo@context}{\the\value{\@mpfn}}}
+  \csxdef{scpo@lastlocator@\scpo@context}{\iftoggle{scpo@locator}{1}{0}}}
 
 % \textcite suspend le suivi, mais le \footcite qu'elle appelle le reprend :
 % elle ne doit pas vider la mémoire.
@@ -162,18 +196,16 @@
     {\global\undef\cbx@lasthash}
     {}}
 
-% Commande non suivie (\citetitle, \citeauthor, \cite dans un flottant) : comme
-% dans biblatex, sa note n'interrompt pas Ibid. si elle ne cite qu'une œuvre.
-% Si elle imprime une page, la page suivante est toujours imprimée.
+% Commande non suivie (\citetitle, \citeauthor, \cite dans un flottant) : elle
+% interrompt Ibid. si elle nomme une autre œuvre (T-22). Si elle imprime une
+% page, la page suivante est toujours imprimée.
 \newcommand*{\scpo@trackother}{%
   \togglefalse{scpo@samepage}%
   \togglefalse{scpo@ibid}%
-  \ifboolexpr{
-    test {\ifnumequal{\value{citetotal}}{1}}
-    and test {\ifnumless{\value{multicitetotal}}{2}}
-  }
-    {\csxdef{scpo@lastnote@\scpo@context}{\the\value{\@mpfn}}}
-    {\global\cslet{scpo@lastkey@\scpo@context}\@empty}%
+  \scpo@tracknote
+  \iftoggle{scpo@samework}
+    {}
+    {\csgdef{scpo@lastother@\scpo@context}{1}}%
   \iffieldundef{postnote}
     {}
     {\global\cslet{scpo@lastpage@\scpo@context}\@empty}}
@@ -188,7 +220,9 @@
   }
     {\togglefalse{scpo@locator}}
     {\toggletrue{scpo@locator}}%
+  \edef\scpo@locatorkey{\thefield{entrykey}}%
   \scpo@setcontext
+  \scpo@setposition
   \ifbool{citetracker}
     {\scpo@trackcitation}
     {\iftoggle{scpo@textcite}{}{\scpo@trackother}}}
@@ -310,6 +344,16 @@
       \printfield{postnote}}%
   \global\boolfalse{scpo@locatorprinted}%
   \global\boolfalse{scpo@citelocution}}
+
+% citepages=separate (verbose-trad1) : « cette citation p. 45 » seulement si le
+% pilote n'a pas déjà imprimé la page (T-16).
+\newbibmacro*{cite:postnote:pages}{%
+  \ifbool{scpo@locatorprinted}
+    {\usebibmacro{scpo:postnote}}
+    {\setunit{\printdelim{postnotedelim}}%
+     \bibstring{thiscite}%
+     \setunit{\addspace}%
+     \printfield{postnote}}}
 
 % Scope: remplace seulement le segment postnote des commandes cite-like.
 \renewbibmacro*{cite:postnote:ibidpage}{%

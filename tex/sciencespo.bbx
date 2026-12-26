@@ -84,7 +84,13 @@
     {\ifnumerals{#1}
        {#1\addnbspace\bibstring{pages}}
        {#1}}}
-\DeclareFieldFormat[report]{pagetotal}{#1\addnbspace\bibstring{pages}}
+% « 204 » et « VIII-204 » reçoivent « p. » ; « 204 p. » est imprimé tel quel
+\DeclareFieldFormat[book,mvbook,thesis,report]{pagetotal}{%
+  \ifnumeral{#1}
+    {\mkpagetotal[bookpagination]{#1}}
+    {\ifnumerals{#1}
+       {#1\addnbspace\bibstring{pagetotals}}
+       {#1}}}
 \DeclareFieldFormat[report]{pages}{%
   \ifnumeral{#1}
     {p\adddot\addnbspace#1}
@@ -320,7 +326,10 @@
 % les pages de la partie. Les pilotes qui n'appellent pas cette macro laissent
 % scpo:postnote (cbx) imprimer la page à la fin.
 \newbibmacro*{scpo:pages}[2]{%
-  \iftoggle{scpo@locator}
+  \ifboolexpr{
+    togl {scpo@locator}
+    and test {\iffieldequals{entrykey}{\scpo@locatorkey}}
+  }
     {\setunit{#1\midsentence}%
      \begingroup
      \renewcommand*{\ppspace}{\addnbthinspace}%
@@ -329,7 +338,38 @@
      \global\booltrue{scpo@locatorprinted}}
     {#2}}
 
-% Nombre de pages d'un livre ou d'une thèse : pagetotal, sinon pages (T-30)
+% Autres types avec une entrée liée : la page citée précède l'entrée liée, sinon
+% elle semblerait lui appartenir.
+\renewbibmacro*{related:init}{%
+  \csundef{bbx:relatedloop}%
+  \ifboolexpr{
+    togl {scpo@locator}
+    and test {\iffieldequals{entrykey}{\scpo@locatorkey}}
+    and not test {\iffieldundef{related}}
+  }
+    {\setunit{\printdelim{postnotedelim}}%
+     \printfield{postnote}%
+     \global\booltrue{scpo@locatorprinted}}
+    {}}
+
+% --- DRIVER POUR ENSEMBLE (@set) ---
+% La page citée ne vaut que pour le dernier membre, comme dans
+% \footcite[45]{A,B} (T-16).
+\newcounter{scpo@settotal}
+\DeclareBibliographyDriver{set}{%
+  \setcounter{scpo@settotal}{0}%
+  \def\do##1{\stepcounter{scpo@settotal}}%
+  \docsvfield{entryset}%
+  \entryset
+    {\ifnumequal{\thefield{entrysetcount}}{\value{scpo@settotal}}
+       {\edef\scpo@locatorkey{\thefield{entrykey}}}
+       {}}
+    {}%
+  \newunit\newblock
+  \usebibmacro{setpageref}%
+  \finentry}
+
+% Nombre de pages d'un livre, d'une thèse ou d'un rapport : pagetotal, sinon pages (T-30)
 \newbibmacro*{scpo:pagetotal}{%
   \iffieldundef{pagetotal}
     {\printfield{pages}}
@@ -387,7 +427,8 @@
   \printlist{publisher}%
   \adddot\space%
   \printfield{year}%
-  \usebibmacro{scpo:pages}{\addcomma\space}{%
+  % « 2010, p. 45 », mais « Seuil. p. 45 » sans année (P-18)
+  \usebibmacro{scpo:pages}{\iffieldundef{year}{\adddot}{\addcomma}\space}{%
     \adddot%
     \addspace%
     \iffieldpages{pages}
