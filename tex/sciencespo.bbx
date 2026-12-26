@@ -84,13 +84,20 @@
     {\ifnumerals{#1}
        {#1\addnbspace\bibstring{pages}}
        {#1}}}
-% « 204 » et « VIII-204 » reçoivent « p. » ; « 204 p. » est imprimé tel quel
+% « 204 », « VIII-204 », « env. 100 » reçoivent « p. », sauf si le champ le
+% contient déjà : « 204 p. », « 204 pages » (T-30)
+\ExplSyntaxOn
+\regex_const:Nn \c__scpo_pages_regex { (?i) (?:^|[^a-z]) p (?: p?(?:[^a-z]|$) | ages? ) }
+\cs_generate_variant:Nn \regex_match:NnTF { No }
+\cs_new_protected:Npn \scpo@ifpagestext #1
+  { \regex_match:NoTF \c__scpo_pages_regex { \tl_to_str:n {#1} } }
+\ExplSyntaxOff
 \DeclareFieldFormat[book,mvbook,thesis,report]{pagetotal}{%
   \ifnumeral{#1}
     {\mkpagetotal[bookpagination]{#1}}
-    {\ifnumerals{#1}
-       {#1\addnbspace\bibstring{pagetotals}}
-       {#1}}}
+    {\scpo@ifpagestext{#1}
+       {#1}
+       {#1\addnbspace\biblcstring{pagetotals}}}}
 \DeclareFieldFormat[report]{pages}{%
   \ifnumeral{#1}
     {p\adddot\addnbspace#1}
@@ -354,14 +361,23 @@
 
 % --- DRIVER POUR ENSEMBLE (@set) ---
 % La page citée ne vaut que pour le dernier membre, comme dans
-% \footcite[45]{A,B} (T-16).
+% \footcite[45]{A,B} (T-16), et seulement si l'ensemble est l'entrée citée (et
+% non une entrée liée). Le reste vient d'authoryear.bbx.
 \newcounter{scpo@settotal}
+\newtoggle{scpo@setlocator}
 \DeclareBibliographyDriver{set}{%
+  \booltrue{bbx@inset}%
+  \iffieldequals{entrykey}{\scpo@locatorkey}
+    {\toggletrue{scpo@setlocator}}
+    {\togglefalse{scpo@setlocator}}%
   \setcounter{scpo@settotal}{0}%
   \def\do##1{\stepcounter{scpo@settotal}}%
   \docsvfield{entryset}%
   \entryset
-    {\ifnumequal{\thefield{entrysetcount}}{\value{scpo@settotal}}
+    {\ifboolexpr{
+       togl {scpo@setlocator}
+       and test {\ifnumequal{\thefield{entrysetcount}}{\value{scpo@settotal}}}
+     }
        {\edef\scpo@locatorkey{\thefield{entrykey}}}
        {}}
     {}%

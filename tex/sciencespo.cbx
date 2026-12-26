@@ -95,17 +95,58 @@
 \newtoggle{scpo@samework}% même œuvre que la citation précédente
 \newtoggle{scpo@samenote}% dans la même note que la citation précédente
 
-% Rang de la note dans le document : le numéro seul confondrait deux notes si la
-% numérotation repart de 1 (chapitre, page, minipage). Sans ces points
-% d'ancrage (vieux noyau LaTeX, autre classe), le numéro et la série suffisent
-% dans les autres cas.
+% Identité de la note : son numéro seul confondrait deux notes si la
+% numérotation repart de 1 (chapitre, page, minipage). biblatex lève
+% blx@footnote au début de chaque note, dans le groupe de la note : au même
+% endroit, le style lui donne un rang, local à ce groupe. Une note imbriquée ne
+% change donc pas celui de la note qui la contient.
 \newcount\scpo@notecount
+\newcommand*{\scpo@currentnote}{}
+\newcommand*{\scpo@footnotetrue}{%
+  \toggletrue{blx@footnote}%
+  \global\advance\scpo@notecount\@ne
+  \edef\scpo@currentnote{\the\scpo@notecount}}
+\newcommand*{\scpo@patchnote}[1]{%
+  \ifpatchable{#1}{\toggletrue{blx@footnote}}
+    {\patchcmd{#1}{\toggletrue{blx@footnote}}{\scpo@footnotetrue}{}{}%
+     \scpo@patchnote{#1}}
+    {}}
+% \footcite, notes de fin comprises (notetype)
+\scpo@patchnote{\blxmkbibnote}
+% Commandes de note que biblatex modifie dans son propre \AtEndPreamble,
+% exécuté avant celui-ci
+\AtEndPreamble{%
+  \def\do#1{\ifdef{#1}{\scpo@patchnote{#1}}{}}%
+  \docsvlist{%
+    \@footnotetext,\H@@footnotetext,\V@@footnotetext,%
+    \@mpfootnotetext,\H@@mpfootnotetext,%
+    \scr@saved@footnotetext,\l@dold@footnotetext,\l@doldold@footnotetext,%
+    \predefinedfootnotetext,\@fntORI,%
+    \@LTRfootnotetext,\@RTLfootnotetext,%
+    \m@mold@footnotetext,\@plainfootnotetext,\@twocolfootnotetext,%
+    \@threecolfootnotetext,\@parafootnotetext,%
+    \@makefnstartbox,\theendnotes}%
+  \def\do#1{%
+    \ifcsdef{#1}{\expandafter\scpo@patchnote\csname#1\endcsname}{}}%
+  \expandafter\do\expandafter{beamerx@\string\beamer@framefootnotetext}%
+  \expandafter\do\expandafter{beamerx@\string\@mpfootnotetext}%
+  % \pagenote{\cite{...}}, que biblatex prend pour du texte : une note, comme
+  % avec le paquet endnotes. memoir ouvre lui-même un groupe par note.
+  \ifdef{\startnoteentrystart}
+    {\pretocmd{\startnoteentrystart}{\scpo@footnotetrue}{}{}}
+    {\ifdef{\noteentry}
+       {\pretocmd{\noteentry}{\begingroup\scpo@footnotetrue}
+          {\apptocmd{\noteentry}{\endgroup}{}{}}
+          {}}
+       {}}}
+% Documents balisés (\DocumentMetadata) : biblatex y passe par ce crochet
 \ifdef\AddToHook
-  {\AddToHook{cmd/@footnotetext/before}{\global\advance\scpo@notecount\@ne}%
-   \AddToHook{cmd/@mpfootnotetext/before}{\global\advance\scpo@notecount\@ne}%
-   \AddToHook{cmd/enoteformat/before}{\global\advance\scpo@notecount\@ne}%
-   \AddToHook{fntext/begin}{\global\advance\scpo@notecount\@ne}}
+  {\AddToHook{fntext/begin}{\scpo@footnotetrue}}
   {}
+
+\newcommand*{\scpo@setnote}{%
+  \edef\scpo@note{\the\value{\@mpfn}}%
+  \edef\scpo@noteid{\@mpfn:\scpo@note:\scpo@currentnote}}
 
 % Œuvre et note de l'entrée en cours, avant la mise à jour de la mémoire
 \newcommand*{\scpo@setposition}{%
@@ -113,8 +154,7 @@
   \ifcsequal{scpo@key}{scpo@lastkey@\scpo@context}
     {\toggletrue{scpo@samework}}
     {\togglefalse{scpo@samework}}%
-  \edef\scpo@note{\the\value{\@mpfn}}%
-  \edef\scpo@noteid{\@mpfn:\scpo@note:\the\scpo@notecount}%
+  \scpo@setnote
   \ifcsequal{scpo@noteid}{scpo@lastnoteid@\scpo@context}
     {\toggletrue{scpo@samenote}}
     {\togglefalse{scpo@samenote}}}
@@ -197,8 +237,9 @@
     {}}
 
 % Commande non suivie (\citetitle, \citeauthor, \cite dans un flottant) : elle
-% interrompt Ibid. si elle nomme une autre œuvre (T-22). Si elle imprime une
-% page, la page suivante est toujours imprimée.
+% interrompt Ibid. si elle nomme une autre œuvre, ou devant une citation sans
+% page si elle-même en imprime une (T-22). La page suivante est toujours
+% imprimée (P-19).
 \newcommand*{\scpo@trackother}{%
   \togglefalse{scpo@samepage}%
   \togglefalse{scpo@ibid}%
@@ -206,9 +247,8 @@
   \iftoggle{scpo@samework}
     {}
     {\csgdef{scpo@lastother@\scpo@context}{1}}%
-  \iffieldundef{postnote}
-    {}
-    {\global\cslet{scpo@lastpage@\scpo@context}\@empty}}
+  \csxdef{scpo@lastlocator@\scpo@context}{\iftoggle{scpo@locator}{1}{0}}%
+  \global\cslet{scpo@lastpage@\scpo@context}\@empty}
 
 % Pour toutes les commandes suivies par biblatex, \fullcite comprise.
 \AtEveryCitekey{%
@@ -227,10 +267,15 @@
     {\scpo@trackcitation}
     {\iftoggle{scpo@textcite}{}{\scpo@trackother}}}
 
-% \mancite : la citation manuelle interrompt Ibid.
+% \mancite : la citation manuelle interrompt Ibid. et compte comme une autre
+% œuvre dans sa note.
 \OnManualCitation{%
   \scpo@setcontext
-  \scpo@clearmemory{\scpo@context}}
+  \scpo@clearmemory{\scpo@context}%
+  \scpo@setnote
+  \global\cslet{scpo@lastnote@\scpo@context}\scpo@note
+  \global\cslet{scpo@lastnoteid@\scpo@context}\scpo@noteid
+  \csgdef{scpo@lastmulti@\scpo@context}{1}}
 
 % Contenu composé deux fois (tabularx, citation de csquotes) : la mémoire est
 % rétablie avec celles de biblatex.
