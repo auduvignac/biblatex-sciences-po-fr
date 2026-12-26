@@ -41,6 +41,66 @@
 % ne doit pas le laisser vrai pour la citation suivante).
 \newbool{scpo@citelocution}
 
+% Même page que la citation précédente : Ibid. seul (P-19). Le style retient
+% lui-même la page de la dernière citation, sans loccittracker, réservé à
+% Loc. cit. (T-10). L'option ibidpage de verbose-trad1, activée ici par défaut,
+% garde son sens : ibidpage=false imprime toujours la page.
+\ExecuteBibliographyOptions{ibidpage=true}
+
+% Vrai si l'entrée en cours est citée à la même page que la citation
+% précédente du même contexte (local au groupe de l'entrée).
+\newtoggle{scpo@samepage}
+
+% \scpo@lastpage@foot et \scpo@lastpage@text : « clé:page » de la dernière
+% citation en note et dans le texte, vide sans page. Avec la clé, une autre
+% œuvre citée à la même page n'est jamais prise pour la même citation.
+\newcommand*{\scpo@lastpage@foot}{}
+\newcommand*{\scpo@lastpage@text}{}
+
+% Mêmes contextes qu'ibidtracker : une seule mémoire avec true et strict.
+\newcommand*{\scpo@pagecontext}[1]{%
+  \ifboolexpr{
+    test {\iffootnote}
+    and not test {\ifdefequal{\blx@ibidtracker}{\blx@ibidtracker@global}}
+    and not test {\ifdefequal{\blx@ibidtracker}{\blx@ibidtracker@strict}}
+  }
+    {#1{scpo@lastpage@foot}}
+    {#1{scpo@lastpage@text}}}
+
+\newcommand*{\scpo@trackpage}[1]{%
+  \let\scpo@page\@empty
+  % \footcite[45]{A,B} : la page ne vaut que pour la dernière œuvre
+  \ifboolexpr{
+    test {\iffieldundef{postnote}}
+    or test {\ifnumless{\value{citecount}}{\value{citetotal}}}
+  }
+    {}
+    {\savefield*{postnote}{\scpo@page}%
+     \edef\scpo@page{\thefield{entrykey}:\expandonce\scpo@page}}%
+  \ifboolexpr{
+    not test {\ifdefempty{\scpo@page}}
+    and test {\ifcsequal{scpo@page}{#1}}
+  }
+    {\toggletrue{scpo@samepage}}
+    {\togglefalse{scpo@samepage}}%
+  \global\cslet{#1}\scpo@page}
+
+% Pour toutes les commandes suivies par biblatex, \fullcite comprise ;
+% \textcite, qui suspend le suivi, l'est par le \footcite qu'elle appelle.
+\AtEveryCitekey{%
+  \ifbool{citetracker}
+    {\scpo@pagecontext{\scpo@trackpage}}
+    {\togglefalse{scpo@samepage}}}
+
+% Contenu composé deux fois (tabularx, citation de csquotes) : la page est
+% rétablie avec les autres mémoires de biblatex.
+\protected\appto\abx@savetrackers{%
+  \global\let\scpo@saved@lastpage@foot\scpo@lastpage@foot
+  \global\let\scpo@saved@lastpage@text\scpo@lastpage@text}
+\protected\appto\abx@resttrackers{%
+  \global\let\scpo@lastpage@foot\scpo@saved@lastpage@foot
+  \global\let\scpo@lastpage@text\scpo@saved@lastpage@text}
+
 % cite de verbose-trad1, sans le test \ifopcit : biblatex ne retient que la
 % dernière œuvre citée de chaque auteur, alors qu'Op. cit. s'imprime pour toute
 % œuvre déjà citée (P-20). Le titre, toujours imprimé, lève l'ambiguïté.
@@ -66,25 +126,22 @@
       {\usebibmacro{cite:full}%
        \usebibmacro{cite:save}}}}
 
-% cite:ibid de verbose-trad1, qui lève en plus scpo@citelocution.
+% cite:ibid de verbose-trad1, qui lève en plus scpo@citelocution et compare la
+% page sans \ifloccit. cbx:loccit supprime la page dans cite:postnote:ibidpage.
 \renewbibmacro*{cite:ibid}{%
   \printtext{%
     \bibhyperlink{cite\csuse{cbx@lastcite@\thefield{entrykey}}}{%
       \bibstring[\mkibid]{ibidem}}}%
   \global\booltrue{scpo@citelocution}%
-  \ifboolexpr{ test {\ifloccit} and togl {cbx:ibidpage} }
+  \ifboolexpr{ togl {scpo@samepage} and togl {cbx:ibidpage} }
     {\global\toggletrue{cbx:loccit}}
     {}}
 
-% Formatage des titres courts en citations (CSL)
-\DeclareFieldFormat{cbx:opcitlabel}{%
-  \scpo@titleformat{#1}}
+% Formatage des titres courts en citations (CSL), avec ou sans locution.
+% @article, @incollection, @inbook, @inproceedings et @unpublished gardent les
+% guillemets de biblatex.def.
 \DeclareFieldFormat{citetitle}{%
   \scpo@titleformat{#1}}
-\DeclareFieldFormat[online]{cbx:opcitlabel}{%
-  \ifboolexpr{ test{\iffieldequalstr{entrysubtype}{website}} }
-    {\mkbibquote{#1}}
-    {\scpo@titleformat{#1}}}
 \DeclareFieldFormat[online]{citetitle}{%
   \ifboolexpr{ test{\iffieldequalstr{entrysubtype}{website}} }
     {\mkbibquote{#1}}
@@ -144,15 +201,22 @@
     {}
     {\usebibmacro{scpo:postnote}}}
 
+% Titre court devant Op. cit. et Loc. cit., même format dans les deux cas
+\newbibmacro*{cite:locutiontitle}{%
+  \ifboolexpr{ test{\iffieldundef{shorttitle}} and test{\iffieldundef{labeltitle}} }
+    {}
+    {%
+      \printtext[bibhyperlink]{%
+        \iffieldundef{shorttitle}
+          {\printfield[citetitle]{labeltitle}}
+          {\printfield[citetitle]{shorttitle}}}%
+      \setunit{\printdelim{opcitdelim}}}}
+
 % Loc. cit. (option loccit) toujours précédé du titre (P-21), séparé par un
 % point, comme pour Op. cit. (T-17) :
 % « LECA, Jean. « Les 50 ans de la RFSP ». Loc. cit. »
 \renewbibmacro*{cite:loccit}{%
-  \iffieldundef{labeltitle}
-    {}
-    {%
-      \printtext[bibhyperlink]{\printfield[citetitle]{labeltitle}}%
-      \setunit{\printdelim{opcitdelim}}}%
+  \usebibmacro{cite:locutiontitle}%
   \printtext{%
     \bibhyperlink{cite\csuse{cbx@lastcite@\thefield{entrykey}}}{%
       \bibstring[\mkibid]{loccit}}}%
@@ -221,16 +285,8 @@
 
 % Ajoute le titre court avant "op. cit." pour lever les ambiguïtés auteur-identiques
 \renewbibmacro*{cite:opcit}{%
-  \ifboolexpr{ test{\iffieldundef{shorttitle}} and test{\iffieldundef{labeltitle}} }
-    {\printtext[bibhyperlink]{\bibstring[\mkibid]{opcit}}}
-    {%
-      \printtext[bibhyperlink]{%
-        \iffieldundef{shorttitle}
-          {\printfield[cbx:opcitlabel]{labeltitle}}
-          {\printfield[cbx:opcitlabel]{shorttitle}}}%
-      \setunit{\printdelim{opcitdelim}}%
-      \printtext[bibhyperlink]{\bibstring[\mkibid]{opcit}}%
-    }%
+  \usebibmacro{cite:locutiontitle}%
+  \printtext[bibhyperlink]{\bibstring[\mkibid]{opcit}}%
   \global\booltrue{scpo@citelocution}}
 
 % Préfixe commun pour identifier un rapport sans auteur
@@ -276,17 +332,7 @@
   \usebibmacro{cite:online:prefix}%
   \ifloccit
     {\usebibmacro{cite:loccit}}
-    {%
-      \ifboolexpr{ test{\iffieldundef{shorttitle}} and test{\iffieldundef{labeltitle}} }
-        {}
-        {%
-          \printtext[bibhyperlink]{%
-            \iffieldundef{shorttitle}
-              {\printfield[cbx:opcitlabel]{labeltitle}}
-              {\printfield[cbx:opcitlabel]{shorttitle}}}%
-          \setunit{\printdelim{opcitdelim}}}%
-      \printtext[bibhyperlink]{\bibstring[\mkibid]{opcit}}%
-      \global\booltrue{scpo@citelocution}}}
+    {\usebibmacro{cite:opcit}}}
 
 % Titre court pour les rapports sans labelname (hors op./loc. cit.)
 \newbibmacro*{cite:report:title}{%
