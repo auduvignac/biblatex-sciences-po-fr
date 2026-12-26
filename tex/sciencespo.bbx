@@ -84,20 +84,44 @@
     {\ifnumerals{#1}
        {#1\addnbspace\bibstring{pages}}
        {#1}}}
-% « 204 », « VIII-204 », « env. 100 » reçoivent « p. », sauf si le champ le
-% contient déjà : « 204 p. », « 204 pages » (T-30)
+% « p. » (ou l'unité de bookpagination) suit une valeur qui se termine par un
+% nombre arabe ou romain, crochets compris : « 204 », « VIII-204 »,
+% « env. 100 », « 204 [8] ». Toute autre valeur est imprimée telle quelle :
+% « 204 p. », « 312 f. », « 3 vol. » (T-30). Le nombre romain est un mot entier,
+% en minuscules ou en capitales : la première expression trouve le mot, la
+% seconde vérifie qu'il est bien formé (« civil » ne l'est pas).
 \ExplSyntaxOn
-\regex_const:Nn \c__scpo_pages_regex { (?i) (?:^|[^a-z]) p (?: p?(?:[^a-z]|$) | ages? ) }
-\cs_generate_variant:Nn \regex_match:NnTF { No }
-\cs_new_protected:Npn \scpo@ifpagestext #1
-  { \regex_match:NoTF \c__scpo_pages_regex { \tl_to_str:n {#1} } }
+\regex_const:Nn \c__scpo_final_word_regex
+  {
+    (?: \d | (?: ^ | [^A-Za-z0-9\\] ) (?: [ivxlcdm]+ | [IVXLCDM]+ ) )
+    [\]\}\s]* $
+  }
+\regex_const:Nn \c__scpo_final_number_regex
+  {
+    (?i)
+    (?: \d
+      | (?: ^ | [^a-z0-9\\] )
+        m* (?: cm | cd | d?c{0,3} ) (?: xc | xl | l?x{0,3} ) (?: ix | iv | v?i{0,3} )
+    )
+    [\]\}\s]* $
+  }
+\prg_generate_conditional_variant:Nnn \regex_match:Nn { No } { TF }
+\cs_new_protected:Npn \scpo@iffinalnumber #1#2#3
+  {
+    \regex_match:NoTF \c__scpo_final_word_regex { \tl_to_str:n {#1} }
+      { \regex_match:NoTF \c__scpo_final_number_regex { \tl_to_str:n {#1} } {#2} {#3} }
+      {#3}
+  }
 \ExplSyntaxOff
+% \mkpagetotal ne compte que des chiffres : il reçoit 2 (pluriel), et son
+% argument optionnel imprime la valeur à la place.
+\newcommand*{\scpo@pagetotaltext}[2]{#1}
 \DeclareFieldFormat[book,mvbook,thesis,report]{pagetotal}{%
-  \ifnumeral{#1}
-    {\mkpagetotal[bookpagination]{#1}}
-    {\scpo@ifpagestext{#1}
-       {#1}
-       {#1\addnbspace\biblcstring{pagetotals}}}}
+  \scpo@iffinalnumber{#1}
+    {\ifinteger{#1}
+       {\mkpagetotal[bookpagination]{#1}}
+       {\mkpagetotal[bookpagination][\scpo@pagetotaltext{#1}]{2}}}
+    {#1}}
 \DeclareFieldFormat[report]{pages}{%
   \ifnumeral{#1}
     {p\adddot\addnbspace#1}
