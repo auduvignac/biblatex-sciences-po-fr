@@ -85,6 +85,7 @@
 % Locaux au groupe de l'entrée en cours :
 \newtoggle{scpo@samepage}% citée à la même page que la citation précédente
 \newtoggle{scpo@ibid}% position ibid de la CSL (T-22)
+\newtoggle{scpo@samework}% même œuvre que la citation précédente
 
 % Position de l'entrée en cours, avant la mise à jour de la mémoire. En note
 % (T-22) : même œuvre que la citation précédente, seule citée par elle, dans la
@@ -122,6 +123,9 @@
 \newcommand*{\scpo@trackcitation}{%
   \edef\scpo@key{\the\value{refsection}:\thefield{entrykey}}%
   \scpo@checkibid
+  \ifcsequal{scpo@key}{scpo@lastkey@\scpo@context}
+    {\toggletrue{scpo@samework}}
+    {\togglefalse{scpo@samework}}%
   % « chap. 3 » ou « 45, je souligne » : toujours imprimé (T-33)
   \let\scpo@page\@empty
   \ifboolexpr{ togl {scpo@locator} and test {\iffieldpages{postnote}} }
@@ -202,7 +206,8 @@
 % cite de verbose-trad1, sans le test \ifopcit : biblatex ne retient que la
 % dernière œuvre citée de chaque auteur, alors qu'Op. cit. s'imprime pour toute
 % œuvre déjà citée (P-20). Le titre, toujours imprimé, lève l'ambiguïté. Ibid.
-% selon la position calculée ci-dessus (T-22), et non selon \ifciteibid.
+% selon la position calculée ci-dessus (T-22), et non selon \ifciteibid. Idem
+% (option idem) : même auteur, autre œuvre, donc jamais après la même œuvre.
 \renewbibmacro*{cite}{%
   \usebibmacro{cite:citepages}%
   \global\togglefalse{cbx:loccit}%
@@ -211,7 +216,11 @@
       {\iffieldundef{shorthand}
          {\iftoggle{scpo@ibid}
             {\usebibmacro{cite:ibid}}
-            {\ifboolexpr{ test {\ifciteidem} and not bool {cbx:noidem} }
+            {\ifboolexpr{
+               test {\ifciteidem}
+               and not bool {cbx:noidem}
+               and not togl {scpo@samework}
+             }
                {\usebibmacro{cite:idem}%
                 \usebibmacro{cite:title}}
                {\ifnameundef{labelname}
