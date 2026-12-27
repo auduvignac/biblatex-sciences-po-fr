@@ -59,6 +59,32 @@
 \DeclareNameAlias{editor}{labelname}
 \DeclareNameAlias{director}{labelname}
 
+% Petites capitales (P-16) des sources en langue étrangère : french.lbx les règle
+% dans \mkbibnamefamily, que babel perd en passant à la langue de l'entrée
+% (langid, avec autolang). Le style retient la commande en vigueur dans la langue
+% du document, réglages de l'utilisateur compris, et la rétablit dans les autres
+% langues. Rien ne change dans la langue du document, ni pour le nom que
+% \textcite imprime dans la phrase, sans petites capitales (T-12).
+\newcommand*{\scpo@ifmainlanguage}{%
+  \ifboolexpr{
+    test {\ifundef{\blx@main@language}}
+    or test {\ifdefstrequal{\blx@languagename}{\blx@main@language}}
+  }}
+\newcommand*{\scpo@savenamefamily}{%
+  \scpo@ifmainlanguage
+    {\global\let\scpo@mkbibnamefamily\mkbibnamefamily}
+    {}}
+\AtBeginDocument{\global\let\scpo@mkbibnamefamily\mkbibnamefamily}
+\AtEveryCitekey{\scpo@savenamefamily}
+\AtEveryBibitem{\scpo@savenamefamily}
+\DeclareNameWrapperFormat{default}{%
+  \ifboolexpr{ test {\scpo@ifmainlanguage} or togl {scpo@textcite} }
+    {}
+    {\let\mkbibnamefamily\scpo@mkbibnamefamily}%
+  #1}
+% author, editor et translator en dépendent (authoryear.bbx)
+\DeclareNameWrapperAlias{sortname}{default}
+
 % "et al." en fin de liste (déclenché quand des auteurs supplémentaires existent)
 \renewbibmacro*{name:andothers}{%
   \ifboolexpr{

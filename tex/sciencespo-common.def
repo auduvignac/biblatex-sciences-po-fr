@@ -41,6 +41,9 @@
 % Vrai quand le pilote a deja imprime la page citee (T-16).
 \providebool{scpo@locatorprinted}
 
+% Vrai pendant l'impression du nom par \textcite.
+\providetoggle{scpo@textcite}
+
 % Libelles francais pour les sorties par defaut.
 \NewBibliographyString{report}
 \NewBibliographyString{director}

@@ -290,7 +290,6 @@
 
 % \textcite suspend le suivi, mais le \footcite qu'elle appelle le reprend :
 % elle ne doit pas vider la mémoire.
-\newtoggle{scpo@textcite}
 \renewbibmacro*{textcite:init}{%
   \toggletrue{scpo@textcite}%
   \citetrackerfalse
