@@ -220,6 +220,32 @@
 \ExplSyntaxOff
 \DeclareFieldFormat[online]{duration}{\scpoformatduration{#1}}
 
+% --- DATE COMPLÈTE (T-34) ---
+% Date telle que saisie, plage et saison comprises : « 1959 », « septembre 2016 »,
+% « 1 septembre 2015 » (sans ordinal, T-32), « septembre-octobre 2014 ». Mois en
+% toutes lettres et en minuscules, même après un point (P-17).
+\newcommand*{\scpo@mkfulldate}[3]{%
+  \iffieldundef{#3}
+    {}
+    {\stripzeros{\thefield{#3}}%
+     \iffieldundef{#2}{}{\space}}%
+  \iffieldundef{#2}
+    {}
+    {\mkbibmonth{\thefield{#2}}%
+     \iffieldundef{#1}{}{\space}}%
+  \iffieldbibstring{#1}
+    {\bibstring{\thefield{#1}}}
+    {\dateeraprintpre{#1}\stripzeros{\thefield{#1}}}}
+\newbibmacro*{scpo:fulldate}{%
+  \iffieldundef{year}
+    {}
+    {\begingroup
+     \let\abx@bibmonth\biblclstring
+     \let\abx@bibyeardivision\biblclstring
+     \let\mkbibdatelong\scpo@mkfulldate
+     \printtext{\mkdaterangecomp{}}%
+     \endgroup}}
+
 % --- MACROS DATES ET ACCÈS POUR LES ENTRÉES EN LIGNE ---
 % \scpo@ifwebpage{<vrai>}{<faux>} (common.def) : page web (T-35).
 % pubdate l'emporte sur date ; une page web ne garde que l'année (T-34). Les
@@ -229,7 +255,20 @@
     {}
     {\savefield*{#1}{\scpo@field}%
      \restorefield{#2}{\scpo@field}}}
+% Hors page web, une plage de date (même ouverte) ou une saison s'imprime en
+% entier (T-34).
+\newtoggle{scpo@onlinerange}
 \newbibmacro*{scpo:online:setdate}{%
+  \ifboolexpr{
+    test {\iffieldundef{pubyear}}
+    and not test {\scpo@ifwebpage}
+    and (
+      not test {\iffieldundef{endyear}}
+      or not test {\iffieldundef{yeardivision}}
+    )
+  }
+    {\toggletrue{scpo@onlinerange}}
+    {\togglefalse{scpo@onlinerange}}%
   \iffieldundef{pubyear}
     {\scpo@copyfield{year}{pubyear}%
      \scpo@copyfield{month}{pubmonth}%
@@ -241,13 +280,14 @@
     {}}
 
 \newcommand*{\printonlinepubdatevalue}{%
-  \iffieldundef{pubyear}{}{%
-    \printtext{%
-      \iffieldundef{pubmonth}{}{%
-        \iffieldundef{pubday}{}{\printfield{pubday}\space}%
-        \mkbibmonth{\thefield{pubmonth}}\space}%
-      \printfield{pubyear}}%
-  }%
+  \iftoggle{scpo@onlinerange}
+    {\usebibmacro{scpo:fulldate}}
+    {\iffieldundef{pubyear}{}{%
+       \printtext{%
+         \iffieldundef{pubmonth}{}{%
+           \iffieldundef{pubday}{}{\printfield{pubday}\space}%
+           \mkbibmonth{\thefield{pubmonth}}\space}%
+         \printfield{pubyear}}}}%
 }
 
 \newcommand*{\printonlinepubdate}{%
@@ -563,31 +603,10 @@
   \usebibmacro{finentry}%
 }
 
-% Date d'un article, telle que saisie (T-34) : « 1959 », « septembre 2016 »,
-% « 1 septembre 2015 » (sans ordinal, T-32), « septembre-octobre 2014 ». Mois en
-% toutes lettres et en minuscules, même après un point (P-17).
-\newcommand*{\scpo@mkarticledate}[3]{%
-  \iffieldundef{#3}
-    {}
-    {\stripzeros{\thefield{#3}}%
-     \iffieldundef{#2}{}{\space}}%
-  \iffieldundef{#2}
-    {}
-    {\mkbibmonth{\thefield{#2}}%
-     \iffieldundef{#1}{}{\space}}%
-  \iffieldbibstring{#1}
-    {\bibstring{\thefield{#1}}}
-    {\dateeraprintpre{#1}\stripzeros{\thefield{#1}}}}
+% Date d'un article (T-34) ; monthtext, propre au style, l'emporte.
 \newbibmacro*{scpo:articledate}{%
   \iffieldundef{monthtext}
-    {\iffieldundef{year}
-       {}
-       {\begingroup
-        \let\abx@bibmonth\biblclstring
-        \let\abx@bibyeardivision\biblclstring
-        \let\mkbibdatelong\scpo@mkarticledate
-        \printtext{\mkdaterangecomp{}}%
-        \endgroup}}
+    {\usebibmacro{scpo:fulldate}}
     {\printfield{monthtext}}}
 
 % --- DRIVER POUR ARTICLE DE REVUE (@article) ---
