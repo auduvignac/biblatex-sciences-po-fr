@@ -144,7 +144,9 @@
 % \mkpagetotal ne compte que des chiffres : il reçoit 2 (pluriel), et son
 % argument optionnel imprime la valeur à la place.
 \newcommand*{\scpo@pagetotaltext}[2]{#1}
-\DeclareFieldFormat[book,mvbook,thesis,report]{pagetotal}{%
+\DeclareFieldFormat
+  [book,mvbook,collection,mvcollection,thesis,report]
+  {pagetotal}{%
   \scpo@iffinalnumber{#1}
     {\ifinteger{#1}
        {\mkpagetotal[bookpagination]{#1}}
@@ -165,7 +167,7 @@
     {#1}}
 \DeclareFieldFormat[incollection]{url}{\url{#1}}
 \DeclareFieldFormat[article]{url}{\url{#1}}
-\DeclareFieldFormat[book]{url}{\url{#1}}
+\DeclareFieldFormat[book,mvbook,collection,mvcollection]{url}{\url{#1}}
 \DeclareFieldFormat[thesis]{url}{\url{#1}}
 \DeclareFieldFormat[report]{url}{\url{#1}}
 \DeclareFieldFormat[online]{url}{\url{#1}}
@@ -482,6 +484,12 @@
   \iffieldundef{url}{}{\newunit\newblock\printonlineaccess}%
   \usebibmacro{finentry}%
 }
+
+% Ouvrage collectif : comme un livre (P-14, P-25). Zotero exporte sous ce type
+% les livres qui n'ont que des directeurs. @mvcollection suit @collection.
+% @reference, alias de @collection dans biblatex, garde le pilote d'origine.
+\csletcs{blx@bbx@reference}{blx@bbx@collection}
+\DeclareBibliographyAlias{collection}{book}
 
 % --- DRIVER POUR CHAPITRE (@incollection) ---
 \DeclareBibliographyDriver{incollection}{%

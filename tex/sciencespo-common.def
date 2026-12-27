@@ -17,6 +17,16 @@
     )
   }}
 
+% Livre ou ouvrage collectif : meme pilote, directeurs en tete sans auteur
+% (P-14, P-25).
+\providecommand*{\scpo@ifbook}{%
+  \ifboolexpr{
+    test {\ifentrytype{book}}
+    or test {\ifentrytype{mvbook}}
+    or test {\ifentrytype{collection}}
+    or test {\ifentrytype{mvcollection}}
+  }}
+
 % True when a fullcite postnote should suppress terminal punctuation in drivers.
 \providebool{scpo@fullcitepostnote}
 

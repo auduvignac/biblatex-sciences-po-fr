@@ -34,7 +34,7 @@
 \renewbibmacro*{cite:name}{%
   \printnames{labelname}%
   \ifboolexpr{
-    ( test {\ifentrytype{book}} or test {\ifentrytype{mvbook}} )
+    test {\scpo@ifbook}
     and test {\ifnameundef{author}}
     and not test {\ifnameundef{editor}}
   }
