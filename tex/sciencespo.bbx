@@ -33,10 +33,9 @@
     \literal{0}}}
 
 % --- GESTION DU NOMBRE D'AUTEURS (et al.) ---
-\AtBeginDocument{%
-    \setcounter{maxnames}{3}
-    \setcounter{minnames}{3}
-}
+% Trois noms, puis « et al. » (P-15) ; modifiable par l'utilisateur. uniquelist
+% et uniquename restent à false : le rendu ne dépend que du nombre d'auteurs.
+\ExecuteBibliographyOptions{maxnames=3,minnames=3}
 
 % Séparateurs entre auteurs : virgule + espace, sans virgule avant "et"
 \DeclareDelimFormat{multinamedelim}{\addcomma\space}
@@ -44,10 +43,12 @@
 \DeclareDelimFormat{andothersdelim}{\addnbspace}
 
 
-% --- FORMATTAGE DES NOMS : Nom, Prénom. ---
+% --- FORMATTAGE DES NOMS : seul le premier est inversé (P-16) ---
+% « DURAND, Paul, Claire MARTIN et Luc PETIT »
 \DeclareNameFormat{labelname}{%
-  \nameparts{#1}%
-  \usebibmacro{name:family-given}%
+  \ifnumequal{\value{listcount}}{1}
+    {\usebibmacro{name:family-given}}
+    {\usebibmacro{name:given-family}}%
     {\namepartfamily}%
     {\namepartgiven}%
     {\namepartprefix}%
@@ -68,6 +69,29 @@
     {\printdelim{andothersdelim}\bibstring{andothers}}
     {}}
 
+% « (dir.) » après les directeurs placés en tête (P-14) ; editortype=editor est
+% la valeur implicite de biblatex. Un autre editortype garde son libellé.
+\newbibmacro*{scpo:editorrole}{%
+  \setunit{\addnbspace}%
+  \printtext[parens]{%
+    \ifboolexpr{
+      test {\iffieldundef{editortype}}
+      or test {\iffieldequalstr{editortype}{editor}}
+    }
+      {\bibstring{director}}
+      {\iffieldbibstring{editortype}
+         {\bibstring{\thefield{editortype}}}
+         {\printfield{editortype}}}}}
+
+% Tête d'un livre : l'auteur, sinon les directeurs
+\newbibmacro*{scpo:author+editor}{%
+  \ifnameundef{author}
+    {\ifnameundef{editor}
+       {}
+       {\printnames{editor}%
+        \usebibmacro{scpo:editorrole}}}
+    {\printnames{author}}}
+
 % --- FORMATTAGE DES CHAMPS STANDARDS (conforme au CSL) ---
 \DeclareFieldFormat{title}{\scpo@titleformat{#1}}
 \DeclareFieldFormat[thesis]{title}{\mkbibemph{#1}}
@@ -75,7 +99,11 @@
 \DeclareFieldFormat{journaltitle}{\mkbibemph{#1}}
 \DeclareFieldFormat[article]{issuetitle}{#1}
 \DeclareFieldFormat[article]{issuetitlelabel}{#1}
-\DeclareFieldFormat{edition}{#1\adddot}
+% « 2e éd. » pour un nombre ; une édition en texte est imprimée telle quelle (T-36)
+\DeclareFieldFormat{edition}{%
+  \ifinteger{#1}
+    {\mkbibordedition{#1}\addnbspace\biblcsstring{edition}}
+    {#1\isdot}}
 \DeclareFieldFormat[incollection]{pages}{#1}
 \DeclareFieldFormat[article]{pages}{#1}
 \DeclareFieldFormat[thesis]{pages}{%
@@ -165,39 +193,48 @@
 \DeclareFieldFormat[online]{duration}{\scpoformatduration{#1}}
 
 % --- MACROS DATES ET ACCÈS POUR LES ENTRÉES EN LIGNE ---
+% \scpo@ifwebpage{<vrai>}{<faux>} (common.def) : page web (T-35).
+% pubdate l'emporte sur date ; une page web ne garde que l'année (T-34). Les
+% champs ne sont modifiés que dans le groupe de l'entrée.
+\newcommand*{\scpo@copyfield}[2]{%
+  \iffieldundef{#1}
+    {}
+    {\savefield*{#1}{\scpo@field}%
+     \restorefield{#2}{\scpo@field}}}
+\newbibmacro*{scpo:online:setdate}{%
+  \iffieldundef{pubyear}
+    {\scpo@copyfield{year}{pubyear}%
+     \scpo@copyfield{month}{pubmonth}%
+     \scpo@copyfield{day}{pubday}}
+    {}%
+  \scpo@ifwebpage
+    {\clearfield{pubmonth}%
+     \clearfield{pubday}}
+    {}}
+
 \newcommand*{\printonlinepubdatevalue}{%
   \iffieldundef{pubyear}{}{%
-    \iffieldundef{pubmonth}{%
-      \printfield{pubyear}%
-    }{%
-      \iffieldundef{pubday}{%
-        \mkbibmonth{\thefield{pubmonth}}\space\printfield{pubyear}%
-      }{%
-        \printfield{pubday}\space\mkbibmonth{\thefield{pubmonth}}\space\printfield{pubyear}%
-      }%
-    }%
+    \printtext{%
+      \iffieldundef{pubmonth}{}{%
+        \iffieldundef{pubday}{}{\printfield{pubday}\space}%
+        \mkbibmonth{\thefield{pubmonth}}\space}%
+      \printfield{pubyear}}%
   }%
 }
 
 \newcommand*{\printonlinepubdate}{%
-  \iffieldundef{pubyear}{}{%
-    \addcomma\space%
-    \printonlinepubdatevalue%
-  }%
+  \setunit{\addcomma\space}%
+  \printonlinepubdatevalue%
 }
 
 \newcommand*{\printonlineupdatedate}{%
   \iffieldundef{updateyear}{}{%
-    \addcomma\space%
-    \iffieldundef{updatemonth}{%
-      \printfield{updateyear}%
-    }{%
-      \iffieldundef{updateday}{%
-        \mkbibmonth{\thefield{updatemonth}}\space\printfield{updateyear}%
-      }{%
-        \printfield{updateday}\space\mkbibmonth{\thefield{updatemonth}}\space\printfield{updateyear}%
-      }%
-    }%
+    \setunit{\addcomma\space}%
+    \printtext{%
+      \iffieldundef{updatemonth}{}{%
+        \iffieldundef{updateday}{}{\printfield{updateday}\space}%
+        \mkbibmonth{\thefield{updatemonth}}\space}%
+      \printfield{updateyear}}%
   }%
 }
 
@@ -259,14 +296,15 @@
 }
 
 \newcommand*{\printonlinedates}{%
-  \iffieldundef{pubyear}{}{\adddot\space\printonlinepubdateinline}%
+  \setunit{\adddot\space}%
+  \printonlinepubdateinline%
   \printonlineupdatedate%
 }
 
 \newcommand*{\printonlineplatformdatesaccess}{%
   \printonlineplatformorpublisher%
   \printonlinedates%
-  \adddot\space%
+  \setunit{\adddot\space}%
   \printonlineaccess%
 }
 
@@ -277,12 +315,11 @@
 }
 
 \newcommand*{\printonlinetitleblock}{%
-  \ifboolexpr{ test{\iffieldequalstr{entrysubtype}{website}} }%
+  % Page web : le point suit les guillemets même après « ! » ou « ? » (guide p. 7)
+  \scpo@ifwebpage
     {\printtext{\mkbibquote{\printfield[websitetitle]{title}}.}}%
     {\printfield{title}}%
-  \ifboolexpr{ test{\iffieldequalstr{entrysubtype}{website}} }%
-    {\setunit{\addspace}}%
-    {\setunit{\adddot\space}}%
+  \setunit{\adddot\space}%
 }
 
 \newcommand*{\printonlinewebsiteblock}{%
@@ -292,24 +329,22 @@
 \newcommand*{\printonlinepodcastblock}{%
   \printonlineplatformonly%
   \printonlinedates%
-  \iffieldundef{duration}{}{\adddot\space\printfield{duration}}%
-  \iffieldundef{series}{}{\adddot\space\mkbibparens{\printfield{series}}}%
-  \adddot\space%
+  \setunit{\adddot\space}%
+  \printfield{duration}%
+  \setunit{\adddot\space}%
+  \iffieldundef{series}{}{\printtext[parens]{\printfield{series}}}%
+  \setunit{\adddot\space}%
   \printonlineaccess%
 }
 
 \newcommand*{\printonlinedefaultblock}{%
   \printonlineplatformorpublisher%
   \printonlinedates%
-  \ifboolexpr{
-    test{\iffieldequalstr{entrysubtype}{video}}
-    and
-    not test{\iffieldundef{duration}}
-  }{%
-    \adddot\space%
-    \printfield{duration}%
-  }{}%
-  \adddot\space%
+  \setunit{\adddot\space}%
+  \iffieldequalstr{entrysubtype}{video}
+    {\printfield{duration}}
+    {}%
+  \setunit{\adddot\space}%
   \printonlineaccess%
 }
 
@@ -344,7 +379,7 @@
 }
 
 \newcommand*{\printonlinenonjournalblock}{%
-  \ifboolexpr{ test{\iffieldequalstr{entrysubtype}{website}} }%
+  \scpo@ifwebpage
     {\printonlinewebsiteblock}%
     {\ifboolexpr{ test{\iffieldequalstr{entrysubtype}{podcast}} }%
        {\printonlinepodcastblock}%
@@ -419,7 +454,7 @@
 \DeclareBibliographyDriver{book}{%
   \usebibmacro{bibindex}%
   \usebibmacro{begentry}%
-  \printnames{author}%
+  \usebibmacro{scpo:author+editor}%
   \newunit\newblock%
   \printfield{title}%
   \newunit\newblock%
@@ -483,6 +518,33 @@
   \usebibmacro{finentry}%
 }
 
+% Date d'un article, telle que saisie (T-34) : « 1959 », « septembre 2016 »,
+% « 1 septembre 2015 » (sans ordinal, T-32), « septembre-octobre 2014 ». Mois en
+% toutes lettres et en minuscules, même après un point (P-17).
+\newcommand*{\scpo@mkarticledate}[3]{%
+  \iffieldundef{#3}
+    {}
+    {\stripzeros{\thefield{#3}}%
+     \iffieldundef{#2}{}{\space}}%
+  \iffieldundef{#2}
+    {}
+    {\mkbibmonth{\thefield{#2}}%
+     \iffieldundef{#1}{}{\space}}%
+  \iffieldbibstring{#1}
+    {\bibstring{\thefield{#1}}}
+    {\dateeraprintpre{#1}\stripzeros{\thefield{#1}}}}
+\newbibmacro*{scpo:articledate}{%
+  \iffieldundef{monthtext}
+    {\iffieldundef{year}
+       {}
+       {\begingroup
+        \let\abx@bibmonth\biblclstring
+        \let\abx@bibyeardivision\biblclstring
+        \let\mkbibdatelong\scpo@mkarticledate
+        \printtext{\mkdaterangecomp{}}%
+        \endgroup}}
+    {\printfield{monthtext}}}
+
 % --- DRIVER POUR ARTICLE DE REVUE (@article) ---
 \DeclareBibliographyDriver{article}{%
   \usebibmacro{bibindex}%
@@ -498,8 +560,8 @@
   \setunit{\adddot\space}%
   \printfield{journaltitle}%
   \printarticleissuetitle%
-  \addcomma\space%
-  \iffieldundef{monthtext}{\printfield{month}\addspace\printfield{year}}{\printfield{monthtext}}%
+  \setunit{\adddot\space}%
+  \usebibmacro{scpo:articledate}%
   \setunit{\addcomma\space}%
   \iffieldundef{volume}{}{\printtext{vol.\addnbspace\printfield{volume}}}%
   \setunit{\addcomma\space}%
@@ -583,6 +645,7 @@
 \DeclareBibliographyDriver{online}{%
   \usebibmacro{bibindex}%
   \usebibmacro{begentry}%
+  \usebibmacro{scpo:online:setdate}%
   \printonlinenameblock%
   \newunit\newblock%
   \printonlinetitleblock%

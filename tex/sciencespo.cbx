@@ -29,8 +29,17 @@
 % \textcite et des pilotes appelés pour une citation complète.
 \DeclareDelimFormat{opcitdelim}{\addperiod\space}
 
+% « (dir.) » suit les directeurs en tête d'un livre, comme dans la citation
+% complète (P-14).
 \renewbibmacro*{cite:name}{%
   \printnames{labelname}%
+  \ifboolexpr{
+    ( test {\ifentrytype{book}} or test {\ifentrytype{mvbook}} )
+    and test {\ifnameundef{author}}
+    and not test {\ifnameundef{editor}}
+  }
+    {\usebibmacro{scpo:editorrole}}
+    {}%
   \setunit*{\printdelim{opcitdelim}}}
 
 % Vrai quand la citation qui précède la postnote est une locution (Ibid.,
@@ -393,7 +402,7 @@
 \DeclareFieldFormat{citetitle}{%
   \scpo@titleformat{#1}}
 \DeclareFieldFormat[online]{citetitle}{%
-  \ifboolexpr{ test{\iffieldequalstr{entrysubtype}{website}} }
+  \scpo@ifwebpage
     {\mkbibquote{#1}}
     {\scpo@titleformat{#1}}}
 \DeclareFieldFormat[thesis]{citetitle}{%

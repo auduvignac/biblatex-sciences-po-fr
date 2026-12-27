@@ -6,6 +6,17 @@
     {\mkbibquote{#1}}%
     {\mkbibemph{#1}}}
 
+% Page web : @online sans entrysubtype ni journaltitle, ou entrysubtype=website
+% (T-35).
+\providecommand*{\scpo@ifwebpage}{%
+  \ifboolexpr{
+    test {\iffieldequalstr{entrysubtype}{website}}
+    or (
+      test {\iffieldundef{entrysubtype}}
+      and test {\iffieldundef{journaltitle}}
+    )
+  }}
+
 % True when a fullcite postnote should suppress terminal punctuation in drivers.
 \providebool{scpo@fullcitepostnote}
 
