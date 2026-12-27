@@ -1,0 +1,9 @@
+% Attendu écrit à la main : guide 2026, CSL note-french, dev/decisions.md.
+
+== francais-petites-capitales | LFR : source en français (P-16, T-39)
+% T-39 ; guide p. 3 : langue de rédaction
+note 1: <sc>Dupont</sc>, Jean. <i>Un livre en français</i>. Paris: Seuil. 2001.
+
+== director-sans-gras | LDI : editortype=director : pas de nom interne en gras
+% T-39 ; guide p. 3 : langue de rédaction
+note 1: <sc>Doe</sc>, Ann~(director). <i>Directed book</i>. London: Cass. 2009.

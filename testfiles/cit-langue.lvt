@@ -1,17 +1,29 @@
-% Sources en anglais dans un document en français, avec autolang=other : les
-% mentions du style ne deviennent pas des noms internes (issue #58, T-38, P-14).
+% Sources en anglais dans un document en français, avec autolang=other :
+% mentions, dates, guillemets et ponctuation en français (T-39, PR #60).
 \documentclass{article}
 \def\SCPOoptions{autolang=other}
 \input{scpo-test}
 \begin{document}
 
-\CAS{anglais-sans-lieu}{LAL : livre en anglais sans lieu ni éditeur (T-38)}
+\CAS{anglais-sans-lieu}{LAL : livre en anglais sans lieu ni éditeur (T-38, T-39)}
 x\VERIFIER\footcite{LAL}
 
-\CAS{anglais-directeurs}{LAD : livre dirigé en anglais (P-14)}
+\CAS{anglais-directeurs}{LAD : livre dirigé en anglais (P-14, T-39)}
 x\VERIFIER\footcite{LAD}
 
-\CAS{anglais-directeurs-opcit}{LAD, B, LAD : Op. cit. d'un livre dirigé en anglais (P-14, P-35)}
-x\footcite{LAD} y\footcite{B} z\VERIFIER\footcite{LAD}
+\CAS{anglais-directeurs-opcit}{LAD : Op. cit. d'un livre dirigé en anglais (P-14, P-35)}
+x\footcite{LAD} y\footcite{B} x\VERIFIER\footcite{LAD}
+
+\CAS{anglais-article-jours}{LAJ : article en anglais, plage de jours (T-34, T-39)}
+x\VERIFIER\footcite{LAJ}
+
+\CAS{anglais-en-ligne-mois}{LAM : article en ligne en anglais, plage de mois (T-34, T-39)}
+x\VERIFIER\footcite{LAM}
+
+\CAS{anglais-edition}{LAE : livre en anglais, 2e édition (T-36, T-39)}
+x\VERIFIER\footcite{LAE}
+
+\CAS{anglais-chapitre}{LAC : chapitre en anglais, page citée (T-28, T-39)}
+x\VERIFIER\footcite[45]{LAC}
 
 \end{document}

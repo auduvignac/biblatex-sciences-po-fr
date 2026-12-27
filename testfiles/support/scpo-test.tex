@@ -4,6 +4,7 @@
 %   \documentclass{article}
 %   % facultatif, avant \input : options de chargement supplémentaires
 %   % \def\SCPOoptions{ibidpage=true}
+%   % facultatif, de même : \def\SCPOlangues{french,english}
 %   \input{scpo-test}
 %   \begin{document}
 %   \CAS{id}{description}  [\ECART{P-xx}] [\ADECIDER{question}] [\HORSPERIMETRE{T-xx}]
@@ -16,7 +17,11 @@
 % réduit à une ligne lisible et les compare au .tlg, cas par cas.
 % Conventions et procédure : testfiles/README.md.
 
-\usepackage[english,french]{babel}
+% Langue du document : le français ; un .lvt peut la changer par \SCPOlangues
+% (la dernière est la langue principale).
+\providecommand*\SCPOlangues{english,french}
+\edef\SCPOload{\noexpand\usepackage[\SCPOlangues]{babel}}
+\SCPOload
 \usepackage{csquotes}
 \usepackage{fontspec}
 \usepackage{hyperref}

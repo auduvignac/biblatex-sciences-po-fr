@@ -1,16 +1,29 @@
 % Attendu écrit à la main : guide 2026, CSL note-french, dev/decisions.md.
-% Seules les mentions [s. l.], [s. n.] et (dir.) sont en cause ici : le guide
-% (p. 3) demande un style dans la langue de rédaction, pas dans celle de la
-% source. « and » et « : » sans espace viennent de autolang=other.
 
-== anglais-sans-lieu | LAL : livre en anglais sans lieu ni éditeur (T-38)
-% T-38 ; guide p. 3
-note 1: <sc>Smith</sc>, John. <i>Book without place</i>. [s.~l.]: [s.~n.]. 2005.
+== anglais-sans-lieu | LAL : livre en anglais sans lieu ni éditeur (T-38, T-39)
+% T-39 ; guide p. 3 : langue de rédaction
+note 1: <sc>Smith</sc>, John. <i>Book without place</i>. [s.~l.]~: [s.~n.]. 2005.
 
-== anglais-directeurs | LAD : livre dirigé en anglais (P-14)
-% P-14 ; guide p. 3
-note 1: <sc>Smith</sc>, John and Ann <sc>Doe</sc>~(dir.). <i>Edited book</i>. London: Cass. 2006.
+== anglais-directeurs | LAD : livre dirigé en anglais (P-14, T-39)
+% T-39 ; guide p. 3 : langue de rédaction
+note 1: <sc>Smith</sc>, John et Ann <sc>Doe</sc>~(dir.). <i>Edited book</i>. London~: Cass. 2006.
 
-== anglais-directeurs-opcit | LAD, B, LAD : Op. cit. d'un livre dirigé en anglais (P-14, P-35)
-% P-14, P-35 ; guide p. 3
+== anglais-directeurs-opcit | LAD : Op. cit. d'un livre dirigé en anglais (P-14, P-35)
+% T-39 ; guide p. 3 : langue de rédaction
 note 3: <sc>Smith</sc>, John et Ann <sc>Doe</sc>~(dir.). <i>Edited book</i>. <i>Op.~cit.</i>
+
+== anglais-article-jours | LAJ : article en anglais, plage de jours (T-34, T-39)
+% T-39 ; guide p. 3 : langue de rédaction
+note 1: <sc>Smith</sc>, John. «~A paper~». <i>Review</i>. 12-15 mars 2014. URL~: <tt>https://example.org/laj</tt> [consulté le 4 mai 2023].
+
+== anglais-en-ligne-mois | LAM : article en ligne en anglais, plage de mois (T-34, T-39)
+% T-39 ; guide p. 3 : langue de rédaction
+note 1: <sc>Smith</sc>, John. <i>An online paper</i>. <i>Review</i> [en ligne]. mars-mai 2014. URL~: <tt>https://example.org/lam</tt> [consulté le 4 mai 2023].
+
+== anglais-edition | LAE : livre en anglais, 2e édition (T-36, T-39)
+% T-39 ; guide p. 3 : langue de rédaction
+note 1: <sc>Smith</sc>, John. <i>Second book</i>. 2<sup>e</sup>~éd. London~: Cass. 2008. 300~p.
+
+== anglais-chapitre | LAC : chapitre en anglais, page citée (T-28, T-39)
+% T-39 ; guide p. 3 : langue de rédaction
+note 1: <sc>Smith</sc>, John. «~A chapter~» in Ann <sc>Doe</sc> (dir.). <i>Collective book</i>. London~: Cass. 2007, p.\,45.
