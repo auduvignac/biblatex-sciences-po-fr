@@ -64,4 +64,34 @@ x\VERIFIER\footcite{COL}
 \CAS{edition-premiere}{ED1 : première édition : « 1re éd. », « re » en exposant (T-36)}
 x\VERIFIER\footcite{ED1}
 
+\CAS{soustitre-livre}{STB : livre avec sous-titre (P-13)}
+x\VERIFIER\footcite{STB}
+
+\CAS{soustitre-article}{STA : article avec sous-titre (P-13)}
+x\VERIFIER\footcite{STA}
+
+\CAS{soustitre-chapitre}{STC : chapitre : subtitle, booksubtitle et 2e édition, page citée (P-13, T-36)}
+x\VERIFIER\footcite[45]{STC}
+
+\CAS{soustitre-rapport}{STR : rapport avec sous-titre et 2e édition (P-13, T-36)}
+x\VERIFIER\footcite{STR}
+
+\CAS{soustitre-these}{STT : thèse avec sous-titre (P-13)}
+x\VERIFIER\footcite{STT}
+
+\CAS{soustitre-web}{STW : page web avec sous-titre (P-13)}
+x\VERIFIER\footcite{STW}
+
+\CAS{sans-lieu}{SL : livre sans lieu : [s. l.] (T-38)}
+x\VERIFIER\footcite{SL}
+
+\CAS{sans-editeur}{SN : livre sans éditeur : [s. n.] (T-38)}
+x\VERIFIER\footcite{SN}
+
+\CAS{sans-lieu-ni-editeur}{SLN : livre sans lieu ni éditeur (T-38)}
+x\VERIFIER\footcite{SLN}
+
+\CAS{chapitre-sans-lieu}{SLC : chapitre sans lieu, page citée (T-38)}
+x\VERIFIER\footcite[45]{SLC}
+
 \end{document}

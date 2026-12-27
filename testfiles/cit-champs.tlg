@@ -79,3 +79,43 @@ note 1: <sc>Dupuis</sc>, Marc et Zoé <sc>Noir</sc>~(dir.). <i>Recueil à plusie
 == edition-premiere | ED1 : première édition : « 1re éd. », « re » en exposant (T-36)
 % T-36 : forme française, contre l'ordinal « 1ère » de la CSL (l. 20)
 note 1: <sc>Bernard</sc>, Anne. <i>Livre original</i>. 1<sup>re</sup>~éd. Paris~: Seuil. 2013.
+
+== soustitre-livre | STB : livre avec sous-titre (P-13)
+% P-13 ; guide p. 3 : « Le surréalisme : et autres textes »
+note 1: <sc>Bernard</sc>, Anne. <i>Guide de lecture~: Méthodes et exemples</i>. Paris~: Seuil. 2016.
+
+== soustitre-article | STA : article avec sous-titre (P-13)
+% P-13 : sous-titre dans les guillemets
+note 1: <sc>Bernard</sc>, Anne. «~Lire un texte~: Quelques obstacles~». <i>Revue test</i>. 2017.
+
+== soustitre-chapitre | STC : chapitre : subtitle, booksubtitle et 2e édition, page citée (P-13, T-36)
+% P-13 ; édition entre le titre et le lieu : CSL, bibliographie, macro edition
+note 1: <sc>Bernard</sc>, Anne. «~Écrire un texte~: Quelques conseils~» in Jean <sc>Leca</sc> (dir.). <i>Dictionnaire de méthode~: Lire et écrire</i>. 2<sup>e</sup>~éd. Paris~: Seuil. 2018, p.\,45.
+
+== soustitre-rapport | STR : rapport avec sous-titre et 2e édition (P-13, T-36)
+% P-13 ; ordre de la CSL : numéro, édition, éditeur
+note 1: <sc>Bernard</sc>, Anne. <i>La lecture en France~: Bilan annuel</i>. Étude. 2<sup>e</sup>~éd. Institut test. 2019. 80~p.
+
+== soustitre-these | STT : thèse avec sous-titre (P-13)
+% P-13 ; guide p. 5 : « Débats et mobilisations autour de l'élevage : analyse d'une controverse »
+note 1: <sc>Bernard</sc>, Anne. <i>Lire en public~: Analyse d’une pratique</i>. Thèse de doctorat. Rennes~: Rennes 2. 2020. 400~p.
+
+== soustitre-web | STW : page web avec sous-titre (P-13)
+% P-13 ; titre entre guillemets (T-35)
+note 1: <sc>Bernard</sc>, Anne. «~Lire en ligne~: Présentation du projet~». 2021. URL~: <tt>https://example.org/stw</tt> [consulté le 4 mai 2023].
+
+== sans-lieu | SL : livre sans lieu : [s. l.] (T-38)
+% T-38 ; CSL, macros pub-place et publisher (l. 186-213)
+note 1: <sc>Bernard</sc>, Anne. <i>Livre sans lieu</i>. [s.~l.]~: Seuil. 2016.
+
+== sans-editeur | SN : livre sans éditeur : [s. n.] (T-38)
+% T-38 ; CSL, macros pub-place et publisher (l. 186-213)
+note 1: <sc>Bernard</sc>, Anne. <i>Livre sans maison</i>. Paris~: [s.~n.]. 2017.
+
+== sans-lieu-ni-editeur | SLN : livre sans lieu ni éditeur (T-38)
+% T-38 ; CSL, macros pub-place et publisher (l. 186-213)
+note 1: <sc>Bernard</sc>, Anne. <i>Livre sans rien</i>. [s.~l.]~: [s.~n.]. 2018.
+
+== chapitre-sans-lieu | SLC : chapitre sans lieu, page citée (T-38)
+% T-38 ; CSL, macros pub-place et publisher (l. 186-213)
+note 1: <sc>Bernard</sc>, Anne. «~Un chapitre sans lieu~» in Jean <sc>Leca</sc> (dir.). <i>Un livre collectif</i>. [s.~l.]~: Seuil. 2019, p.\,45.
