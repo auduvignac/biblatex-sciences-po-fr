@@ -1,0 +1,17 @@
+% Sources en anglais dans un document en français, avec autolang=other : les
+% mentions du style ne deviennent pas des noms internes (issue #58, T-38, P-14).
+\documentclass{article}
+\def\SCPOoptions{autolang=other}
+\input{scpo-test}
+\begin{document}
+
+\CAS{anglais-sans-lieu}{LAL : livre en anglais sans lieu ni éditeur (T-38)}
+x\VERIFIER\footcite{LAL}
+
+\CAS{anglais-directeurs}{LAD : livre dirigé en anglais (P-14)}
+x\VERIFIER\footcite{LAD}
+
+\CAS{anglais-directeurs-opcit}{LAD, B, LAD : Op. cit. d'un livre dirigé en anglais (P-14, P-35)}
+x\footcite{LAD} y\footcite{B} z\VERIFIER\footcite{LAD}
+
+\end{document}

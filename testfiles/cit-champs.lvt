@@ -94,4 +94,13 @@ x\VERIFIER\footcite{SLN}
 \CAS{chapitre-sans-lieu}{SLC : chapitre sans lieu, page citée (T-38)}
 x\VERIFIER\footcite[45]{SLC}
 
+\CAS{plage-statistique}{STP : statistique avec une plage d'années (T-34)}
+x\VERIFIER\footcite{STP}
+
+\CAS{plage-article-en-ligne}{OJP : article en ligne avec une plage de mois (T-34)}
+x\VERIFIER\footcite{OJP}
+
+\CAS{plage-web}{WPL : page web avec une plage : la première année seule (T-34)}
+x\VERIFIER\footcite{WPL}
+
 \end{document}

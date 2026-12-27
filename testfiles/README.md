@@ -188,6 +188,7 @@ Le styliste ne modifie jamais `testfiles/`, pas même pour retirer une marque
 | `loc-loccit` | *Loc. cit.* réactivé par `loccittracker=context` (P-21 avec le titre, T-17) |
 | `cit-complete` | citation complète en note par type (livre, article, chapitre, entrée de dictionnaire, thèse, rapport), sans et avec page citée (T-16, T-30) |
 | `cit-champs` | champs habituels de biblatex (`date`, `editor`, `edition`, plusieurs auteurs), en citation complète (issue #58) |
+| `cit-langue` | sources en anglais dans un document en français, `autolang=other` : mentions du style en français (issue #58) |
 | `loc-notes-chapitres`, `loc-notes-perpage` | numérotation des notes qui repart à 1 par chapitre (`report`) ou par page (`footmisc`) (T-01, T-22, P-06) |
 | `loc-notes-equation` | notes dans un `align` d'`amsmath`, composé deux fois (T-01, T-22) |
 | `loc-notes-numero` | notes de numéro explicite : `\footnotetext[n]`, notes de `tabularx` avec `hyperref` (T-22) |

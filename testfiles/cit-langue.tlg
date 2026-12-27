@@ -1,0 +1,16 @@
+% Attendu écrit à la main : guide 2026, CSL note-french, dev/decisions.md.
+% Seules les mentions [s. l.], [s. n.] et (dir.) sont en cause ici : le guide
+% (p. 3) demande un style dans la langue de rédaction, pas dans celle de la
+% source. « and » et « : » sans espace viennent de autolang=other.
+
+== anglais-sans-lieu | LAL : livre en anglais sans lieu ni éditeur (T-38)
+% T-38 ; guide p. 3
+note 1: <sc>Smith</sc>, John. <i>Book without place</i>. [s.~l.]: [s.~n.]. 2005.
+
+== anglais-directeurs | LAD : livre dirigé en anglais (P-14)
+% P-14 ; guide p. 3
+note 1: <sc>Smith</sc>, John and Ann <sc>Doe</sc>~(dir.). <i>Edited book</i>. London: Cass. 2006.
+
+== anglais-directeurs-opcit | LAD, B, LAD : Op. cit. d'un livre dirigé en anglais (P-14, P-35)
+% P-14, P-35 ; guide p. 3
+note 3: <sc>Smith</sc>, John et Ann <sc>Doe</sc>~(dir.). <i>Edited book</i>. <i>Op.~cit.</i>
