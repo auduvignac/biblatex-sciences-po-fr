@@ -99,6 +99,28 @@
 \DeclareFieldFormat{journaltitle}{\mkbibemph{#1}}
 \DeclareFieldFormat[article]{issuetitle}{#1}
 \DeclareFieldFormat[article]{issuetitlelabel}{#1}
+% « Titre : sous-titre » (P-13), l'ensemble dans le format du titre : italique ou
+% guillemets. Un sous-titre sans titre n'est pas imprimé. \subtitlepunct sert
+% aussi aux pilotes que le style reprend de biblatex.
+\renewcommand*{\subtitlepunct}{\addcolon\space}
+% {<titre>}{<sous-titre>}, sans mise en forme
+\newbibmacro*{scpo:title+subtitle}[2]{%
+  \printfield[titlecase]{#1}%
+  % sans sous-titre, aucun séparateur en attente pour la suite du pilote (P-18)
+  \iffieldundef{#2}
+    {}
+    {\setunit{\subtitlepunct}%
+     \printfield[titlecase]{#2}}}
+\newbibmacro*{scpo:title}{%
+  \iffieldundef{title}
+    {}
+    {\printtext[title]{%
+       \usebibmacro{scpo:title+subtitle}{title}{subtitle}}}}
+\newbibmacro*{scpo:booktitle}{%
+  \iffieldundef{booktitle}
+    {}
+    {\printtext[booktitle]{%
+       \usebibmacro{scpo:title+subtitle}{booktitle}{booksubtitle}}}}
 % « 2e éd. » pour un nombre ; une édition en texte est imprimée telle quelle (T-36)
 \DeclareFieldFormat{edition}{%
   \ifinteger{#1}
@@ -319,8 +341,11 @@
 \newcommand*{\printonlinetitleblock}{%
   % Page web : le point suit les guillemets même après « ! » ou « ? » (guide p. 7)
   \scpo@ifwebpage
-    {\printtext{\mkbibquote{\printfield[websitetitle]{title}}.}}%
-    {\printfield{title}}%
+    {\iffieldundef{title}
+       {}
+       {\printtext{\mkbibquote{\printtext[websitetitle]{%
+          \usebibmacro{scpo:title+subtitle}{title}{subtitle}}}.}}}%
+    {\usebibmacro{scpo:title}}%
   \setunit{\adddot\space}%
 }
 
@@ -458,7 +483,7 @@
   \usebibmacro{begentry}%
   \usebibmacro{scpo:author+editor}%
   \newunit\newblock%
-  \printfield{title}%
+  \usebibmacro{scpo:title}%
   \newunit\newblock%
   \ifnameundef{translator}{}{%
     \printtext{\bibstring{bytranslator}\space}%
@@ -497,13 +522,15 @@
   \usebibmacro{begentry}%
   \printnames{author}%
   \newunit\newblock%
-  \printfield{title}%
+  \usebibmacro{scpo:title}%
   {\renewcommand*{\newunitpunct}{\addspace}\newunit}%
   \bibstring{in}\space%
   \printnames[given-family]{editor}%
   \iffieldundef{editortype}{}{\addspace\mkbibparens{\printfield{editortype}}}%
   \setunit{\addperiod\space}%
-  \printfield{booktitle}%
+  \usebibmacro{scpo:booktitle}%
+  \newunit\newblock%
+  \printfield{edition}%
   \newunit\newblock%
   \printlist{location}%
   \addcolon\space%
@@ -564,7 +591,7 @@
         {\printfield{shortinstitution}}}
     {\printnames{author}}%
   \newunit\newblock%
-  \printfield{title}%
+  \usebibmacro{scpo:title}%
   \setunit{\adddot\space}%
   \printfield{journaltitle}%
   \printarticleissuetitle%
@@ -606,7 +633,7 @@
   \usebibmacro{begentry}%
   \printnames{author}%
   \newunit\newblock%
-  \printfield{title}%
+  \usebibmacro{scpo:title}%
   \iffieldundef{type}
     {}
     {\adddot\space\printfield{type}}%
@@ -639,7 +666,7 @@
     {\ifnameundef{author}{}{\printnames{author}\addcomma\space\printtext{réal.}}}
     {\printnames{director}\addcomma\space\printtext{réal.}}%
   \newunit\newblock%
-  \printfield{title}%
+  \usebibmacro{scpo:title}%
   \iffieldundef{medium}{}{\space[\printfield{medium}]}%
   \setunit{\adddot\space}%
   \iflistundef{publisher}{}{\printlist{publisher}\setunit{\addcomma\space}}%
@@ -676,7 +703,7 @@
        {\printfield{shortinstitution}}}%
     {\printnames{author}}%
   \setunit{\adddot\space}%
-  \printfield{title}%
+  \usebibmacro{scpo:title}%
   \setunit{\adddot\space}%
   \iffieldundef{type}
     {\iffieldundef{number}
@@ -684,6 +711,8 @@
        {\printtext{\bibstring{report}\addspace\bibstring{number}\addnbspace\printfield{number}}}}%
     {\printfield{type}%
      \iffieldundef{number}{}{\addspace\bibstring{number}\addnbspace\printfield{number}}}%
+  \setunit{\adddot\space}%
+  \printfield{edition}%
   \setunit{\adddot\space}%
   \iffieldundef{organization}
     {%
