@@ -57,3 +57,18 @@
   bytranslator = {Traduit par},
   url = {URL},
 }
+
+% \scpo@bibstring{<commande>}{<cle>} : libelle propre au style (report,
+% director, sinelocation, sinenomine), dans la langue du document si celle de
+% l'entree (langid, avec autolang) ne le definit pas : le guide (p. 3) demande
+% la langue de redaction, pas celle de la source. Les libelles de cette langue
+% sont charges directement : \textmainlang ne le fait pas avec polyglossia.
+\providerobustcmd*{\scpo@bibstring}[2]{%
+  \ifbibstring{#2}
+    {#1{#2}}
+    {\begingroup
+     \ifundef{\blx@main@language}
+       {}
+       {\csuse{abx@strings@\blx@main@language}}%
+     #1{#2}%
+     \endgroup}}

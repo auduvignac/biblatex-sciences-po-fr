@@ -77,8 +77,9 @@
     \ifboolexpr{
       test {\iffieldundef{editortype}}
       or test {\iffieldequalstr{editortype}{editor}}
+      or test {\iffieldequalstr{editortype}{director}}
     }
-      {\bibstring{director}}
+      {\scpo@bibstring{\bibstring}{director}}
       {\iffieldbibstring{editortype}
          {\bibstring{\thefield{editortype}}}
          {\printfield{editortype}}}}}
@@ -184,8 +185,11 @@
 \DeclareFieldFormat[online]{number}{#1}
 \DeclareFieldFormat[online]{pages}{#1}
 \DeclareFieldFormat[incollection]{editortype}{%
-  \ifbibstring{#1}
-    {\bibstring{#1}}
+  \ifboolexpr{
+    test {\ifbibstring{#1}}
+    or test {\ifstrequal{#1}{director}}
+  }
+    {\scpo@bibstring{\bibstring}{#1}}
     {#1}}
 \DeclareFieldFormat[incollection]{url}{\url{#1}}
 \DeclareFieldFormat[article]{url}{\url{#1}}
@@ -480,11 +484,11 @@
 % Livre ou chapitre : « Lieu : Éditeur », sinon « [s. l.] » et « [s. n.] » (T-38)
 \newbibmacro*{scpo:location+publisher}{%
   \iflistundef{location}
-    {\printtext[brackets]{\biblcstring{sinelocation}}}
+    {\printtext[brackets]{\scpo@bibstring{\biblcstring}{sinelocation}}}
     {\printlist{location}}%
   \setunit{\addcolon\space}%
   \iflistundef{publisher}
-    {\printtext[brackets]{\biblcstring{sinenomine}}}
+    {\printtext[brackets]{\scpo@bibstring{\biblcstring}{sinenomine}}}
     {\printlist{publisher}}}
 
 % --- DRIVER POUR LIVRE (@book) ---
@@ -714,7 +718,7 @@
   \iffieldundef{type}
     {\iffieldundef{number}
        {}%
-       {\printtext{\bibstring{report}\addspace\bibstring{number}\addnbspace\printfield{number}}}}%
+       {\printtext{\scpo@bibstring{\bibstring}{report}\addspace\bibstring{number}\addnbspace\printfield{number}}}}%
     {\printfield{type}%
      \iffieldundef{number}{}{\addspace\bibstring{number}\addnbspace\printfield{number}}}%
   \setunit{\adddot\space}%
