@@ -62,16 +62,20 @@
 }
 
 % \scpo@bibstring{<commande>}{<cle>} : libelle propre au style (report,
-% director, sinelocation, sinenomine), dans la langue du document si celle de
-% l'entree (langid, avec autolang) ne le definit pas : le guide (p. 3) demande
-% la langue de redaction, pas celle de la source. Les libelles de cette langue
-% sont charges directement : \textmainlang ne le fait pas avec polyglossia.
+% director, sinelocation, sinenomine) dans la langue en cours ; sinon dans la
+% langue principale (passage en anglais d'un document en francais) ; sinon le
+% texte simple, sans avertissement (document redige dans une autre langue).
+\csdef{scpo@plain@sinelocation}{s.\addnbspace l.}
+\csdef{scpo@plain@sinenomine}{s.\addnbspace n.}
 \providerobustcmd*{\scpo@bibstring}[2]{%
+  \begingroup
+  \ifboolexpr{
+    test {\ifbibstring{#2}}
+    or test {\ifundef{\blx@main@language}}
+  }
+    {}
+    {\csuse{abx@strings@\blx@main@language}}%
   \ifbibstring{#2}
     {#1{#2}}
-    {\begingroup
-     \ifundef{\blx@main@language}
-       {}
-       {\csuse{abx@strings@\blx@main@language}}%
-     #1{#2}%
-     \endgroup}}
+    {\ifcsdef{scpo@plain@#2}{\csuse{scpo@plain@#2}}{#2}}%
+  \endgroup}
