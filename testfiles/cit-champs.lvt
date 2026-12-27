@@ -1,0 +1,64 @@
+% Champs habituels de biblatex (export Zotero) : aucune information perdue
+% (issue #58, dev/decisions.md, P-14 à P-17). Citation complète en note.
+\documentclass{article}
+\input{scpo-test}
+\begin{document}
+
+\CAS{web-date}{WD : page web avec date complète : l'année seule, titre entre guillemets}
+x\VERIFIER\footcite{WD}
+
+\CAS{web-pubdate}{WP : pubdate complète et entrysubtype=website : l'année seule}
+x\VERIFIER\footcite{WP}
+
+\CAS{web-date-pubdate}{WB : date et pubdate : pubdate l'emporte}
+x\VERIFIER\footcite{WB}
+
+\CAS{web-sans-date}{WS : page web sans date}
+x\VERIFIER\footcite{WS}
+
+\CAS{video-date}{VD : vidéo avec date : titre en italique}
+x\VERIFIER\footcite{VD}
+
+\CAS{presse-date}{PRD : article de presse, date complète}
+x\VERIFIER\footcite{PRD}
+
+\CAS{presse-premier-jour}{PRJ : article de presse du premier du mois : « 1 septembre » (T-32)}
+x\VERIFIER\footcite{PRJ}
+
+\CAS{article-mois}{ARM : article avec mois et année}
+x\VERIFIER\footcite{ARM}
+
+\CAS{article-monthtext}{ART2 : monthtext l'emporte sur date}
+x\VERIFIER\footcite{ART2}
+
+\CAS{livre-directeurs}{DI2 : livre dirigé, sans auteur (P-14)}
+x\VERIFIER\footcite{DI2}
+
+\CAS{livre-directeur}{DI1 : un seul directeur (P-14)}
+x\VERIFIER\footcite{DI1}
+
+\CAS{livre-auteur-directeur}{DIA : auteur et directeur : l'auteur en tête (P-14)}
+x\VERIFIER\footcite{DIA}
+
+\CAS{opcit-directeurs}{DI2, B, DI2 : Op. cit. d'un livre dirigé (P-14, P-35)}
+x\footcite{DI2} y\footcite{B} z\VERIFIER\footcite{DI2}
+
+\CAS{auteurs-deux}{AU2 : deux auteurs, seul le premier est inversé (P-16)}
+x\VERIFIER\footcite{AU2}
+
+\CAS{auteurs-trois}{AU3 : trois auteurs, tous imprimés (P-15, P-16)}
+x\VERIFIER\footcite{AU3}
+
+\CAS{auteurs-quatre}{AU4 : quatre auteurs, trois noms puis et al. (P-15, P-16)}
+x\VERIFIER\footcite{AU4}
+
+\CAS{edition-nombre}{ED2 : edition = {2}}
+x\VERIFIER\footcite{ED2}
+
+\CAS{edition-texte}{EDT : édition en texte, telle quelle}
+x\VERIFIER\footcite{EDT}
+
+\CAS{collection-directeurs}{COL : ouvrage collectif exporté par Zotero en @collection : comme un livre (P-14, P-25)}
+x\VERIFIER\footcite{COL}
+
+\end{document}

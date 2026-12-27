@@ -7,7 +7,7 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
 ## Comment lire ce document
 
 - Un **écart connu** est un cas de test dont le rendu attendu (écrit d'après `dev/decisions.md`, le guide 2026 ou la CSL) diffère du rendu produit par le style aujourd'hui. Il est marqué `\ECART{…}` dans le test, avec **tous** les points de `decisions.md` nécessaires pour qu'il passe (par exemple `\ECART{T-05, T-07}`). Le résumé de la CI compte les écarts par point : un même cas y figure sous chacun de ses points. Le `.tlg` enregistre aussi le rendu fautif de chaque écart (lignes `actuel:`, la colonne « Obtenu » de ce document) : si ce rendu change sans devenir conforme, le test échoue (« écart modifié »), même dans le job `non-regression`.
-- Les **cas** (`seq03`, `seq10`…) renvoient au tableau des séquences de `dev/cartographie/04-locutions-latines.md` § 8. Ils sont rangés dans `testfiles/loc-ibid.lvt`, `loc-opcit.lvt`, `loc-contextes.lvt`, `loc-notes-chapitres.lvt`, `loc-notes-perpage.lvt`, `loc-notes-equation.lvt`, `loc-notes-numero.lvt` (`\footnotetext[n]`, `tabularx`), `cit-complete.lvt` (citation complète, avec et sans page, par type) et `loc-loccit.lvt` (chargé avec `loccittracker=context`) ; les options du style ont leurs fichiers : `loc-option-loccit.lvt` (`loccit=true`), `loc-option-idem.lvt` (`idem=true`), `loc-option-ibidpage-true.lvt`, `loc-option-ibidpage-false.lvt`, `loc-option-citepages-separate.lvt` et `loc-option-ibidtracker-context.lvt`. Les cas ajoutés depuis portent un nom descriptif (`opcit-article`, `loccit-livre`…).
+- Les **cas** (`seq03`, `seq10`…) renvoient au tableau des séquences de `dev/cartographie/04-locutions-latines.md` § 8. Ils sont rangés dans `testfiles/loc-ibid.lvt`, `loc-opcit.lvt`, `loc-contextes.lvt`, `loc-notes-chapitres.lvt`, `loc-notes-perpage.lvt`, `loc-notes-equation.lvt`, `loc-notes-numero.lvt` (`\footnotetext[n]`, `tabularx`), `cit-champs.lvt` (champs habituels : `date`, `editor`, `edition`), `cit-complete.lvt` (citation complète, avec et sans page, par type) et `loc-loccit.lvt` (chargé avec `loccittracker=context`) ; les options du style ont leurs fichiers : `loc-option-loccit.lvt` (`loccit=true`), `loc-option-idem.lvt` (`idem=true`), `loc-option-ibidpage-true.lvt`, `loc-option-ibidpage-false.lvt`, `loc-option-citepages-separate.lvt` et `loc-option-ibidtracker-context.lvt`. Les cas ajoutés depuis portent un nom descriptif (`opcit-article`, `loccit-livre`…).
 - Un cas **hors périmètre** (`\HORSPERIMETRE{T-xx}`) décrit un usage que `decisions.md` exclut (point T-xx) : son rendu n'est pas comparé ni compté, mais toute erreur TeX le fait échouer (le document doit compiler).
 - **Œuvres de test** (`testfiles/support/fixtures.bib`), décrites dans la forme de la bibliographie, qui est aussi celle de la citation complète en note (T-16) :
 
@@ -50,6 +50,7 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
   | RELS | BERNARD, Anne. « Une partie liée à un ensemble » (`@inbook`, 2018, `related = {ENS}`) |
   | THF | MOREAU, Lise. *Une thèse en feuillets* (2021, `pagetotal = {312~f.}`) |
   | LNP, LCF, LCO | BERNARD, Anne. *Livre sans pagination* (`non paginé`) ; *Livre à cahier final* (`204 [viii]`) ; *Livre en colonnes* (`env. 100`, `bookpagination = {column}`) |
+  | WD à VD, PRD à ART2, DI1, DI2, DIA, AU2 à AU4, ED2, EDT, COL | champs habituels de biblatex (`cit-champs`, issue #58) : pages web, presse, livres dirigés, plusieurs auteurs, éditions |
   | N | DURAND, Paul. *Réponse*, dont le champ `note` contient `\cite[12]{B}` (hors périmètre, T-23) |
 
 - **Notation** : « A, B, A » veut dire trois notes successives citant A, puis B, puis A. La note examinée est la dernière. « A[45] » cite A avec la page 45. Les noms en majuscules (DUPONT) sont en petites capitales dans le PDF.
@@ -129,13 +130,13 @@ Forme de la citation complète, sans et avec page citée ; la page citée elle-m
 
 | Cas | Attendu | Obtenu |
 |---|---|---|
-| article-page | … *Revue test*. 2015, vol. 3 nº 1. p. 3. | … *Revue test*, 2015, vol. 3, nº 1. p. 3. |
-| article-url-page | … *Revue test*. 2016, vol. 4 nº 2. p. 12. URL : … | … *Revue test*, 2016, vol. 4, nº 2. p. 12. URL : … |
+| article-page | … *Revue test*. 2015, vol. 3 nº 1. p. 3. | … *Revue test*. 2015, vol. 3, nº 1. p. 3. |
+| article-url-page | … *Revue test*. 2016, vol. 4 nº 2. p. 12. URL : … | … *Revue test*. 2016, vol. 4, nº 2. p. 12. URL : … |
 | chapitre-page | … in Jean LECA (dir.). … 2010, p. 15. | … in Jean LECA. … 2010, p. 15. |
 | chapitre-sans-annee-page | … in Jean LECA (dir.). *Un livre collectif*. Paris : Seuil. p. 45. | … in Jean LECA. … Seuil. p. 45. |
 | dictionnaire-page | … « Démocratie » in Jean LECA (dir.). … 2011, p. 25. | … *Démocratie* in Jean LECA. … 2011, p. 25. |
 | dictionnaire-sans-auteur-page | « Collection » in *Encyclopédie des arts*. … | *Collection* in. *Encyclopédie des arts*. … |
-| article-complet | MARTIN, Claire. « Un article ». *Revue test*. 2015, vol. 3 nº 1. p. 1‑5. | … *Revue test*, 2015, vol. 3, nº 1, pp. 1-5. |
+| article-complet | MARTIN, Claire. « Un article ». *Revue test*. 2015, vol. 3 nº 1. p. 1‑5. | … *Revue test*. 2015, vol. 3, nº 1, pp. 1-5. |
 | chapitre-complet | MARTIN, Claire. « La démocratie en question » in Jean LECA (dir.). *Un livre collectif*. Paris : Seuil. 2010, p. 10‑20. | … in Jean LECA. … 2010. p. 10-20. |
 | dictionnaire-complet | DURAND, Paul. « Démocratie » in Jean LECA (dir.). *Encyclopédie politique*. Paris : Seuil. 2011, p. 24‑26. | … *Démocratie* in Jean LECA. … 2011. p. p. 24-26. |
 

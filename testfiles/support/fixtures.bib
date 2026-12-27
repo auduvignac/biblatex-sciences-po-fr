@@ -491,3 +491,153 @@
   pagetotal = {env. 100},
   bookpagination = {column},
 }
+
+% Champs habituels de biblatex, comme dans un export Zotero (issue #58)
+@online{WD,
+  author = {Blog, Jean},
+  title = {Une page web simple},
+  url = {https://example.org/wd},
+  urldate = {2023-05-04},
+  date = {2018-05-06},
+}
+
+@online{WP,
+  author = {Blog, Jean},
+  title = {Une page avec pubdate},
+  url = {https://example.org/wp},
+  urldate = {2023-05-04},
+  entrysubtype = {website},
+  pubdate = {2019-10-12},
+}
+
+@online{WB,
+  author = {Blog, Jean},
+  title = {Une page aux deux dates},
+  url = {https://example.org/wb},
+  urldate = {2023-05-04},
+  date = {2018-05-06},
+  pubdate = {2020-02-03},
+}
+
+@online{WS,
+  author = {Blog, Jean},
+  title = {Une page sans date},
+  url = {https://example.org/ws},
+  urldate = {2023-05-04},
+}
+
+@online{VD,
+  author = {Blog, Jean},
+  title = {Une vidéo},
+  url = {https://example.org/vd},
+  urldate = {2023-05-04},
+  entrysubtype = {video},
+  date = {2016},
+}
+
+@article{PRD,
+  author = {Lemoine, Anne},
+  title = {Un article de presse},
+  journaltitle = {Journal test},
+  date = {2014-09-16},
+  url = {https://example.org/prd},
+  urldate = {2023-05-04},
+}
+
+@article{PRJ,
+  author = {Lemoine, Anne},
+  title = {Un article du premier},
+  journaltitle = {Journal test},
+  date = {2015-09-01},
+}
+
+@article{ARM,
+  author = {Lemoine, Anne},
+  title = {Un article mensuel},
+  journaltitle = {Revue test},
+  date = {2016-09},
+}
+
+@article{ART2,
+  author = {Lemoine, Anne},
+  title = {Un article saisonnier},
+  journaltitle = {Revue test},
+  monthtext = {print.-été 1993},
+  date = {1993-04},
+}
+
+@book{DI2,
+  editor = {Dupuis, Marc and Noir, Zoé},
+  title = {Ouvrage à plusieurs},
+  location = {Paris},
+  publisher = {Seuil},
+  date = {2007},
+}
+
+@book{DI1,
+  editor = {Dupuis, Marc},
+  title = {Ouvrage dirigé},
+  location = {Paris},
+  publisher = {Seuil},
+  date = {2008},
+}
+
+@book{DIA,
+  author = {Dupuis, Marc},
+  editor = {Noir, Zoé},
+  title = {Œuvres choisies},
+  location = {Paris},
+  publisher = {Seuil},
+  date = {2009},
+}
+
+@book{AU2,
+  author = {Durand, Paul and Martin, Claire},
+  title = {Livre à deux},
+  location = {Paris},
+  publisher = {Seuil},
+  date = {2009},
+}
+
+@book{AU3,
+  author = {Durand, Paul and Martin, Claire and Petit, Luc},
+  title = {Livre à trois},
+  location = {Paris},
+  publisher = {Seuil},
+  date = {2010},
+}
+
+@book{AU4,
+  author = {Durand, Paul and Martin, Claire and Petit, Luc and Roy, Eve},
+  title = {Livre à quatre},
+  location = {Paris},
+  publisher = {Seuil},
+  date = {2011},
+}
+
+@book{ED2,
+  author = {Bernard, Anne},
+  edition = {2},
+  title = {Livre réédité},
+  location = {Paris},
+  publisher = {Seuil},
+  date = {2012},
+}
+
+@book{EDT,
+  author = {Bernard, Anne},
+  edition = {Édition augmentée},
+  title = {Livre augmenté},
+  location = {Paris},
+  publisher = {Seuil},
+  date = {2014},
+}
+
+@collection{COL,
+  editor = {Dupuis, Marc and Noir, Zoé},
+  title = {Recueil à plusieurs},
+  location = {Paris},
+  publisher = {Seuil},
+  date = {2015},
+  pagetotal = {300},
+}
