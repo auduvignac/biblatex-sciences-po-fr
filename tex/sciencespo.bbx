@@ -4,6 +4,41 @@
 \RequireBibliographyStyle{authoryear}
 \input{sciencespo-common.def}
 
+% --- LANGUE D'UNE RÉFÉRENCE : CELLE DU DOCUMENT (T-39) ---
+% Mentions, dates, guillemets et ponctuation restent dans la langue du document ;
+% la langue de la source (langid) ne sert qu'à couper les mots. Toute valeur
+% d'autolang autre que none devient donc hyphen, qui emploie l'environnement
+% hyphenrules de babel ou de polyglossia. À la fin du préambule : après les
+% options de l'utilisateur, avant que biblatex ne prépare les langues.
+\AtEndPreamble{%
+  \ifdef{\blx@thelangenv}
+    {\ExecuteBibliographyOptions{autolang=hyphen}%
+     \def\blx@thelangenv{scpohyphenrules}}
+    {}}
+% hyphenrules, sans erreur si la langue n'a pas de motifs de césure, et en
+% gardant les caractères actifs du document (ponctuation de babel-french avec
+% pdfTeX), que babel désactive.
+\newcommand*{\scpo@ifhyphenrules}[1]{%
+  \ifcsdef{xpg@loaded}% polyglossia : langues chargées par le document
+    {\begingroup
+     \edef\scpo@field{\endgroup\noexpand\in@{,#1,}%
+       {,\csuse{xpg@loaded},\csuse{xpg@bloaded},}}%
+     \scpo@field
+     \ifin@
+       \expandafter\@firstoftwo
+     \else
+       \expandafter\@secondoftwo
+     \fi}
+    {\ifcsdef{l@#1}}}
+\newenvironment{scpohyphenrules}[1]
+  {\scpo@ifhyphenrules{#1}
+     {\hyphenrules{#1}%
+      \ifcsundef{languageshorthands}
+        {}
+        {\languageshorthands{\languagename}}}
+     {}}
+  {}
+
 % Sorting: keep name/year/title order but fall back to institutional fields
 % before title for entries without personal authors (e.g. many @online entries).
 \DeclareSortingTemplate{nyt}{%
@@ -59,31 +94,20 @@
 \DeclareNameAlias{editor}{labelname}
 \DeclareNameAlias{director}{labelname}
 
-% Petites capitales (P-16) des sources en langue étrangère : french.lbx les règle
-% dans \mkbibnamefamily, que babel perd en passant à la langue de l'entrée
-% (langid, avec autolang). Le style retient la commande en vigueur dans la langue
-% du document, réglages de l'utilisateur compris, et la rétablit dans les autres
-% langues. Rien ne change dans la langue du document, ni pour le nom que
-% \textcite imprime dans la phrase, sans petites capitales (T-12).
-\newcommand*{\scpo@ifmainlanguage}{%
+% Petites capitales dans toutes les langues (P-16). french.lbx les règle lui-même
+% et rétablit cette commande si l'utilisateur les refuse
+% (\DefineBibliographyExtras{french}{\restorecommand\mkbibnamefamily}) : en
+% français, elle laisse donc le nom tel quel. Une redéfinition par l'utilisateur
+% l'emporte. Le nom que \textcite imprime dans la phrase n'en prend pas (T-12).
+\def\do#1{\csdef{scpo@french@#1}{}}
+\docsvlist{french,francais,frenchb,acadian,canadien}
+\renewrobustcmd*{\mkbibnamefamily}[1]{%
   \ifboolexpr{
-    test {\ifundef{\blx@main@language}}
-    or test {\ifdefstrequal{\blx@languagename}{\blx@main@language}}
-  }}
-\newcommand*{\scpo@savenamefamily}{%
-  \scpo@ifmainlanguage
-    {\global\let\scpo@mkbibnamefamily\mkbibnamefamily}
-    {}}
-\AtBeginDocument{\global\let\scpo@mkbibnamefamily\mkbibnamefamily}
-\AtEveryCitekey{\scpo@savenamefamily}
-\AtEveryBibitem{\scpo@savenamefamily}
-\DeclareNameWrapperFormat{default}{%
-  \ifboolexpr{ test {\scpo@ifmainlanguage} or togl {scpo@textcite} }
-    {}
-    {\let\mkbibnamefamily\scpo@mkbibnamefamily}%
-  #1}
-% author, editor et translator en dépendent (authoryear.bbx)
-\DeclareNameWrapperAlias{sortname}{default}
+    togl {scpo@textcite}
+    or test {\ifcsdef{scpo@french@\languagename}}
+  }
+    {#1}
+    {\textsc{\textnohyphenation{#1}}}}
 
 % "et al." en fin de liste (déclenché quand des auteurs supplémentaires existent)
 \renewbibmacro*{name:andothers}{%
