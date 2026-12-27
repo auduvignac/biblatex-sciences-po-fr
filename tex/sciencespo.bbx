@@ -477,6 +477,16 @@
     {\printfield{pages}}
     {\printfield{pagetotal}}}
 
+% Livre ou chapitre : « Lieu : Éditeur », sinon « [s. l.] » et « [s. n.] » (T-38)
+\newbibmacro*{scpo:location+publisher}{%
+  \iflistundef{location}
+    {\printtext[brackets]{\biblcstring{sinelocation}}}
+    {\printlist{location}}%
+  \setunit{\addcolon\space}%
+  \iflistundef{publisher}
+    {\printtext[brackets]{\biblcstring{sinenomine}}}
+    {\printlist{publisher}}}
+
 % --- DRIVER POUR LIVRE (@book) ---
 \DeclareBibliographyDriver{book}{%
   \usebibmacro{bibindex}%
@@ -493,9 +503,7 @@
   \newunit\newblock%
   \printfield{edition}%
   \newunit\newblock%
-  \printlist{location}%
-  \addcolon\space%
-  \printlist{publisher}%
+  \usebibmacro{scpo:location+publisher}%
   \iffieldundef{origyear}
     {\adddot\space\printfield{year}}%
     {\adddot\space\printtext{\mkbibbrackets{\printfield{origyear}}}\space\printfield{year}}%
@@ -532,9 +540,7 @@
   \newunit\newblock%
   \printfield{edition}%
   \newunit\newblock%
-  \printlist{location}%
-  \addcolon\space%
-  \printlist{publisher}%
+  \usebibmacro{scpo:location+publisher}%
   \adddot\space%
   \printfield{year}%
   % « 2010, p. 45 », mais « Seuil. p. 45 » sans année (P-18)

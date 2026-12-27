@@ -44,12 +44,16 @@
 % Libelles francais pour les sorties par defaut.
 \NewBibliographyString{report}
 \NewBibliographyString{director}
+\NewBibliographyString{sinelocation}
+\NewBibliographyString{sinenomine}
 \DefineBibliographyStrings{french}{%
   ibidem = {Ibid\adddot},
   opcit  = {Op\adddot\addnbspace cit\adddot},% espace insecable (T-13)
   loccit = {Loc\adddotspace cit\adddot},
   report = {Rapport},
   director = {dir\adddot},
+  sinelocation = {s\adddot\addnbspace l\adddot},% sans lieu (T-38)
+  sinenomine = {s\adddot\addnbspace n\adddot},% sans editeur (T-38)
   bytranslator = {Traduit par},
   url = {URL},
 }
