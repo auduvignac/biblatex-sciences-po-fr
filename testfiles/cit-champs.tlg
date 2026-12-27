@@ -75,3 +75,7 @@ note 1: <sc>Bernard</sc>, Anne. <i>Livre augmenté</i>. Édition augmentée. Par
 == collection-directeurs | COL : ouvrage collectif exporté par Zotero en @collection : comme un livre (P-14, P-25)
 % P-25 : forme la plus proche, celle du livre dirigé
 note 1: <sc>Dupuis</sc>, Marc et Zoé <sc>Noir</sc>~(dir.). <i>Recueil à plusieurs</i>. Paris~: Seuil. 2015. 300~p.
+
+== edition-premiere | ED1 : première édition : « 1re éd. », « re » en exposant (T-36)
+% T-36 : forme française, contre l'ordinal « 1ère » de la CSL (l. 20)
+note 1: <sc>Bernard</sc>, Anne. <i>Livre original</i>. 1<sup>re</sup>~éd. Paris~: Seuil. 2013.

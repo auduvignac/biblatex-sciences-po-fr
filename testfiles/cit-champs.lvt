@@ -61,4 +61,7 @@ x\VERIFIER\footcite{EDT}
 \CAS{collection-directeurs}{COL : ouvrage collectif exporté par Zotero en @collection : comme un livre (P-14, P-25)}
 x\VERIFIER\footcite{COL}
 
+\CAS{edition-premiere}{ED1 : première édition : « 1re éd. », « re » en exposant (T-36)}
+x\VERIFIER\footcite{ED1}
+
 \end{document}
