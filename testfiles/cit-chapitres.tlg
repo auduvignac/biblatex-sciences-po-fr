@@ -103,3 +103,55 @@ note 1: <sc>Martin</sc>, Claire. «~Partie annotée~» in <i>Livre entier</i>. P
 == livre-repris-opcit | PLL, B, PLL[45] : Op. cit. d'un livre repris
 % P-35, T-14
 note 3: <sc>Martin</sc>, Claire. «~Livre repris~». <i>Op.~cit.</i> p.~45.
+
+== partie-traducteur | PTR : traducteur après le titre du livre
+% Guide p. 3 : « Traduit par Olivier MANNONI. Paris : Payot. » ; T-40
+note 1: <sc>Martin</sc>, Claire. «~Partie traduite~» in <i>Livre entier</i>. Traduit par Isabelle <sc>Kalinowski</sc>. Paris~: Seuil. 2012, p.~7.
+
+== chapitre-traducteurs | PTC : directeur et deux traducteurs
+% Guide p. 3 ; T-40
+note 1: <sc>Martin</sc>, Claire. «~Chapitre traduit~» in Jean <sc>Leca</sc> (dir.). <i>Livre collectif</i>. Traduit par Isabelle <sc>Kalinowski</sc> et Zoé <sc>Noir</sc>. Paris~: Seuil. 2012, p.~7.
+
+== communication-organisation | COG : organisation à la place de l'éditeur absent
+% T-44
+note 1: <sc>Martin</sc>, Claire. «~Communication sans éditeur~» in <i>Actes du colloque</i>. Grenoble~: AFSP. 2015, p.~7.
+
+== partie-chapitre | PCH : numéro de chapitre, sans pages
+% T-44, T-20
+note 1: <sc>Martin</sc>, Claire. «~Partie numérotée~» in <i>Livre entier</i>. Paris~: Seuil. 2012, chap.~3.
+
+== partie-chapitre-pages | PCP : numéro de chapitre et pages
+% T-44, T-20
+note 1: <sc>Martin</sc>, Claire. «~Partie numérotée et paginée~» in <i>Livre entier</i>. Paris~: Seuil. 2012, chap.~3, p.~7.
+
+== partie-chapitre-page-citee | PCP[45] : la page citée remplace les pages, pas le chapitre
+% T-44, T-16
+note 1: <sc>Martin</sc>, Claire. «~Partie numérotée et paginée~» in <i>Livre entier</i>. Paris~: Seuil. 2012, chap.~3, p.\,45.
+
+== partie-demi-tome | PPT : partie d'un tome
+% T-44
+note 1: <sc>Martin</sc>, Claire. «~Partie d’un demi-tome~» in <i>Livre entier</i>. Paris~: Seuil. 2014, vol.~2.1, p.~7.
+
+== communication-arxiv | ARX : identifiant arXiv imprimé comme URL
+% T-44, T-43
+note 1: <sc>Martin</sc>, Claire. «~Prépublication~» in <i>Actes du colloque</i>. Paris~: Seuil. 2012. URL~: <tt>https://arxiv.org/abs/1706.03762</tt>.
+
+== communication-arxiv-doi | ARY : arXiv et DOI : DOI seul, comme URL
+% T-44, T-43
+note 1: <sc>Martin</sc>, Claire. «~Prépublication avec DOI~» in <i>Actes du colloque</i>. Paris~: Seuil. 2012. URL~: <tt>https://doi.org/10.1000/ary</tt>.
+
+== partie-sans-livre | PSL : même auteur, sans titre de livre : pas de « in » orphelin
+% P-18
+note 1: <sc>Martin</sc>, Claire. «~Partie sans livre~». Paris~: Seuil. 2012.
+
+== partie-colonnes | PCL : pagination en colonnes
+% T-30
+note 1: <sc>Martin</sc>, Claire. «~Partie en colonnes~» in <i>Livre entier</i>. Paris~: Seuil. 2012, col.~120.
+
+== partie-non-paginee | PNN : pages en texte libre, sans « p. »
+% T-30, T-20
+note 1: <sc>Martin</sc>, Claire. «~Partie non paginée~» in <i>Livre entier</i>. Paris~: Seuil. 2012, non paginé.
+
+== partie-annees | PDA : plage d'années
+% T-44, T-34
+note 1: <sc>Martin</sc>, Claire. «~Partie d’une série d’années~» in <i>Livre entier</i>. Paris~: Seuil. 2014-2016, 3~vol., p.~7.

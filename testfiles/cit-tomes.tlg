@@ -35,3 +35,11 @@ note 1: <sc>Dupuis</sc>, Marc. <i>Livre à l’année littérale</i>. Paris~: Se
 == tome-annee-crochets | TLC : année saisie « [s. d.] »
 % T-42
 note 1: <sc>Dupuis</sc>, Marc. <i>Livre à l’année entre crochets</i>. Paris~: Seuil. [s. d.], vol.~2.
+
+== tome-partie | TPT : partie d'un tome
+% T-44
+note 1: <sc>Dupuis</sc>, Marc. <i>Demi-tome</i>. Paris~: Seuil. 2014, vol.~2.1. 300~p.
+
+== livre-annees | TDA : plage d'années
+% T-44, T-34
+note 1: <sc>Dupuis</sc>, Marc. <i>Livre sur plusieurs années</i>. Paris~: Seuil. 2014-2016, 3~vol.

@@ -30,4 +30,10 @@ x\VERIFIER\footcite{TLI}
 \CAS{tome-annee-crochets}{TLC : année saisie « [s. d.] »}
 x\VERIFIER\footcite{TLC}
 
+\CAS{tome-partie}{TPT : partie d'un tome}
+x\VERIFIER\footcite{TPT}
+
+\CAS{livre-annees}{TDA : plage d'années}
+x\VERIFIER\footcite{TDA}
+
 \end{document}

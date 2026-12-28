@@ -81,4 +81,43 @@ x\VERIFIER\footcite{PNO}
 \CAS{livre-repris-opcit}{PLL, B, PLL[45] : Op. cit. d'un livre repris}
 x\footcite{PLL} x\footcite{B} x\VERIFIER\footcite[45]{PLL}
 
+\CAS{partie-traducteur}{PTR : traducteur après le titre du livre}
+x\VERIFIER\footcite{PTR}
+
+\CAS{chapitre-traducteurs}{PTC : directeur et deux traducteurs}
+x\VERIFIER\footcite{PTC}
+
+\CAS{communication-organisation}{COG : organisation à la place de l'éditeur absent}
+x\VERIFIER\footcite{COG}
+
+\CAS{partie-chapitre}{PCH : numéro de chapitre, sans pages}
+x\VERIFIER\footcite{PCH}
+
+\CAS{partie-chapitre-pages}{PCP : numéro de chapitre et pages}
+x\VERIFIER\footcite{PCP}
+
+\CAS{partie-chapitre-page-citee}{PCP[45] : la page citée remplace les pages, pas le chapitre}
+x\VERIFIER\footcite[45]{PCP}
+
+\CAS{partie-demi-tome}{PPT : partie d'un tome}
+x\VERIFIER\footcite{PPT}
+
+\CAS{communication-arxiv}{ARX : identifiant arXiv imprimé comme URL}
+x\VERIFIER\footcite{ARX}
+
+\CAS{communication-arxiv-doi}{ARY : arXiv et DOI : DOI seul, comme URL}
+x\VERIFIER\footcite{ARY}
+
+\CAS{partie-sans-livre}{PSL : même auteur, sans titre de livre : pas de « in » orphelin}
+x\VERIFIER\footcite{PSL}
+
+\CAS{partie-colonnes}{PCL : pagination en colonnes}
+x\VERIFIER\footcite{PCL}
+
+\CAS{partie-non-paginee}{PNN : pages en texte libre, sans « p. »}
+x\VERIFIER\footcite{PNN}
+
+\CAS{partie-annees}{PDA : plage d'années}
+x\VERIFIER\footcite{PDA}
+
 \end{document}

@@ -52,8 +52,8 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
   | LNP, LCF, LCO | BERNARD, Anne. *Livre sans pagination* (`non paginé`) ; *Livre à cahier final* (`204 [viii]`) ; *Livre en colonnes* (`env. 100`, `bookpagination = {column}`) |
   | WD à VD, PRD à ART2, DI1, DI2, DIA, AU2 à AU4, ED1, ED2, EDT, COL, STB à STW, SL à SLC, STP, OJP, WPL, LAL à LAM, LFR, LDI, LTL à LTF, LTQ, LENL, MVI à MMJ, exemples russes et italiens du mainteneur | champs habituels de biblatex (`cit-champs`, `cit-langue` et variantes, issues #58 et #61) : pages web, presse, livres dirigés, plusieurs auteurs, éditions, sous-titres, sans lieu ou sans éditeur |
   | RVN à RDO, RBI à RHV, RLI | MARTIN, Claire. Articles avec ou sans volume, numéro, date et pages (`cit-articles`, T-41, issue #66) ; RLI est un `@online` avec `journaltitle` |
-  | TOM à TOE, TOC, TLI, TLC ; DOU, DOS, DOR, DOP, DOA, DAC, DPX, DRV, TCD, TCS, TCU, ENV | DUPUIS, Marc. Livres en plusieurs tomes (`cit-tomes`, T-42) ; livres et article avec DOI (`cit-doi`, `cit-doi-option`, `cit-doi-false`, T-43), issue #62 |
-  | CPD à CPX, CPE, PLD à PLR, PLE, PLL, PNO, COM, COE, COV | MARTIN, Claire. Chapitres, parties de livre et communication (`cit-chapitres`, issue #68) |
+  | TOM à TOE, TOC, TLI, TLC, TPT, TDA ; DOU, DOS, DOR, DOP, DOA, DAC, DPX, DRV, TCD, TCS, TCU, ENV | DUPUIS, Marc. Livres en plusieurs tomes (`cit-tomes`, T-42) ; livres et article avec DOI (`cit-doi`, `cit-doi-option`, `cit-doi-false`, T-43), issue #62 |
+  | CPD à CPX, CPE, PLD à PLR, PLE, PLL, PNO, PTR, PTC, PCH, PCP, PPT, PSL, PCL, PNN, PDA, COM, COE, COV, COG, ARX, ARY | MARTIN, Claire. Chapitres, parties de livre et communication (`cit-chapitres`, issue #68) |
   | N | DURAND, Paul. *Réponse*, dont le champ `note` contient `\cite[12]{B}` (hors périmètre, T-23) |
 
 - **Notation** : « A, B, A » veut dire trois notes successives citant A, puis B, puis A. La note examinée est la dernière. « A[45] » cite A avec la page 45. Les noms en majuscules (DUPONT) sont en petites capitales dans le PDF.
