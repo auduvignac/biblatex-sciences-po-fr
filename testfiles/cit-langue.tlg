@@ -27,3 +27,27 @@ note 1: <sc>Smith</sc>, John. <i>Second book</i>. 2<sup>e</sup>~éd. London~: Ca
 == anglais-chapitre | LAC : chapitre en anglais, page citée (T-28, T-39)
 % T-39 ; guide p. 3 : langue de rédaction
 note 1: <sc>Smith</sc>, John. «~A chapter~» in Ann <sc>Doe</sc> (dir.). <i>Collective book</i>. London~: Cass. 2007, p.\,45.
+
+== titre-anglais-livre | LTL : titre anglais avec « : » et « ; »
+% P-38, P-44, T-39 : ponctuation d'origine à l'intérieur du titre seulement
+note 1: <sc>Smith</sc>, John. <i>Policy Mix: Evidence from Rules; a Test</i>. London~: Cass. 2010.
+
+== titre-anglais-article | LTA : titre d'article anglais, guillemets français
+% P-38, P-44, T-39 : ponctuation d'origine à l'intérieur du titre seulement
+note 1: <sc>Smith</sc>, John. «~Why Now? Facts: a Review~». <i>Review</i>. 2011.
+
+== titre-anglais-soustitre | LTS : titre et sous-titre anglais (P-13)
+% P-38, P-44, T-39 : ponctuation d'origine à l'intérieur du titre seulement
+note 1: <sc>Smith</sc>, John. <i>Main Title: A Subtitle</i>. London~: Cass. 2012.
+
+== titre-anglais-chapitre | LTC : titres anglais du chapitre et de l'ouvrage
+% P-38, P-44, T-39 : ponctuation d'origine à l'intérieur du titre seulement
+note 1: <sc>Smith</sc>, John. «~A Chapter: One~» in Ann <sc>Doe</sc> (dir.). <i>A Book: Two</i>. London~: Cass. 2013, p.\,45.
+
+== titre-anglais-web | LTW : titre d'une page web en anglais
+% P-38, P-44, T-39 : ponctuation d'origine à l'intérieur du titre seulement
+note 1: <sc>Smith</sc>, John. «~Web Page: Three~». 2014. URL~: <tt>https://example.org/ltw</tt> [consulté le 4 mai 2023].
+
+== titre-anglais-opcit | LTL : Op. cit. avec un titre anglais
+% P-38, P-44, T-39 : ponctuation d'origine à l'intérieur du titre seulement
+note 3: <sc>Smith</sc>, John. <i>Policy Mix: Evidence from Rules; a Test</i>. <i>Op.~cit.</i>

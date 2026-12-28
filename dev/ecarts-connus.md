@@ -1,6 +1,6 @@
 # Écarts connus du style
 
-*Dernière mise à jour : 2026-12-26, 33 écarts, 2 cas à décider, 1 cas hors périmètre.*
+*Dernière mise à jour : 2026-12-28, 34 écarts, 4 cas à décider, 1 cas hors périmètre.*
 
 Ce document explique les écarts connus que la CI signale (job `conformite` rouge tant qu'il en reste, décision T-11). Il est **tenu à jour par le testeur** : chaque fois qu'il ajoute une marque `\ECART` ou en retire une (protocole de `testfiles/README.md`), il met ce fichier à jour dans le même commit. En cas de désaccord, la suite de tests fait foi : `make check SCPO_VERBOSE=1` et le rapport `build/l3build/test/<test>.xetex.rapport` donnent l'état exact.
 
@@ -50,7 +50,7 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
   | RELS | BERNARD, Anne. « Une partie liée à un ensemble » (`@inbook`, 2018, `related = {ENS}`) |
   | THF | MOREAU, Lise. *Une thèse en feuillets* (2021, `pagetotal = {312~f.}`) |
   | LNP, LCF, LCO | BERNARD, Anne. *Livre sans pagination* (`non paginé`) ; *Livre à cahier final* (`204 [viii]`) ; *Livre en colonnes* (`env. 100`, `bookpagination = {column}`) |
-  | WD à VD, PRD à ART2, DI1, DI2, DIA, AU2 à AU4, ED1, ED2, EDT, COL, STB à STW, SL à SLC, STP, OJP, WPL, LAL à LAM, LFR, LDI | champs habituels de biblatex (`cit-champs`, `cit-langue`, issue #58) : pages web, presse, livres dirigés, plusieurs auteurs, éditions, sous-titres, sans lieu ou sans éditeur |
+  | WD à VD, PRD à ART2, DI1, DI2, DIA, AU2 à AU4, ED1, ED2, EDT, COL, STB à STW, SL à SLC, STP, OJP, WPL, LAL à LAM, LFR, LDI, LTL à LTF, LENL, exemples russes et italiens du mainteneur | champs habituels de biblatex (`cit-champs`, `cit-langue` et variantes, issue #58) : pages web, presse, livres dirigés, plusieurs auteurs, éditions, sous-titres, sans lieu ou sans éditeur |
   | N | DURAND, Paul. *Réponse*, dont le champ `note` contient `\cite[12]{B}` (hors périmètre, T-23) |
 
 - **Notation** : « A, B, A » veut dire trois notes successives citant A, puis B, puis A. La note examinée est la dernière. « A[45] » cite A avec la page 45. Les noms en majuscules (DUPONT) sont en petites capitales dans le PDF.
@@ -61,7 +61,7 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
 |---|---|---|---|
 | [T-05](#t-05--une-citation-dans-le-texte-compte-pour-les-notes) | une citation dans le texte n'est pas « déjà citée » pour les notes | seq15, 15b, 16 | 3 |
 | [P-28, T-28, P-26](#p-28-t-28-p-26--articles-chapitres-entrées-de-dictionnaire) | forme d'un article, d'un chapitre, d'une entrée de dictionnaire | article-complet (P-28, T-31, T-19), article-page et article-url-page (P-28, T-31), chapitre-complet (T-28, T-19), chapitre-page et chapitre-sans-annee-page (T-28), dictionnaire-complet (P-26, T-28, T-19), dictionnaire-page (P-26, T-28), dictionnaire-sans-auteur-page (P-26) | 9 |
-| [P-25](#p-25--types-hors-guide-inbook) | `@inbook` : forme standard de biblatex au lieu de celle d'un chapitre | ensemble-meme-auteur (P-25), liee-page et liee-ensemble-page (P-25, T-16) | 3 |
+| [P-25](#p-25--types-hors-guide-inbook) | `@inbook` : forme standard de biblatex au lieu de celle d'un chapitre | ensemble-meme-auteur (P-25), liee-page et liee-ensemble-page (P-25, T-16), italien-inbook (P-25, T-28) | 4 |
 | [T-06](#t-06--point-final-après-une-url-dans-le-texte) | point final après une URL dans le corps du texte | livre-url-texte | 1 |
 | [T-04](#t-04--op-cit-dun-rapport-ou-dune-page-web-sans-auteur) | rapport ou page web sans auteur : pas de petites capitales | seq17-opcit, seq19, opcit-rapport-court, loccit-web, fin-note-titre-exclamation, rapport-complet-page | 6 |
 | [T-18](#t-18--titre-qui-finit-par----ou---) | point absent après un titre entre guillemets qui finit par « ? » ou « ! » (issue #50) | opcit-titre-question, opcit-titre-exclamation (avec T-04) | 2 |
@@ -153,6 +153,7 @@ Forme de la citation complète, sans et avec page citée ; la page citée elle-m
 | liee-page | BERNARD, Anne. « Une partie liée » in *Livre entier*. Paris : Seuil. 2012, p. 45. DUPONT, Jean. … | BERNARD, Anne (2012). « Une partie liée ». In : *Livre entier*. Paris : Seuil, p. 40-50, p. 45. DUPONT, Jean. … (`@inbook` : forme standard de biblatex) |
 | liee-ensemble-page | BERNARD, Anne. « Une partie liée à un ensemble » in *Livre entier*. Paris : Seuil. 2018, p. 45. BERNARD, Anne. *Tome premier*. … 210 p. ; … 220 p. | BERNARD, Anne (2018). « … ». In : *Livre entier*. Paris : Seuil, p. 40-50, p. 45. … (membres conformes) |
 | ensemble-meme-auteur | BERNARD, Anne. « Partie un » in *Livre entier*. Paris : Seuil. 2015 ; BERNARD, Anne. « Partie deux » … 2016. | BERNARD, Anne (2015). « Partie un ». In : … ; BERNARD, Anne (2016). « Partie deux ». In : … |
+| italien-inbook | ALIGHIERI, Dante. « Inferno » in Anna Maria CHIAVACCI LEONARDI (dir.). *La Divina Commedia*. Milano : Mondadori. 1991. | ALIGHIERI, Dante (1991). « Inferno ». In : *La Divina Commedia*. Sous la dir. d’Anna Maria CHIAVACCI LEONARDI. Milano : Mondadori. |
 
 Ces cas gardent aussi une autre règle, déjà conforme : la page citée reste sur l'œuvre citée, et le nom d'un auteur répété dans un ensemble n'est jamais remplacé par un tiret.
 
@@ -282,6 +283,7 @@ Huit `\cite` successifs **dans le texte** : A, A, A2, B, A, A[45], B, A[45]. Seu
 | article-complet | P-28 + T-31 + T-19 |
 | chapitre-page, chapitre-sans-annee-page | T-28 (« (dir.) ») |
 | ensemble-meme-auteur | P-25 |
+| italien-inbook | P-25 + T-28 |
 | liee-page, liee-ensemble-page | P-25 + T-16 |
 | livre-url-texte | T-06 |
 | equation-note-libre | T-01 |

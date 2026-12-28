@@ -1,0 +1,30 @@
+% Source en russe dans un document en français, avec autolang=other (T-39).
+% Latin Modern n'a pas de lettres cyrilliques : le document change de police.
+\documentclass{article}
+\def\SCPOoptions{autolang=other}
+\def\SCPOlangues{russian,english,french}
+\input{scpo-test}
+\setmainfont{Libertinus Serif}
+\begin{document}
+
+\CAS{russe-livre}{LENL : livre en russe, titre et sous-titre (P-13, P-38, T-39)}
+x\VERIFIER\footcite{LENL}
+
+\CAS{russe-livre-opcit}{LENL, B, LENL : Op. cit. d'un livre en russe}
+x\footcite{LENL} y\footcite{B} z\VERIFIER\footcite{LENL}
+
+\CAS{russe-inbook-opcit}{lenin, B, lenin[45] : Op. cit. d'une partie de livre en russe}
+x\footcite{lenin_gosudarstvo_1969} y\footcite{B} z\VERIFIER\footcite[45]{lenin_gosudarstvo_1969}
+
+\CAS{russe-inbook-complet}{lenin : partie de livre en russe, citation complète}
+\ADECIDER{place du tome (issue 62) et date d'origine d'un chapitre}
+x\VERIFIER\footcite{lenin_gosudarstvo_1969}
+
+\CAS{russe-collection-opcit}{dostoevsky, B, dostoevsky[45] : Op. cit. d'un livre en russe, page citée}
+x\footcite{dostoevsky_prestuplenie_1973} y\footcite{B} z\VERIFIER\footcite[45]{dostoevsky_prestuplenie_1973}
+
+\CAS{russe-collection-complet}{dostoevsky : livre en russe avec date d'origine, collection et tome}
+\ADECIDER{place du tome d'un livre (issue 62)}
+x\VERIFIER\footcite{dostoevsky_prestuplenie_1973}
+
+\end{document}

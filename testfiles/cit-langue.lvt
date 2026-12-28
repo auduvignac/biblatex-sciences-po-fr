@@ -26,4 +26,22 @@ x\VERIFIER\footcite{LAE}
 \CAS{anglais-chapitre}{LAC : chapitre en anglais, page citée (T-28, T-39)}
 x\VERIFIER\footcite[45]{LAC}
 
+\CAS{titre-anglais-livre}{LTL : titre anglais avec « : » et « ; »}
+x\VERIFIER\footcite{LTL}
+
+\CAS{titre-anglais-article}{LTA : titre d'article anglais, guillemets français}
+x\VERIFIER\footcite{LTA}
+
+\CAS{titre-anglais-soustitre}{LTS : titre et sous-titre anglais (P-13)}
+x\VERIFIER\footcite{LTS}
+
+\CAS{titre-anglais-chapitre}{LTC : titres anglais du chapitre et de l'ouvrage}
+x\VERIFIER\footcite[45]{LTC}
+
+\CAS{titre-anglais-web}{LTW : titre d'une page web en anglais}
+x\VERIFIER\footcite{LTW}
+
+\CAS{titre-anglais-opcit}{LTL : Op. cit. avec un titre anglais}
+x\footcite{LTL} y\footcite{B} x\VERIFIER\footcite{LTL}
+
 \end{document}

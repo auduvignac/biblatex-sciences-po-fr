@@ -7,3 +7,7 @@ note 1: <sc>Dupont</sc>, Jean. <i>Un livre en français</i>. Paris: Seuil. 2001.
 == director-sans-gras | LDI : editortype=director : pas de nom interne en gras
 % T-39 ; guide p. 3 : langue de rédaction
 note 1: <sc>Doe</sc>, Ann~(director). <i>Directed book</i>. London: Cass. 2009.
+
+== titre-francais | LTF : titre français dans un document en anglais
+% P-38, P-44, T-39 : ponctuation d'origine à l'intérieur du titre seulement
+note 1: <sc>Dupont</sc>, Jean. <i>Un titre~: sa suite</i>. Paris: Seuil. 2015.

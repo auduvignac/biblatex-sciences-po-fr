@@ -13,4 +13,7 @@ x\VERIFIER\footcite{LFR}
 \CAS{director-sans-gras}{LDI : editortype=director : pas de nom interne en gras}
 x\VERIFIER\footcite{LDI}
 
+\CAS{titre-francais}{LTF : titre français dans un document en anglais}
+x\VERIFIER\footcite{LTF}
+
 \end{document}

@@ -1,0 +1,14 @@
+% Attendu écrit à la main : guide 2026, CSL note-french, dev/decisions.md.
+
+== italien-livre | DanteCommedia : livre en italien, auteur et éditeur scientifique
+% P-14 : l'auteur en tête ; T-39
+note 1: <sc>Alighieri</sc>, Dante. <i>La Divina Commedia</i>. Torino~: Einaudi. 1975.
+
+== italien-inbook | DanteInferno : partie de livre en italien, sans pages
+% P-25 : forme du chapitre ; T-28 : « (dir.) » ; P-18 : aucune ponctuation orpheline sans pages
+note 1: <sc>Alighieri</sc>, Dante. «~Inferno~» in Anna Maria <sc>Chiavacci Leonardi</sc> (dir.). <i>La Divina Commedia</i>. Milano~: Mondadori. 1991.
+actuel: note 1: <sc>Alighieri</sc>, Dante (1991). «~Inferno~». In~: <i>La Divina Commedia</i>. Sous la dir. d’Anna Maria <sc>Chiavacci Leonardi</sc>. Milano~: Mondadori.
+
+== italien-opcit | DanteInferno, DanteCommedia, DanteInferno : Op. cit., même auteur
+% P-35, T-14
+note 3: <sc>Alighieri</sc>, Dante. «~Inferno~». <i>Op.~cit.</i>

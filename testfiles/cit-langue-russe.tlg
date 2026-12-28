@@ -1,0 +1,25 @@
+% Attendu écrit à la main : guide 2026, CSL note-french, dev/decisions.md.
+
+== russe-livre | LENL : livre en russe, titre et sous-titre (P-13, P-38, T-39)
+% P-38, T-39 : « : » sans espace dans le titre, avec espace entre lieu et éditeur
+note 1: <sc>Ленин</sc>, Владимир Ильич. <i>Государство и революция: Учение марксизма о государстве</i>. Москва~: Издательство политической литературы. 1969.
+
+== russe-livre-opcit | LENL, B, LENL : Op. cit. d'un livre en russe
+% P-35, T-14
+note 3: <sc>Ленин</sc>, Владимир Ильич. <i>Государство и революция</i>. <i>Op.~cit.</i>
+
+== russe-inbook-opcit | lenin, B, lenin[45] : Op. cit. d'une partie de livre en russe
+% P-35, T-14 : pas de virgule avant la page
+note 3: <sc>Ленин</sc>, Владимир Ильич. «~Государство и революция. Учение марксизма о государстве и задачи пролетариата в революции~». <i>Op.~cit.</i> p.~45.
+
+== russe-inbook-complet | lenin : partie de livre en russe, citation complète
+% À trancher : place du tome (issue #62) ; date d'origine d'un chapitre ; forme P-25
+@adecider
+
+== russe-collection-opcit | dostoevsky, B, dostoevsky[45] : Op. cit. d'un livre en russe, page citée
+% P-35, T-14
+note 3: <sc>Достоевский</sc>, Фёдор Михайлович. <i>Преступление и наказание</i>. <i>Op.~cit.</i> p.~45.
+
+== russe-collection-complet | dostoevsky : livre en russe avec date d'origine, collection et tome
+% À trancher : place du tome (issue #62). Date d'origine attendue : « [1866] 1973 » (guide p. 3)
+@adecider
