@@ -189,6 +189,15 @@
     {}
     {\printtext[title]{%
        \usebibmacro{scpo:title+subtitle}{title}{subtitle}}}}
+% Titre de l'ensemble avant celui du tome (T-42), jamais répété
+\newbibmacro*{scpo:maintitle}{%
+  \ifboolexpr{
+    test {\iffieldundef{maintitle}}
+    or test {\iffieldsequal{maintitle}{title}}
+  }
+    {}
+    {\printtext[maintitle]{%
+       \usebibmacro{scpo:title+subtitle}{maintitle}{mainsubtitle}}}}
 \newbibmacro*{scpo:booktitle}{%
   \iffieldundef{booktitle}
     {}
@@ -662,11 +671,34 @@
     {\printtext[brackets]{\scpo@bibstring{\biblcstring}{sinenomine}}}
     {\printlist{publisher}}}
 
+% Tome d'un livre (T-42) : « 2015, vol. 2 », « 2015, vol. 55/33 » (total, puis
+% tome), « 2015, 55 vol. » ; sans date « Seuil. Vol. 2 » (#1 : v ou V).
+\DeclareFieldFormat[book,mvbook,collection,mvcollection]{volume}{#1}
+\DeclareFieldFormat[book,mvbook,collection,mvcollection]{volumes}{#1}
+\newcommand*{\scpo@bookvolume}[1]{%
+  \iffieldundef{volume}
+    {\iffieldundef{volumes}
+       {}
+       {\printtext{\printfield{volumes}\addnbspace vol\adddot}}}
+    {\printtext{%
+       #1ol.\addnbspace
+       \iffieldundef{volumes}{}{\printfield{volumes}/}%
+       \printfield{volume}}}}
+\newbibmacro*{scpo:bookvolume}{%
+  \ifboolexpr{
+    test {\iffieldundef{year}}
+    and test {\iffieldundef{origyear}}
+  }
+    {\setunit{\adddot\space}\scpo@bookvolume{V}}
+    {\setunit{\addcomma\space}\scpo@bookvolume{v}}}
+
 % --- DRIVER POUR LIVRE (@book) ---
 \DeclareBibliographyDriver{book}{%
   \usebibmacro{bibindex}%
   \usebibmacro{begentry}%
   \usebibmacro{scpo:author+editor}%
+  \newunit\newblock%
+  \usebibmacro{scpo:maintitle}%
   \newunit\newblock%
   \usebibmacro{scpo:title}%
   \newunit\newblock%
@@ -682,7 +714,9 @@
   \iffieldundef{origyear}
     {\adddot\space\printfield{year}}%
     {\adddot\space\printtext{\mkbibbrackets{\printfield{origyear}}}\space\printfield{year}}%
-  \iffieldundef{note}{}{\adddot\space\printfield{note}}%
+  \usebibmacro{scpo:bookvolume}%
+  \setunit{\adddot\space}%
+  \printfield{note}%
   \setunit{\adddot\space}%
   \usebibmacro{scpo:pages}{\adddot\space}{\usebibmacro{scpo:pagetotal}}%
   \iffieldundef{series}
