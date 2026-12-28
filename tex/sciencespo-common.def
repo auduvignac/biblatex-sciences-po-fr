@@ -99,7 +99,11 @@
 
 % Shared title formatting for citations and bibliography.
 \providecommand*{\scpo@titleformat}[1]{%
-  \ifboolexpr{ test{\ifentrytype{article}} or test{\ifentrytype{incollection}} }
+  \ifboolexpr{
+    test {\ifentrytype{article}}
+    or test {\ifentrytype{review}}
+    or test {\ifentrytype{incollection}}
+  }
     {\mkbibquote{\scpo@titlelang{#1}}}%
     {\mkbibemph{\scpo@titlelang{#1}}}}
 

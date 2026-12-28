@@ -279,6 +279,16 @@
 \DeclareFieldFormat[report]{url}{\url{#1}}
 \DeclareFieldFormat[online]{url}{\url{#1}}
 \DeclareFieldFormat[online]{websitetitle}{\scpo@titlelang{#1}}
+% Types que biblatex dirige vers le pilote d'un article ou d'un chapitre : mêmes
+% formats, sauf celui du titre (P-25, P-26)
+\def\do#1{%
+  \DeclareFieldAlias[review]{#1}[article]{#1}%
+  \DeclareFieldAlias[suppperiodical]{#1}[article]{#1}}
+\docsvlist{volume,number,pages,issuetitle,issuetitlelabel,doi,url}
+\def\do#1{%
+  \DeclareFieldAlias[inreference]{#1}[incollection]{#1}%
+  \DeclareFieldAlias[suppcollection]{#1}[incollection]{#1}}
+\docsvlist{pages,editortype,doi,url}
 \DeclareFieldFormat[online]{pubdate}{\mkbibdatelong{#1}}
 \DeclareFieldFormat[online]{updatedate}{\mkbibdatelong{#1}}
 \ExplSyntaxOn
