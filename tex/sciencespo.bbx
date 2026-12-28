@@ -425,10 +425,96 @@
     }%
 }
 
+% --- DOI (T-43) ---
+% Par défaut, l'URL seule ; l'option doi=true de biblatex imprime aussi le DOI.
+% Les types que le style laisse à biblatex (@misc, @inbook...) gardent leur DOI,
+% sauf avec doi=false : l'état initial de l'option, vrai pour eux, ne se
+% confond donc pas avec doi=true. etoolbox range l'état dans etb@tgl@bbx:doi.
+\newcommand*{\scpo@doidefault}{\@firstoftwo}
+\cslet{etb@tgl@bbx:doi}\scpo@doidefault
+\newcommand*{\scpo@ifdoi}{%
+  \ifboolexpr{
+    togl {bbx:doi}
+    and not test {\ifcsequal{etb@tgl@bbx:doi}{scpo@doidefault}}
+  }}
+\DeclareFieldFormat
+  [book,mvbook,collection,mvcollection,article,incollection,thesis,report,online]
+  {doi}{%
+  \ifhyperref
+    {\href{\scpo@doiurl}{\nolinkurl{#1}}}
+    {\nolinkurl{#1}}}
+\ExplSyntaxOn
+\str_new:N \l__scpo_doi_str
+\str_new:N \l__scpo_url_str
+% « %3C », « %3c » -> « < » (caractères ASCII visibles)
+\cs_new_protected:Npn \__scpo_percent_decode:N #1
+  {
+    \str_if_in:NVT #1 \c_percent_str
+      {
+        \int_step_inline:nnn { 33 } { 126 }
+          {
+            \str_replace_all:Nee #1
+              { \c_percent_str \int_to_Hex:n {##1} } { \char_generate:nn {##1} { 12 } }
+            \str_replace_all:Nee #1
+              { \c_percent_str \int_to_hex:n {##1} } { \char_generate:nn {##1} { 12 } }
+          }
+      }
+  }
+\cs_generate_variant:Nn \str_replace_all:Nnn { Nee }
+\prg_generate_conditional_variant:Nnn \str_if_in:Nn { NV } { T, TF }
+% \scpo@preparedoi : le champ doi sans son adresse (« https://doi.org/ », « doi: »),
+% et son lien dans \scpo@doiurl.
+\cs_new_protected:Npn \scpo@preparedoi
+  {
+    \savefield {doi} { \l_tmpa_tl }
+    \str_set:NV \l__scpo_doi_str \l_tmpa_tl
+    \regex_replace_once:nnN
+      { (?i) \A \s* (?: doi: \s* )? (?: (?: https?:// )? (?: dx\. | www\. )? doi\.org/ )? }
+      { } \l__scpo_doi_str
+    \__scpo_percent_decode:N \l__scpo_doi_str
+    \restorefield {doi} { \l__scpo_doi_str }
+    \str_set_eq:NN \scpo@doiurl \l__scpo_doi_str
+    % « % » d'abord
+    \tl_map_inline:nn { {25} {23} {3C} {3E} {3F} }
+      {
+        \str_replace_all:Nee \scpo@doiurl
+          { \char_generate:nn { "##1 } { 12 } } { \c_percent_str ##1 }
+      }
+    \str_put_left:Nn \scpo@doiurl { https://doi.org/ }
+  }
+% L'URL contient déjà le DOI, sans tenir compte de la casse
+\cs_new_protected:Npn \scpo@ifdoiinurl #1#2
+  {
+    \savefield {url} { \l_tmpa_tl }
+    \str_set:NV \l__scpo_url_str \l_tmpa_tl
+    \__scpo_percent_decode:N \l__scpo_url_str
+    \str_set:Ne \l__scpo_url_str { \str_lowercase:f { \l__scpo_url_str } }
+    \str_set:Ne \l_tmpa_str { \str_lowercase:f { \l__scpo_doi_str } }
+    \str_if_in:NVTF \l__scpo_url_str \l_tmpa_str {#1} {#2}
+  }
+\ExplSyntaxOff
+% Un DOI sans URL devient l'URL ; avec une URL, il n'est gardé que s'il doit être
+% imprimé. Les champs ne sont modifiés que dans le groupe de l'entrée.
+\newbibmacro*{scpo:setdoi}{%
+  \iffieldundef{doi}
+    {}
+    {\scpo@preparedoi
+     \iffieldundef{url}
+       {\restorefield{url}{\scpo@doiurl}%
+        \clearfield{doi}}
+       {\scpo@ifdoi
+          {\scpo@ifdoiinurl{\clearfield{doi}}{}}
+          {\clearfield{doi}}}}}
+
 \newcommand*{\printonlineaccess}{%
   \iffieldundef{url}%
     {}%
     {%
+      \iffieldundef{doi}
+        {}
+        {\printtext{DOI\addcolon\space}%
+         \printfield{doi}%
+         \adddot\space}%
       \printtext{\bibstring{url}\addcolon\space}%
       \printfield{url}%
       \iffieldundef{urlyear}%
@@ -696,6 +782,7 @@
 \DeclareBibliographyDriver{book}{%
   \usebibmacro{bibindex}%
   \usebibmacro{begentry}%
+  \usebibmacro{scpo:setdoi}%
   \usebibmacro{scpo:author+editor}%
   \newunit\newblock%
   \usebibmacro{scpo:maintitle}%
@@ -737,6 +824,7 @@
 \DeclareBibliographyDriver{incollection}{%
   \usebibmacro{bibindex}%
   \usebibmacro{begentry}%
+  \usebibmacro{scpo:setdoi}%
   \printnames{author}%
   \newunit\newblock%
   \usebibmacro{scpo:title}%
@@ -778,6 +866,7 @@
 \DeclareBibliographyDriver{article}{%
   \usebibmacro{bibindex}%
   \usebibmacro{begentry}%
+  \usebibmacro{scpo:setdoi}%
   % Auteur prioritaire ; sinon acronyme d'institution ; sinon institution complète
   \ifnameundef{author}
     {\iffieldundef{shortinstitution}
@@ -816,6 +905,7 @@
 \DeclareBibliographyDriver{thesis}{%
   \usebibmacro{bibindex}%
   \usebibmacro{begentry}%
+  \usebibmacro{scpo:setdoi}%
   \printnames{author}%
   \newunit\newblock%
   \usebibmacro{scpo:title}%
@@ -865,6 +955,7 @@
 \DeclareBibliographyDriver{online}{%
   \usebibmacro{bibindex}%
   \usebibmacro{begentry}%
+  \usebibmacro{scpo:setdoi}%
   \usebibmacro{scpo:online:setdate}%
   \printonlinenameblock%
   \newunit\newblock%
@@ -881,6 +972,7 @@
 \DeclareBibliographyDriver{report}{%
   \usebibmacro{bibindex}%
   \usebibmacro{begentry}%
+  \usebibmacro{scpo:setdoi}%
   % Auteur prioritaire ; sinon acronyme de l'institution ; sinon nom complet
   \ifnameundef{author}
     {\iffieldundef{shortinstitution}
