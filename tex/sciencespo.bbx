@@ -512,20 +512,54 @@
     }%
 }
 
+% --- VOLUME, NUMÉRO ET PAGES D'UN ARTICLE (T-41) ---
+% « nº » (#1 : n ou N) seulement devant un nombre, arabe ou romain, ou une plage ;
+% toute autre valeur est imprimée telle quelle (« hors-série nº 2 »). Le tiret
+% demi-cadratin et le trait d'union insécable sont lus comme « - » pour le test :
+% \ifnumerals ne les reconnaît pas avec tous les moteurs.
+\ExplSyntaxOn
+\cs_new_protected:Npn \scpo@ifissuenumber
+  {
+    \savefield {number} { \l_tmpa_tl }
+    \tl_replace_all:Nnn \l_tmpa_tl {–} {-}
+    \tl_replace_all:Nnn \l_tmpa_tl {‑} {-}
+    \exp_args:NV \ifnumerals \l_tmpa_tl
+  }
+\ExplSyntaxOff
+\newcommand*{\scpo@journalnumber}[1]{%
+  \iffieldundef{number}
+    {}
+    {\printtext{%
+       \scpo@ifissuenumber{#1\textsuperscript{o}\addnbspace}{}%
+       \printfield{number}}}}
+\newcommand*{\scpo@journalissue}[2]{%
+  \iffieldundef{volume}
+    {\scpo@journalnumber{#2}}
+    {\printtext{#1ol.\addnbspace\printfield{volume}}%
+     \setunit{\addspace}%
+     \scpo@journalnumber{n}}}
+% scpo:journalissue{<test : article sans date>} : « 2015, vol. 3 nº 1 », mais
+% « Revue. Vol. 3 nº 1 » sans date.
+\newbibmacro*{scpo:journalissue}[1]{%
+  \ifboolexpr{#1}
+    {\setunit{\adddot\space}\scpo@journalissue{V}{N}}
+    {\setunit{\addcomma\space}\scpo@journalissue{v}{n}}}
+% « p. » pour une ou plusieurs pages (P-28)
+\newbibmacro*{scpo:journalpages}{%
+  \iffieldundef{pages}
+    {}
+    {\printtext{p.\addnbspace\printfield{pages}}}}
+
 \newcommand*{\printonlinejournalblock}{%
   \printfield{journaltitle}%
-  \space[en ligne]\adddot\space%
+  \setunit{\addspace}%
+  \printtext{[en ligne]}%
+  \setunit{\adddot\space}%
   \printonlinepubdateinline%
-  \iffieldundef{volume}{}{%
-    \addcomma\space%
-    \printtext{vol.\addnbspace\printfield{volume}}}%
-  \iffieldundef{number}{}{%
-    \addcomma\space%
-    \printtext{n\textsuperscript{o}\addnbspace\printfield{number}}}%
-  \iffieldundef{pages}{}{%
-    \addcomma\space%
-    \printtext{p.\addnbspace\printfield{pages}}}%
-  \adddot\space%
+  \usebibmacro{scpo:journalissue}{test {\iffieldundef{pubyear}}}%
+  \setunit{\adddot\space}%
+  \usebibmacro{scpo:journalpages}%
+  \setunit{\adddot\space}%
   \printonlineaccess%
 }
 
@@ -706,19 +740,10 @@
   \printarticleissuetitle%
   \setunit{\adddot\space}%
   \usebibmacro{scpo:articledate}%
-  \setunit{\addcomma\space}%
-  \iffieldundef{volume}{}{\printtext{vol.\addnbspace\printfield{volume}}}%
-  \setunit{\addcomma\space}%
-  \iffieldundef{number}{}{\printtext{n\textsuperscript{o}\addnbspace\printfield{number}}}%
-  \setunit{\addcomma\space}%
-  \usebibmacro{scpo:pages}{\adddot\space}{%
-    \iffieldundef{pages}
-      {}
-      {%
-        \iffieldpages{pages}
-          {\printtext{pp.\addnbspace}}
-          {\printtext{p.\addnbspace}}%
-        \printfield{pages}}}%
+  \usebibmacro{scpo:journalissue}
+    {test {\iffieldundef{year}} and test {\iffieldundef{monthtext}}}%
+  \setunit{\adddot\space}%
+  \usebibmacro{scpo:pages}{\adddot\space}{\usebibmacro{scpo:journalpages}}%
   % Pour les articles institutionnels: afficher le nom complet de l'institution
   % après les informations de revue quand un sigle court a été utilisé en tête.
   \ifboolexpr{
