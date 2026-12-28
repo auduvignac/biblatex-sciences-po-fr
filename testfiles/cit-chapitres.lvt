@@ -1,0 +1,66 @@
+% Chapitres, parties de livre et communications (P-25, T-28, T-42, issue #68).
+\documentclass{article}
+\input{scpo-test}
+\begin{document}
+
+\CAS{chapitre-directeur}{CPD : un directeur, sans editortype}
+x\VERIFIER\footcite{CPD}
+
+\CAS{chapitre-directeurs}{CPM : deux directeurs}
+x\VERIFIER\footcite{CPM}
+
+\CAS{chapitre-sans-directeur}{CPS : sans directeur, pas de point après « in »}
+x\VERIFIER\footcite{CPS}
+
+\CAS{chapitre-sans-pages}{CPN : sans pages, pas de « p. » orphelin}
+x\VERIFIER\footcite{CPN}
+
+\CAS{chapitre-sans-annee}{CPA : sans année}
+x\VERIFIER\footcite{CPA}
+
+\CAS{chapitre-collection}{CPC : collection après les pages}
+x\VERIFIER\footcite{CPC}
+
+\CAS{chapitre-tome}{CPV : tome et nombre total de volumes}
+x\VERIFIER\footcite{CPV}
+
+\CAS{chapitre-relie}{CPX : relié à son ouvrage par crossref : DOI et URL}
+x\VERIFIER\footcite{CPX}
+
+\CAS{partie-directeur}{PLD : @inbook avec directeur}
+x\VERIFIER\footcite{PLD}
+
+\CAS{partie-autre-auteur}{PLB : livre d'un autre auteur, sans « (dir.) »}
+x\VERIFIER\footcite{PLB}
+
+\CAS{partie-meme-auteur}{PLS : livre du même auteur, non répété}
+x\VERIFIER\footcite{PLS}
+
+\CAS{partie-tome}{PLT : édition et tome}
+x\VERIFIER\footcite{PLT}
+
+\CAS{partie-tome-page}{PLT[45] : la page citée remplace les pages}
+x\VERIFIER\footcite[45]{PLT}
+
+\CAS{partie-tome-sans-date}{PLO : tome sans date}
+x\VERIFIER\footcite{PLO}
+
+\CAS{partie-ensemble}{PLM : titre de l'ensemble en premier}
+x\VERIFIER\footcite{PLM}
+
+\CAS{partie-url}{PLU : URL et date de consultation}
+x\VERIFIER\footcite{PLU}
+
+\CAS{partie-doi}{PLI : DOI seul, imprimé comme URL}
+x\VERIFIER\footcite{PLI}
+
+\CAS{postface}{PLP : @suppbook, même forme}
+x\VERIFIER\footcite{PLP}
+
+\CAS{communication}{COM : @inproceedings, forme d'un chapitre}
+x\VERIFIER\footcite{COM}
+
+\CAS{partie-date-origine}{PLR : date d'origine}
+x\VERIFIER\footcite{PLR}
+
+\end{document}

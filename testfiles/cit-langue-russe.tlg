@@ -13,8 +13,9 @@ note 3: <sc>Ленин</sc>, Владимир Ильич. <i>Государст�
 note 3: <sc>Ленин</sc>, Владимир Ильич. «~Государство и революция. Учение марксизма о государстве и задачи пролетариата в революции~». <i>Op.~cit.</i> p.~45.
 
 == russe-inbook-complet | lenin : partie de livre en russe, citation complète
-% À trancher : place du tome (issue #62) ; date d'origine d'un chapitre ; forme P-25
-@adecider
+% T-44 ; T-19 : trait d'union insécable
+note 1: <sc>Ленин</sc>, Владимир Ильич. «~Государство и революция. Учение марксизма о государстве и задачи пролетариата в революции~» in <i>Полное собрание сочинений</i>. 5<sup>e</sup>~éd. Москва~: Издательство политической литературы. [1918] 1969, vol.~33, p.~1‑120.
+actuel: note 1: <sc>Ленин</sc>, Владимир Ильич. «~Государство и революция. Учение марксизма о государстве и задачи пролетариата в революции~» in <i>Полное собрание сочинений</i>. 5<sup>e</sup>~éd. Москва~: Издательство политической литературы. [1918] 1969, vol.~33, p.~1-120.
 
 == russe-collection-opcit | dostoevsky, B, dostoevsky[45] : Op. cit. d'un livre en russe, page citée
 % P-35, T-14

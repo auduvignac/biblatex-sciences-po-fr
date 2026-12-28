@@ -17,7 +17,7 @@ x\footcite{LENL} y\footcite{B} z\VERIFIER\footcite{LENL}
 x\footcite{lenin_gosudarstvo_1969} y\footcite{B} z\VERIFIER\footcite[45]{lenin_gosudarstvo_1969}
 
 \CAS{russe-inbook-complet}{lenin : partie de livre en russe, citation complète}
-\ADECIDER{place du tome (issue 62) et date d'origine d'un chapitre}
+\ECART{T-19}
 x\VERIFIER\footcite{lenin_gosudarstvo_1969}
 
 \CAS{russe-collection-opcit}{dostoevsky, B, dostoevsky[45] : Op. cit. d'un livre en russe, page citée}

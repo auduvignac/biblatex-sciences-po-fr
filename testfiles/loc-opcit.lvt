@@ -138,7 +138,6 @@ x\footcite{A} y\VERIFIER\footcite{B,A}
 x\VERIFIER\footcite[12]{R2}
 
 \CAS{chapitre-page}{CH[15] : première citation d'un chapitre, avec page (T-16)}
-\ECART{T-28}
 x\VERIFIER\footcite[15]{CH}
 
 \CAS{fin-note-titre-exclamation}{WN : la note finit sur un titre entre guillemets terminé par « ! » (T-18, T-09)}
