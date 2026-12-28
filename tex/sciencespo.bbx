@@ -308,7 +308,7 @@
 \DeclareFieldFormat[online]{pubdate}{\mkbibdatelong{#1}}
 \DeclareFieldFormat[online]{updatedate}{\mkbibdatelong{#1}}
 % « 7:09 » sans l'espace que babel-french et polyglossia mettent devant « : »
-\newcommand*{\scpo@noautospacing}[1]{%
+\newrobustcmd*{\scpo@noautospacing}[1]{%
   \begingroup
   \ifdef{\NoAutoSpacing}{\NoAutoSpacing}{}%
   #1%
@@ -332,18 +332,28 @@
 \cs_new_eq:NN \scpoformatduration \scpo_format_duration:n
 \ExplSyntaxOff
 \DeclareFieldFormat[online]{duration}{\scpoformatduration{#1}}
-% Moment cité (T-45) : « 3:10 », « 1:12:30 », « 3:10-4:05 ». Toute autre
-% indication garde le format de biblatex.
+% Moment cité (T-45) : chaque horaire de la page citée (« 3:10 », « 1:12:30 »),
+% seul ou dans un texte, et lui seul ; le reste garde le format de biblatex. Les
+% arguments de \cite, \ref, \url... (clés, adresses) ne sont pas touchés.
+\newcommand*{\scpo@postnoteformat}[1]{%
+  \mkpageprefix[pagination][\mkautorange]{#1}}
 \ExplSyntaxOn
-\regex_const:Nn \c__scpo_time_regex
-  { \A \s* \d+ (?: \:\d\d ){1,2} (?: [^A-Za-z0-9\:]+ \d+ (?: \:\d\d ){1,2} )* \s* \Z }
-\cs_new_protected:Npn \scpo@iftime #1
-  { \regex_match:NoTF \c__scpo_time_regex { \tl_to_str:n {#1} } }
+\cs_new_protected:Npn \scpo@postnote #1
+  {
+    \tl_set:Nn \l_tmpa_tl {#1}
+    \regex_replace_case_all:nN
+      {
+        { \c{ [A-Za-z]* (?: cite | ref | url | href ) [A-Za-z]* } \*?
+          (?: \[ [^\]]* \] | \cB. [^\cE.]* \cE. )+ }
+          { \0 }
+        { \b \d+ (?: \: \d\d ){1,2} }
+          { \c{scpo@noautospacing} \cB\{ \0 \cE\} }
+      }
+      \l_tmpa_tl
+    \exp_args:NV \scpo@postnoteformat \l_tmpa_tl
+  }
 \ExplSyntaxOff
-\DeclareFieldFormat{postnote}{%
-  \scpo@iftime{#1}
-    {\scpo@noautospacing{#1}}
-    {\mkpageprefix[pagination][\mkautorange]{#1}}}
+\DeclareFieldFormat{postnote}{\scpo@postnote{#1}}
 
 % --- DATE COMPLÈTE (T-34) ---
 % Date telle que saisie, plage et saison comprises : « 1959 », « septembre 2016 »,
