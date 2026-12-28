@@ -21,18 +21,46 @@
   \ifcsdef{xpg@loaded}
     {\scpo@ifxpgloaded{#1}}
     {\ifcsdef{extras#1}}}
-\providerobustcmd{\scpo@titlelang}[1]{%
+% {<vrai>}{<faux>} : langue de la source utilisable, retenue dans \scpo@langid
+\providecommand{\scpo@ifforeign}{%
   \ifboolexpr{
     togl {scpo@autolang}
     and not test {\iffieldundef{langid}}
     and not test {\iffieldequals{langid}{\languagename}}
   }
     {\edef\scpo@langid{\thefield{langid}}%
-     \expandafter\scpo@iflanguageloaded\expandafter{\scpo@langid}
-       {\expandafter\foreignlanguage\expandafter{\scpo@langid}{%
-          \csuse{abx@extras@\scpo@langid}#1}}
-       {#1}}
+     \expandafter\scpo@iflanguageloaded\expandafter{\scpo@langid}}
+    {\@secondoftwo}}
+\providerobustcmd{\scpo@titlelang}[1]{%
+  \scpo@ifforeign
+    {\expandafter\foreignlanguage\expandafter{\scpo@langid}{%
+       \csuse{abx@extras@\scpo@langid}#1}}
     {#1}}
+
+% \scpo@langencoding : avec pdfTeX, le nom, le lieu ou l'editeur en cyrillique
+% demandent l'encodage de la langue de la source. Il vaut pour toute la
+% reference, sans changer de langue. Seuls les encodages qui ont aussi les
+% lettres latines conviennent (pas LGR, grec).
+\def\do#1{\csdef{scpo@refencoding@#1}{}}
+\docsvlist{T2A,T2B,T2C,T5}
+\providecommand*{\scpo@langencoding}{%
+  \ifdefstring{\f@encoding}{TU}% XeTeX, LuaTeX
+    {}
+    {\scpo@ifforeign
+       {\ifcsdef{scpo@encoding@\scpo@langid}
+          {}
+          {\begingroup
+           \sbox\z@{\expandafter\foreignlanguage\expandafter{\scpo@langid}{%
+             \csxdef{scpo@encoding@\scpo@langid}{\f@encoding}}}%
+           \endgroup}%
+        \ifcsdef{scpo@refencoding@\csuse{scpo@encoding@\scpo@langid}}
+          {\fontencoding{\csuse{scpo@encoding@\scpo@langid}}\selectfont
+           % guillemets de T2A, T2B, T2C : comme ceux de T1, invisibles pour la
+           % ponctuation (pas de point apres « ... ! »)
+           \sfcode"BE=\z@
+           \sfcode"BF=\z@}
+          {}}
+       {}}}
 
 % Shared title formatting for citations and bibliography.
 \providecommand*{\scpo@titleformat}[1]{%

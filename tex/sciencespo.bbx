@@ -29,9 +29,12 @@
      {\hyphenrules{#1}%
       \ifcsundef{languageshorthands}
         {}
-        {\languageshorthands{\languagename}}}
+        {\languageshorthands{\languagename}}%
+      \scpo@langencoding}
      {}}
   {}
+% Op. cit. et le nom de \textcite s'impriment hors de cet environnement.
+\AtEveryCitekey{\scpo@langencoding}
 
 % Sorting: keep name/year/title order but fall back to institutional fields
 % before title for entries without personal authors (e.g. many @online entries).
