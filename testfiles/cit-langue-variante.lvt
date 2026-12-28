@@ -1,0 +1,11 @@
+% Source marquée english, document qui ne charge que la variante british (T-39).
+\documentclass{article}
+\def\SCPOoptions{autolang=other}
+\def\SCPOlangues{british,french}
+\input{scpo-test}
+\begin{document}
+
+\CAS{variante-british}{LTL : langid=english, document qui charge british}
+x\VERIFIER\footcite{LTL}
+
+\end{document}

@@ -1,0 +1,57 @@
+% Attendu écrit à la main : guide 2026, CSL note-french, dev/decisions.md.
+
+== anglais-sans-lieu | LAL : livre en anglais sans lieu ni éditeur (T-38, T-39)
+% T-39 ; guide p. 3 : langue de rédaction
+note 1: <sc>Smith</sc>, John. <i>Book without place</i>. [s.~l.]~: [s.~n.]. 2005.
+
+== anglais-directeurs | LAD : livre dirigé en anglais (P-14, T-39)
+% T-39 ; guide p. 3 : langue de rédaction
+note 1: <sc>Smith</sc>, John et Ann <sc>Doe</sc>~(dir.). <i>Edited book</i>. London~: Cass. 2006.
+
+== anglais-directeurs-opcit | LAD : Op. cit. d'un livre dirigé en anglais (P-14, P-35)
+% T-39 ; guide p. 3 : langue de rédaction
+note 3: <sc>Smith</sc>, John et Ann <sc>Doe</sc>~(dir.). <i>Edited book</i>. <i>Op.~cit.</i>
+
+== anglais-article-jours | LAJ : article en anglais, plage de jours (T-34, T-39)
+% T-39 ; guide p. 3 : langue de rédaction
+note 1: <sc>Smith</sc>, John. «~A paper~». <i>Review</i>. 12-15 mars 2014. URL~: <tt>https://example.org/laj</tt> [consulté le 4 mai 2023].
+
+== anglais-en-ligne-mois | LAM : article en ligne en anglais, plage de mois (T-34, T-39)
+% T-39 ; guide p. 3 : langue de rédaction
+note 1: <sc>Smith</sc>, John. <i>An online paper</i>. <i>Review</i> [en ligne]. mars-mai 2014. URL~: <tt>https://example.org/lam</tt> [consulté le 4 mai 2023].
+
+== anglais-edition | LAE : livre en anglais, 2e édition (T-36, T-39)
+% T-39 ; guide p. 3 : langue de rédaction
+note 1: <sc>Smith</sc>, John. <i>Second book</i>. 2<sup>e</sup>~éd. London~: Cass. 2008. 300~p.
+
+== anglais-chapitre | LAC : chapitre en anglais, page citée (T-28, T-39)
+% T-39 ; guide p. 3 : langue de rédaction
+note 1: <sc>Smith</sc>, John. «~A chapter~» in Ann <sc>Doe</sc> (dir.). <i>Collective book</i>. London~: Cass. 2007, p.\,45.
+
+== titre-anglais-livre | LTL : titre anglais avec « : » et « ; »
+% P-38, P-44, T-39 : ponctuation d'origine à l'intérieur du titre seulement
+note 1: <sc>Smith</sc>, John. <i>Policy Mix: Evidence from Rules; a Test</i>. London~: Cass. 2010.
+
+== titre-anglais-article | LTA : titre d'article anglais, guillemets français
+% P-38, P-44, T-39 : ponctuation d'origine à l'intérieur du titre seulement
+note 1: <sc>Smith</sc>, John. «~Why Now? Facts: a Review~». <i>Review</i>. 2011.
+
+== titre-anglais-soustitre | LTS : titre et sous-titre anglais (P-13)
+% P-38, P-44, T-39 : ponctuation d'origine à l'intérieur du titre seulement
+note 1: <sc>Smith</sc>, John. <i>Main Title: A Subtitle</i>. London~: Cass. 2012.
+
+== titre-anglais-chapitre | LTC : titres anglais du chapitre et de l'ouvrage
+% P-38, P-44, T-39 : ponctuation d'origine à l'intérieur du titre seulement
+note 1: <sc>Smith</sc>, John. «~A Chapter: One~» in Ann <sc>Doe</sc> (dir.). <i>A Book: Two</i>. London~: Cass. 2013, p.\,45.
+
+== titre-anglais-web | LTW : titre d'une page web en anglais
+% P-38, P-44, T-39 : ponctuation d'origine à l'intérieur du titre seulement
+note 1: <sc>Smith</sc>, John. «~Web Page: Three~». 2014. URL~: <tt>https://example.org/ltw</tt> [consulté le 4 mai 2023].
+
+== titre-anglais-opcit | LTL : Op. cit. avec un titre anglais
+% P-38, P-44, T-39 : ponctuation d'origine à l'intérieur du titre seulement
+note 3: <sc>Smith</sc>, John. <i>Policy Mix: Evidence from Rules; a Test</i>. <i>Op.~cit.</i>
+
+== titre-anglais-question | LTQ : titre anglais finissant par « ? », avec sous-titre (P-13)
+% P-13 : le deux-points reste, comme pour un titre français
+note 1: <sc>Smith</sc>, John. <i>Why Now?: Facts and Rules</i>. London~: Cass. 2016.

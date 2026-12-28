@@ -491,3 +491,497 @@
   pagetotal = {env. 100},
   bookpagination = {column},
 }
+
+% Champs habituels de biblatex, comme dans un export Zotero (issue #58)
+@online{WD,
+  author = {Blog, Jean},
+  title = {Une page web simple},
+  url = {https://example.org/wd},
+  urldate = {2023-05-04},
+  date = {2018-05-06},
+}
+
+@online{WP,
+  author = {Blog, Jean},
+  title = {Une page avec pubdate},
+  url = {https://example.org/wp},
+  urldate = {2023-05-04},
+  entrysubtype = {website},
+  pubdate = {2019-10-12},
+}
+
+@online{WB,
+  author = {Blog, Jean},
+  title = {Une page aux deux dates},
+  url = {https://example.org/wb},
+  urldate = {2023-05-04},
+  date = {2018-05-06},
+  pubdate = {2020-02-03},
+}
+
+@online{WS,
+  author = {Blog, Jean},
+  title = {Une page sans date},
+  url = {https://example.org/ws},
+  urldate = {2023-05-04},
+}
+
+@online{VD,
+  author = {Blog, Jean},
+  title = {Une vidéo},
+  url = {https://example.org/vd},
+  urldate = {2023-05-04},
+  entrysubtype = {video},
+  date = {2016},
+}
+
+@article{PRD,
+  author = {Lemoine, Anne},
+  title = {Un article de presse},
+  journaltitle = {Journal test},
+  date = {2014-09-16},
+  url = {https://example.org/prd},
+  urldate = {2023-05-04},
+}
+
+@article{PRJ,
+  author = {Lemoine, Anne},
+  title = {Un article du premier},
+  journaltitle = {Journal test},
+  date = {2015-09-01},
+}
+
+@article{ARM,
+  author = {Lemoine, Anne},
+  title = {Un article mensuel},
+  journaltitle = {Revue test},
+  date = {2016-09},
+}
+
+@article{ART2,
+  author = {Lemoine, Anne},
+  title = {Un article saisonnier},
+  journaltitle = {Revue test},
+  monthtext = {print.-été 1993},
+  date = {1993-04},
+}
+
+@book{DI2,
+  editor = {Dupuis, Marc and Noir, Zoé},
+  title = {Ouvrage à plusieurs},
+  location = {Paris},
+  publisher = {Seuil},
+  date = {2007},
+}
+
+@book{DI1,
+  editor = {Dupuis, Marc},
+  title = {Ouvrage dirigé},
+  location = {Paris},
+  publisher = {Seuil},
+  date = {2008},
+}
+
+@book{DIA,
+  author = {Dupuis, Marc},
+  editor = {Noir, Zoé},
+  title = {Œuvres choisies},
+  location = {Paris},
+  publisher = {Seuil},
+  date = {2009},
+}
+
+@book{AU2,
+  author = {Durand, Paul and Martin, Claire},
+  title = {Livre à deux},
+  location = {Paris},
+  publisher = {Seuil},
+  date = {2009},
+}
+
+@book{AU3,
+  author = {Durand, Paul and Martin, Claire and Petit, Luc},
+  title = {Livre à trois},
+  location = {Paris},
+  publisher = {Seuil},
+  date = {2010},
+}
+
+@book{AU4,
+  author = {Durand, Paul and Martin, Claire and Petit, Luc and Roy, Eve},
+  title = {Livre à quatre},
+  location = {Paris},
+  publisher = {Seuil},
+  date = {2011},
+}
+
+@book{ED2,
+  author = {Bernard, Anne},
+  edition = {2},
+  title = {Livre réédité},
+  location = {Paris},
+  publisher = {Seuil},
+  date = {2012},
+}
+
+@book{EDT,
+  author = {Bernard, Anne},
+  edition = {Édition augmentée},
+  title = {Livre augmenté},
+  location = {Paris},
+  publisher = {Seuil},
+  date = {2014},
+}
+
+@collection{COL,
+  editor = {Dupuis, Marc and Noir, Zoé},
+  title = {Recueil à plusieurs},
+  location = {Paris},
+  publisher = {Seuil},
+  date = {2015},
+  pagetotal = {300},
+}
+
+@book{ED1,
+  author = {Bernard, Anne},
+  edition = {1},
+  title = {Livre original},
+  location = {Paris},
+  publisher = {Seuil},
+  date = {2013},
+}
+
+% Sous-titres (P-13) et éditions hors livre (issue #58)
+@book{STB,
+  author    = {Bernard, Anne},
+  title     = {Guide de lecture},
+  subtitle  = {Méthodes et exemples},
+  location  = {Paris},
+  publisher = {Seuil},
+  date      = {2016},
+}
+
+@article{STA,
+  author       = {Bernard, Anne},
+  title        = {Lire un texte},
+  subtitle     = {Quelques obstacles},
+  journaltitle = {Revue test},
+  date         = {2017},
+}
+
+@incollection{STC,
+  author       = {Bernard, Anne},
+  title        = {Écrire un texte},
+  subtitle     = {Quelques conseils},
+  editor       = {Leca, Jean},
+  editortype   = {director},
+  booktitle    = {Dictionnaire de méthode},
+  booksubtitle = {Lire et écrire},
+  edition      = {2},
+  location     = {Paris},
+  publisher    = {Seuil},
+  date         = {2018},
+  pages        = {40-50},
+}
+
+@report{STR,
+  author      = {Bernard, Anne},
+  title       = {La lecture en France},
+  subtitle    = {Bilan annuel},
+  type        = {Étude},
+  edition     = {2},
+  institution = {Institut test},
+  date        = {2019},
+  pagetotal   = {80},
+}
+
+@thesis{STT,
+  author      = {Bernard, Anne},
+  title       = {Lire en public},
+  subtitle    = {Analyse d'une pratique},
+  type        = {Thèse de doctorat},
+  location    = {Rennes},
+  institution = {Rennes 2},
+  date        = {2020},
+  pagetotal   = {400},
+}
+
+@online{STW,
+  author   = {Bernard, Anne},
+  title    = {Lire en ligne},
+  subtitle = {Présentation du projet},
+  date     = {2021},
+  url      = {https://example.org/stw},
+  urldate  = {2023-05-04},
+}
+
+% Sans lieu ou sans éditeur (T-38)
+@book{SL,
+  author    = {Bernard, Anne},
+  title     = {Livre sans lieu},
+  publisher = {Seuil},
+  date      = {2016},
+}
+
+@book{SN,
+  author   = {Bernard, Anne},
+  title    = {Livre sans maison},
+  location = {Paris},
+  date     = {2017},
+}
+
+@book{SLN,
+  author = {Bernard, Anne},
+  title  = {Livre sans rien},
+  date   = {2018},
+}
+
+@incollection{SLC,
+  author     = {Bernard, Anne},
+  title      = {Un chapitre sans lieu},
+  editor     = {Leca, Jean},
+  editortype = {director},
+  booktitle  = {Un livre collectif},
+  publisher  = {Seuil},
+  date       = {2019},
+  pages      = {40-50},
+}
+
+% Plages de dates d'une entrée en ligne (T-34)
+@online{STP,
+  author       = {Blog, Jean},
+  title        = {Une statistique},
+  entrysubtype = {statistic},
+  date         = {2010/2020},
+  url          = {https://example.org/stp},
+  urldate      = {2023-05-04},
+}
+
+@online{OJP,
+  author       = {Blog, Jean},
+  title        = {Un article en ligne},
+  journaltitle = {Revue test},
+  date         = {2014-03/2014-05},
+  url          = {https://example.org/ojp},
+  urldate      = {2023-05-04},
+}
+
+@online{WPL,
+  author  = {Blog, Jean},
+  title   = {Une page suivie},
+  date    = {2015/2018},
+  url     = {https://example.org/wpl},
+  urldate = {2023-05-04},
+}
+
+% Sources en anglais dans un document en français, avec autolang=other
+@book{LAL,
+  author = {Smith, John},
+  title  = {Book without place},
+  langid = {english},
+  date   = {2005},
+}
+
+@book{LAD,
+  editor    = {Smith, John and Doe, Ann},
+  title     = {Edited book},
+  langid    = {english},
+  location  = {London},
+  publisher = {Cass},
+  date      = {2006},
+}
+
+% Autres sources en anglais, et source en français d'un document anglais (T-39)
+@article{LAJ,
+  author       = {Smith, John},
+  title        = {A paper},
+  journaltitle = {Review},
+  langid       = {english},
+  date         = {2014-03-12/2014-03-15},
+  url          = {https://example.org/laj},
+  urldate      = {2023-05-04},
+}
+
+@online{LAM,
+  author       = {Smith, John},
+  title        = {An online paper},
+  journaltitle = {Review},
+  langid       = {english},
+  date         = {2014-03/2014-05},
+  url          = {https://example.org/lam},
+  urldate      = {2023-05-04},
+}
+
+@book{LAE,
+  author    = {Smith, John},
+  title     = {Second book},
+  langid    = {english},
+  edition   = {2},
+  location  = {London},
+  publisher = {Cass},
+  date      = {2008},
+  pagetotal = {300},
+}
+
+@incollection{LAC,
+  author     = {Smith, John},
+  title      = {A chapter},
+  langid     = {english},
+  editor     = {Doe, Ann},
+  editortype = {director},
+  booktitle  = {Collective book},
+  location   = {London},
+  publisher  = {Cass},
+  date       = {2007},
+  pages      = {40-50},
+}
+
+@book{LFR,
+  author    = {Dupont, Jean},
+  title     = {Un livre en français},
+  langid    = {french},
+  location  = {Paris},
+  publisher = {Seuil},
+  date      = {2001},
+}
+
+@book{LDI,
+  editor     = {Doe, Ann},
+  editortype = {director},
+  title      = {Directed book},
+  location   = {London},
+  publisher  = {Cass},
+  date       = {2009},
+}
+
+% Titres étrangers : ponctuation d'origine dans le titre (P-38, P-44, T-39)
+@book{LTL,
+  author    = {Smith, John},
+  title     = {Policy Mix: Evidence from Rules; a Test},
+  langid    = {english},
+  location  = {London},
+  publisher = {Cass},
+  date      = {2010},
+}
+
+@article{LTA,
+  author       = {Smith, John},
+  title        = {Why Now? Facts: a Review},
+  journaltitle = {Review},
+  langid       = {english},
+  date         = {2011},
+}
+
+@book{LTS,
+  author    = {Smith, John},
+  title     = {Main Title},
+  subtitle  = {A Subtitle},
+  langid    = {english},
+  location  = {London},
+  publisher = {Cass},
+  date      = {2012},
+}
+
+@incollection{LTC,
+  author     = {Smith, John},
+  title      = {A Chapter: One},
+  langid     = {english},
+  editor     = {Doe, Ann},
+  editortype = {director},
+  booktitle  = {A Book: Two},
+  location   = {London},
+  publisher  = {Cass},
+  date       = {2013},
+  pages      = {40-50},
+}
+
+@online{LTW,
+  author   = {Smith, John},
+  title    = {Web Page: Three},
+  langid   = {english},
+  date     = {2014},
+  url      = {https://example.org/ltw},
+  urldate  = {2023-05-04},
+}
+
+@book{LTF,
+  author    = {Dupont, Jean},
+  title     = {Un titre : sa suite},
+  langid    = {french},
+  location  = {Paris},
+  publisher = {Seuil},
+  date      = {2015},
+}
+
+% Source en russe (exemple du mainteneur, 2026-12-28), copiée telle quelle
+@inbook{lenin_gosudarstvo_1969,
+  author       = {Ленин, Владимир Ильич},
+  title        = {Государство и революция. Учение марксизма о государстве и задачи пролетариата в революции},
+  booktitle    = {Полное собрание сочинений},
+  edition      = {5},
+  volume       = {33},
+  pages        = {1--120},
+  location     = {Москва},
+  publisher    = {Издательство политической литературы},
+  date         = {1969},
+  origdate     = {1918},
+  langid       = {russian}
+}
+
+% Même œuvre en livre, titre et sous-titre séparés
+@book{LENL,
+  author    = {Ленин, Владимир Ильич},
+  title     = {Государство и революция},
+  subtitle  = {Учение марксизма о государстве},
+  location  = {Москва},
+  publisher = {Издательство политической литературы},
+  date      = {1969},
+  langid    = {russian},
+}
+
+% Second exemple du mainteneur (2026-12-28), copié tel quel
+@book{dostoevsky_prestuplenie_1973,
+  author       = {Достоевский, Фёдор Михайлович},
+  title        = {Преступление и наказание},
+  series       = {Полное собрание сочинений в тридцати томах},
+  volume       = {6},
+  location     = {Ленинград},
+  publisher    = {Наука},
+  date         = {1973},
+  origdate     = {1866},
+  langid       = {russian}
+}
+
+% Exemples du mainteneur en italien (2026-12-28), copiés tels quels
+@book{DanteCommedia,
+  author    = {Alighieri, Dante},
+  title     = {La Divina Commedia},
+  editor    = {Petrocchi, Giorgio},
+  editortype = {editor},
+  publisher = {Einaudi},
+  location  = {Torino},
+  date      = {1975},
+  langid    = {italian}
+}
+
+@inbook{DanteInferno,
+  author     = {Alighieri, Dante},
+  title      = {Inferno},
+  booktitle  = {La Divina Commedia},
+  editor     = {Chiavacci Leonardi, Anna Maria},
+  publisher  = {Mondadori},
+  location   = {Milano},
+  date       = {1991},
+  langid     = {italian}
+}
+
+% Titre anglais qui finit par « ? », avec un sous-titre (P-13, T-39)
+@book{LTQ,
+  author    = {Smith, John},
+  title     = {Why Now?},
+  subtitle  = {Facts and Rules},
+  langid    = {english},
+  location  = {London},
+  publisher = {Cass},
+  date      = {2016},
+}

@@ -29,8 +29,17 @@
 % \textcite et des pilotes appelés pour une citation complète.
 \DeclareDelimFormat{opcitdelim}{\addperiod\space}
 
+% « (dir.) » suit les directeurs en tête d'un livre, comme dans la citation
+% complète (P-14).
 \renewbibmacro*{cite:name}{%
   \printnames{labelname}%
+  \ifboolexpr{
+    test {\scpo@ifbook}
+    and test {\ifnameundef{author}}
+    and not test {\ifnameundef{editor}}
+  }
+    {\usebibmacro{scpo:editorrole}}
+    {}%
   \setunit*{\printdelim{opcitdelim}}}
 
 % Vrai quand la citation qui précède la postnote est une locution (Ibid.,
@@ -281,7 +290,6 @@
 
 % \textcite suspend le suivi, mais le \footcite qu'elle appelle le reprend :
 % elle ne doit pas vider la mémoire.
-\newtoggle{scpo@textcite}
 \renewbibmacro*{textcite:init}{%
   \toggletrue{scpo@textcite}%
   \citetrackerfalse
@@ -385,19 +393,21 @@
     {}}
 
 % Formatage des titres courts en citations (CSL), avec ou sans locution.
-% @article, @incollection, @inbook, @inproceedings et @unpublished gardent les
-% guillemets de biblatex.def, @patent aussi ; @suppbook, @suppcollection et
-% @suppperiodical, sans format dans biblatex.def, les reçoivent ici.
+% Les types cités entre guillemets sont ceux de biblatex.def, et @suppbook,
+% @suppcollection et @suppperiodical. Le titre garde la langue de la source.
+\DeclareFieldFormat
+  [article,inbook,incollection,inproceedings,patent,unpublished]
+  {citetitle}{\mkbibquote{\scpo@titlelang{#1\isdot}}}
 \DeclareFieldFormat[suppbook,suppcollection,suppperiodical]{citetitle}{%
-  \mkbibquote{#1}}
+  \mkbibquote{\scpo@titlelang{#1}}}
 \DeclareFieldFormat{citetitle}{%
   \scpo@titleformat{#1}}
 \DeclareFieldFormat[online]{citetitle}{%
-  \ifboolexpr{ test{\iffieldequalstr{entrysubtype}{website}} }
-    {\mkbibquote{#1}}
+  \scpo@ifwebpage
+    {\mkbibquote{\scpo@titlelang{#1}}}
     {\scpo@titleformat{#1}}}
 \DeclareFieldFormat[thesis]{citetitle}{%
-  \mkbibemph{#1}}
+  \mkbibemph{\scpo@titlelang{#1}}}
 
 % In fullcite, use a comma before postnotes instead of a trailing period.
 \DeclareCiteCommand{\fullcite}

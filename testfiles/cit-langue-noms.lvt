@@ -1,0 +1,16 @@
+% \mkbibnamefamily complétée par l'utilisateur, petites capitales refusées : le
+% choix vaut aussi dans un passage en anglais, sans boucle (P-16, PR #60).
+\documentclass{article}
+\def\SCPOoptions{autolang=other}
+\input{scpo-test}
+\pretocmd{\mkbibnamefamily}{*}{}{\errmessage{commande non modifiable}}
+\DefineBibliographyExtras{french}{\restorecommand\mkbibnamefamily}
+\begin{document}
+
+\CAS{noms-francais}{DIA : commande des noms complétée, passage en français}
+x\VERIFIER\footcite{DIA}
+
+\CAS{noms-anglais}{DIA : commande des noms complétée, passage en anglais}
+\begin{otherlanguage}{english}x\VERIFIER\footcite{DIA}\end{otherlanguage}
+
+\end{document}

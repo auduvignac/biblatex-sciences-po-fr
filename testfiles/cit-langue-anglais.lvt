@@ -1,0 +1,19 @@
+% Document rédigé en anglais, avec autolang=other : pas de régression des petites
+% capitales (P-16) ni de noms internes en gras (T-39, PR #60). La traduction des
+% mentions n'est pas couverte.
+\documentclass{article}
+\def\SCPOoptions{autolang=other}
+\def\SCPOlangues{french,english}
+\input{scpo-test}
+\begin{document}
+
+\CAS{francais-petites-capitales}{LFR : source en français (P-16, T-39)}
+x\VERIFIER\footcite{LFR}
+
+\CAS{director-sans-gras}{LDI : editortype=director : pas de nom interne en gras}
+x\VERIFIER\footcite{LDI}
+
+\CAS{titre-francais}{LTF : titre français dans un document en anglais}
+x\VERIFIER\footcite{LTF}
+
+\end{document}

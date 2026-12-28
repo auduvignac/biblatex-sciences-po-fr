@@ -1,0 +1,133 @@
+% Attendu écrit à la main : guide 2026, CSL note-french, dev/decisions.md.
+
+== web-date | WD : page web avec date complète : l'année seule, titre entre guillemets
+% Guide p. 7 (« 2018 » pour une page du 24 septembre 2018) ; CSL l. 316-318
+note 1: <sc>Blog</sc>, Jean. «~Une page web simple~». 2018. URL~: <tt>https://example.org/wd</tt> [consulté le 4 mai 2023].
+
+== web-pubdate | WP : pubdate complète et entrysubtype=website : l'année seule
+% Même règle pour le champ propre au style
+note 1: <sc>Blog</sc>, Jean. «~Une page avec pubdate~». 2019. URL~: <tt>https://example.org/wp</tt> [consulté le 4 mai 2023].
+
+== web-date-pubdate | WB : date et pubdate : pubdate l'emporte
+% Compatibilité (issue #58)
+note 1: <sc>Blog</sc>, Jean. «~Une page aux deux dates~». 2020. URL~: <tt>https://example.org/wb</tt> [consulté le 4 mai 2023].
+
+== web-sans-date | WS : page web sans date
+% Aucune ponctuation orpheline (P-18)
+note 1: <sc>Blog</sc>, Jean. «~Une page sans date~». URL~: <tt>https://example.org/ws</tt> [consulté le 4 mai 2023].
+
+== video-date | VD : vidéo avec date : titre en italique
+% T-37 : « consultée », accordé avec « vidéo ». Guide p. 6 : « HAS, Chandra. Zotero Reference Manager…. 2016. »
+note 1: <sc>Blog</sc>, Jean. <i>Une vidéo</i>. 2016. URL~: <tt>https://example.org/vd</tt> [consultée le 4 mai 2023].
+
+== presse-date | PRD : article de presse, date complète
+% Guide p. 5 : « Libération. 16 septembre 2014. » ; P-17
+note 1: <sc>Lemoine</sc>, Anne. «~Un article de presse~». <i>Journal test</i>. 16 septembre 2014. URL~: <tt>https://example.org/prd</tt> [consulté le 4 mai 2023].
+
+== presse-premier-jour | PRJ : article de presse du premier du mois : « 1 septembre » (T-32)
+% T-32
+note 1: <sc>Lemoine</sc>, Anne. «~Un article du premier~». <i>Journal test</i>. 1 septembre 2015.
+
+== article-mois | ARM : article avec mois et année
+% La date telle que saisie (issue #58) ; mois en toutes lettres (P-17)
+note 1: <sc>Lemoine</sc>, Anne. «~Un article mensuel~». <i>Revue test</i>. septembre 2016.
+
+== article-monthtext | ART2 : monthtext l'emporte sur date
+% Compatibilité (issue #58)
+note 1: <sc>Lemoine</sc>, Anne. «~Un article saisonnier~». <i>Revue test</i>. print.-été 1993.
+
+== livre-directeurs | DI2 : livre dirigé, sans auteur (P-14)
+% P-14 ; CSL, macro author : insécable devant « (dir.) »
+note 1: <sc>Dupuis</sc>, Marc et Zoé <sc>Noir</sc>~(dir.). <i>Ouvrage à plusieurs</i>. Paris~: Seuil. 2007.
+
+== livre-directeur | DI1 : un seul directeur (P-14)
+% P-14
+note 1: <sc>Dupuis</sc>, Marc~(dir.). <i>Ouvrage dirigé</i>. Paris~: Seuil. 2008.
+
+== livre-auteur-directeur | DIA : auteur et directeur : l'auteur en tête (P-14)
+% P-14 : directeurs en tête seulement sans auteur
+note 1: <sc>Dupuis</sc>, Marc. <i>Œuvres choisies</i>. Paris~: Seuil. 2009.
+
+== opcit-directeurs | DI2, B, DI2 : Op. cit. d'un livre dirigé (P-14, P-35)
+% CSL l. 400-404 : macro author, « (dir.) » compris
+note 3: <sc>Dupuis</sc>, Marc et Zoé <sc>Noir</sc>~(dir.). <i>Ouvrage à plusieurs</i>. <i>Op.~cit.</i>
+
+== auteurs-deux | AU2 : deux auteurs, seul le premier est inversé (P-16)
+% P-16 : « RINDE, Erik et Stein ROKKAN »
+note 1: <sc>Durand</sc>, Paul et Claire <sc>Martin</sc>. <i>Livre à deux</i>. Paris~: Seuil. 2009.
+
+== auteurs-trois | AU3 : trois auteurs, tous imprimés (P-15, P-16)
+% P-15, P-16
+note 1: <sc>Durand</sc>, Paul, Claire <sc>Martin</sc> et Luc <sc>Petit</sc>. <i>Livre à trois</i>. Paris~: Seuil. 2010.
+
+== auteurs-quatre | AU4 : quatre auteurs, trois noms puis et al. (P-15, P-16)
+% P-15, P-16
+note 1: <sc>Durand</sc>, Paul, Claire <sc>Martin</sc>, Luc <sc>Petit</sc>~et al. <i>Livre à quatre</i>. Paris~: Seuil. 2011.
+
+== edition-nombre | ED2 : edition = {2}
+% CSL, macro edition (l. 323-334) et ordinaux (l. 20-22)
+note 1: <sc>Bernard</sc>, Anne. <i>Livre réédité</i>. 2<sup>e</sup>~éd. Paris~: Seuil. 2012.
+
+== edition-texte | EDT : édition en texte, telle quelle
+% Guide p. 3 : « Édition augmentée de 10 chapitres inédits. »
+note 1: <sc>Bernard</sc>, Anne. <i>Livre augmenté</i>. Édition augmentée. Paris~: Seuil. 2014.
+
+== collection-directeurs | COL : ouvrage collectif exporté par Zotero en @collection : comme un livre (P-14, P-25)
+% P-25 : forme la plus proche, celle du livre dirigé
+note 1: <sc>Dupuis</sc>, Marc et Zoé <sc>Noir</sc>~(dir.). <i>Recueil à plusieurs</i>. Paris~: Seuil. 2015. 300~p.
+
+== edition-premiere | ED1 : première édition : « 1re éd. », « re » en exposant (T-36)
+% T-36 : forme française, contre l'ordinal « 1ère » de la CSL (l. 20)
+note 1: <sc>Bernard</sc>, Anne. <i>Livre original</i>. 1<sup>re</sup>~éd. Paris~: Seuil. 2013.
+
+== soustitre-livre | STB : livre avec sous-titre (P-13)
+% P-13 ; guide p. 3 : « Le surréalisme : et autres textes »
+note 1: <sc>Bernard</sc>, Anne. <i>Guide de lecture~: Méthodes et exemples</i>. Paris~: Seuil. 2016.
+
+== soustitre-article | STA : article avec sous-titre (P-13)
+% P-13 : sous-titre dans les guillemets
+note 1: <sc>Bernard</sc>, Anne. «~Lire un texte~: Quelques obstacles~». <i>Revue test</i>. 2017.
+
+== soustitre-chapitre | STC : chapitre : subtitle, booksubtitle et 2e édition, page citée (P-13, T-36)
+% P-13 ; édition entre le titre et le lieu : CSL, bibliographie, macro edition
+note 1: <sc>Bernard</sc>, Anne. «~Écrire un texte~: Quelques conseils~» in Jean <sc>Leca</sc> (dir.). <i>Dictionnaire de méthode~: Lire et écrire</i>. 2<sup>e</sup>~éd. Paris~: Seuil. 2018, p.\,45.
+
+== soustitre-rapport | STR : rapport avec sous-titre et 2e édition (P-13, T-36)
+% P-13 ; ordre de la CSL : numéro, édition, éditeur
+note 1: <sc>Bernard</sc>, Anne. <i>La lecture en France~: Bilan annuel</i>. Étude. 2<sup>e</sup>~éd. Institut test. 2019. 80~p.
+
+== soustitre-these | STT : thèse avec sous-titre (P-13)
+% P-13 ; guide p. 5 : « Débats et mobilisations autour de l'élevage : analyse d'une controverse »
+note 1: <sc>Bernard</sc>, Anne. <i>Lire en public~: Analyse d’une pratique</i>. Thèse de doctorat. Rennes~: Rennes 2. 2020. 400~p.
+
+== soustitre-web | STW : page web avec sous-titre (P-13)
+% P-13 ; titre entre guillemets (T-35)
+note 1: <sc>Bernard</sc>, Anne. «~Lire en ligne~: Présentation du projet~». 2021. URL~: <tt>https://example.org/stw</tt> [consulté le 4 mai 2023].
+
+== sans-lieu | SL : livre sans lieu : [s. l.] (T-38)
+% T-38 ; CSL, macros pub-place et publisher (l. 186-213)
+note 1: <sc>Bernard</sc>, Anne. <i>Livre sans lieu</i>. [s.~l.]~: Seuil. 2016.
+
+== sans-editeur | SN : livre sans éditeur : [s. n.] (T-38)
+% T-38 ; CSL, macros pub-place et publisher (l. 186-213)
+note 1: <sc>Bernard</sc>, Anne. <i>Livre sans maison</i>. Paris~: [s.~n.]. 2017.
+
+== sans-lieu-ni-editeur | SLN : livre sans lieu ni éditeur (T-38)
+% T-38 ; CSL, macros pub-place et publisher (l. 186-213)
+note 1: <sc>Bernard</sc>, Anne. <i>Livre sans rien</i>. [s.~l.]~: [s.~n.]. 2018.
+
+== chapitre-sans-lieu | SLC : chapitre sans lieu, page citée (T-38)
+% T-38 ; CSL, macros pub-place et publisher (l. 186-213)
+note 1: <sc>Bernard</sc>, Anne. «~Un chapitre sans lieu~» in Jean <sc>Leca</sc> (dir.). <i>Un livre collectif</i>. [s.~l.]~: Seuil. 2019, p.\,45.
+
+== plage-statistique | STP : statistique avec une plage d'années (T-34)
+% T-34 : date telle que saisie, plage comprise ; page web : l'année seule
+note 1: <sc>Blog</sc>, Jean. <i>Une statistique</i>. 2010-2020. URL~: <tt>https://example.org/stp</tt> [consulté le 4 mai 2023].
+
+== plage-article-en-ligne | OJP : article en ligne avec une plage de mois (T-34)
+% T-34 : date telle que saisie, plage comprise ; page web : l'année seule
+note 1: <sc>Blog</sc>, Jean. <i>Un article en ligne</i>. <i>Revue test</i> [en ligne]. mars-mai 2014. URL~: <tt>https://example.org/ojp</tt> [consulté le 4 mai 2023].
+
+== plage-web | WPL : page web avec une plage : la première année seule (T-34)
+% T-34 : date telle que saisie, plage comprise ; page web : l'année seule
+note 1: <sc>Blog</sc>, Jean. «~Une page suivie~». 2015. URL~: <tt>https://example.org/wpl</tt> [consulté le 4 mai 2023].

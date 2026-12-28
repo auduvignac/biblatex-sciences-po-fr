@@ -1,0 +1,9 @@
+% Attendu écrit à la main : guide 2026, CSL note-french, dev/decisions.md.
+
+== noms-francais | DIA : commande des noms complétée, passage en français
+% P-16 : une redéfinition par l'utilisateur l'emporte
+note 1: *Dupuis, Marc. <i>Œuvres choisies</i>. Paris~: Seuil. 2009.
+
+== noms-anglais | DIA : commande des noms complétée, passage en anglais
+% Même choix ; ponctuation du passage en anglais
+note 1: *Dupuis, Marc. <i>Œuvres choisies</i>. Paris: Seuil. 2009.

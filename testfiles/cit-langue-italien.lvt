@@ -1,0 +1,18 @@
+% Sources en italien dans un document en français, avec autolang=other (T-39).
+\documentclass{article}
+\def\SCPOoptions{autolang=other}
+\def\SCPOlangues{italian,english,french}
+\input{scpo-test}
+\begin{document}
+
+\CAS{italien-livre}{DanteCommedia : livre en italien, auteur et éditeur scientifique}
+x\VERIFIER\footcite{DanteCommedia}
+
+\CAS{italien-inbook}{DanteInferno : partie de livre en italien, sans pages}
+\ECART{P-25, T-28}
+x\VERIFIER\footcite{DanteInferno}
+
+\CAS{italien-opcit}{DanteInferno, DanteCommedia, DanteInferno : Op. cit., même auteur}
+x\footcite{DanteInferno} y\footcite{DanteCommedia} z\VERIFIER\footcite{DanteInferno}
+
+\end{document}
