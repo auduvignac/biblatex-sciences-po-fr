@@ -511,9 +511,51 @@
     \str_if_in:NVTF \l__scpo_url_str \l__scpo_doi_str {#1} {#2}
   }
 \ExplSyntaxOff
-% Un DOI sans URL devient l'URL ; avec une URL, il n'est gardé que s'il doit être
-% imprimé. Les champs ne sont modifiés que dans le groupe de l'entrée.
+% Avant tout héritage, chaque entrée note sa clé à côté de son URL, de sa date de
+% consultation et de son DOI : un champ hérité (crossref) porte la clé d'une autre
+% entrée. Un champ venu de @xdata n'est pas marqué : il compte comme propre.
+\DeclareStyleSourcemap{%
+  \maps[datatype=bibtex]{%
+    \map{%
+      \pernottype{xdata}%
+      \step[fieldsource=url, final]%
+      \step[fieldsource=entrykey]%
+      \step[fieldset=urlowner, origfieldval]}%
+    \map{%
+      \pernottype{xdata}%
+      \step[fieldsource=urldate, final]%
+      \step[fieldsource=entrykey]%
+      \step[fieldset=urldateowner, origfieldval]}%
+    \map{%
+      \pernottype{xdata}%
+      \step[fieldsource=doi, final]%
+      \step[fieldsource=entrykey]%
+      \step[fieldset=doiowner, origfieldval]}}}
+% {<url, urldate ou doi>}{<vrai>}{<faux>}
+\newcommand*{\scpo@ifinherited}[1]{%
+  \iffieldundef{#1owner}
+    {\@secondoftwo}
+    {\edef\scpo@field{\detokenize\expandafter{\expanded{\thefield{#1owner}}}}%
+     \edef\scpo@entrykey{\detokenize\expandafter{\expanded{\thefield{entrykey}}}}%
+     \ifdefequal{\scpo@field}{\scpo@entrykey}
+       {\@secondoftwo}
+       {\@firstoftwo}}}
+% Une date de consultation héritée ne vaut pas pour une adresse propre (#1 : url
+% ou doi).
+\newcommand*{\scpo@checkurldate}[1]{%
+  \ifboolexpr{
+    test {\scpo@ifinherited{urldate}}
+    and not test {\scpo@ifinherited{#1}}
+  }
+    {\clearfield{urlyear}}
+    {}}
+% Un DOI sans URL devient l'URL. Avec une URL, il n'est gardé que s'il est propre
+% à l'entrée, absent de l'URL, et si doi=true ou si l'URL est celle de l'ensemble.
+% Les champs ne sont modifiés que dans le groupe de l'entrée.
 \newbibmacro*{scpo:setdoi}{%
+  \iffieldundef{url}
+    {\scpo@checkurldate{doi}}
+    {\scpo@checkurldate{url}}%
   \iffieldundef{doi}
     {}
     {\scpo@preparedoi
@@ -521,9 +563,16 @@
        {\iffieldundef{url}
           {\restorefield{url}{\scpo@doiurl}%
            \clearfield{doi}}
-          {\ifcsequal{etb@tgl@bbx:doi}{scpo@doidefault}
+          {\ifboolexpr{
+             test {\scpo@ifinherited{doi}}
+             or test {\scpo@ifdoiinurl}
+             or (
+               test {\ifcsequal{etb@tgl@bbx:doi}{scpo@doidefault}}
+               and not test {\scpo@ifinherited{url}}
+             )
+           }
              {\clearfield{doi}}
-             {\scpo@ifdoiinurl{\clearfield{doi}}{}}}}
+             {}}}
        {\clearfield{doi}}}}
 
 \newcommand*{\printonlineaccess}{%

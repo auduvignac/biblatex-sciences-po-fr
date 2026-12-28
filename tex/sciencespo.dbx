@@ -26,3 +26,9 @@
 \DeclareDatamodelFields[type=field,datatype=literal]{pubday}
 \DeclareDatamodelFields[type=field,datatype=date]{updatedate}
 \DeclareDatamodelEntryfields[online]{institution,journaltitle,platform,duration,pubdate,pubyear,pubmonth,pubday,updatedate}
+
+% Entree d'ou viennent l'URL, sa date de consultation et le DOI : la reference
+% elle-meme, ou l'ensemble dont elle herite par crossref (T-43). Champs internes,
+% remplis par le style.
+\DeclareDatamodelFields[type=field,datatype=verbatim]{urlowner,urldateowner,doiowner}
+\DeclareDatamodelEntryfields{urlowner,urldateowner,doiowner}
