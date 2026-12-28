@@ -5,7 +5,9 @@
 % effet sans autolang, sans langid, dans la langue en cours, ou si le document
 % n'a pas charge la langue. Le style place la ponctuation avec les reglages de
 % biblatex pour cette langue (abx@extras@<langue>), que \foreignlanguage seul ne
-% charge pas.
+% charge pas. babel retablit aussi les codes d'espacement de LaTeX, qui
+% confondent « ? » et « . » : \frenchspacing et \nonfrenchspacing, redefinis par
+% biblatex dans une reference, remettent les siens (« Why Now?: Facts »).
 \providetoggle{scpo@autolang}
 \providecommand*{\scpo@ifxpgloaded}[1]{%
   \begingroup
@@ -34,7 +36,9 @@
 \providerobustcmd{\scpo@titlelang}[1]{%
   \scpo@ifforeign
     {\expandafter\foreignlanguage\expandafter{\scpo@langid}{%
-       \csuse{abx@extras@\scpo@langid}#1}}
+       \csuse{abx@extras@\scpo@langid}%
+       \ifnumgreater{\sfcode`\.}{2000}{\nonfrenchspacing}{\frenchspacing}%
+       #1}}
     {#1}}
 
 % \scpo@langencoding : avec pdfTeX, le nom, le lieu ou l'editeur en cyrillique
