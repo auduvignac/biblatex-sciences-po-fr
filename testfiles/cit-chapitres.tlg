@@ -79,3 +79,27 @@ note 1: <sc>Martin</sc>, Claire. «~Communication~» in Jean <sc>Leca</sc> (dir.
 == partie-date-origine | PLR : date d'origine
 % T-44 ; guide p. 3 : « [1927] 2018 »
 note 1: <sc>Martin</sc>, Claire. «~Partie rééditée~» in <i>Livre entier</i>. Paris~: Seuil. [1927] 2012, p.~7.
+
+== communication-congres | COE : colloque : nom, lieu et dates
+% T-44
+note 1: <sc>Martin</sc>, Claire. «~Communication au congrès~» in Jean <sc>Leca</sc> (dir.). <i>Actes du colloque</i>. Congrès de science politique, Grenoble, 7-9 juillet 2015. Paris~: Seuil. 2016, p.~7.
+
+== communication-lieu | COV : colloque : lieu et date seuls
+% T-44
+note 1: <sc>Martin</sc>, Claire. «~Communication sans nom de congrès~» in Jean <sc>Leca</sc> (dir.). <i>Actes du colloque</i>. Grenoble, 8 juillet 2015. Paris~: Seuil. 2016, p.~7.
+
+== partie-auteur-directeur | PLE : livre avec auteur et directeur
+% T-44
+note 1: <sc>Martin</sc>, Claire. «~Partie dirigée d’un autre~» in Paul <sc>Dupont</sc>. <i>Livre entier</i>. Jean <sc>Leca</sc> (dir.). Paris~: Seuil. 2012, p.~7.
+
+== livre-repris | PLL : @bookinbook, comme un chapitre
+% T-44, P-25
+note 1: <sc>Martin</sc>, Claire. «~Livre repris~» in <i>Œuvres complètes</i>. Paris~: Seuil. 2012, vol.~2, p.~7.
+
+== partie-note | PNO : note après la collection, avant l'URL
+% T-26
+note 1: <sc>Martin</sc>, Claire. «~Partie annotée~» in <i>Livre entier</i>. Paris~: Seuil. 2012, p.~7. (Collection test). Tiré à part. URL~: <tt>https://example.org/pno</tt> [consulté le 4 avril 2023].
+
+== livre-repris-opcit | PLL, B, PLL[45] : Op. cit. d'un livre repris
+% P-35, T-14
+note 3: <sc>Martin</sc>, Claire. «~Livre repris~». <i>Op.~cit.</i> p.~45.

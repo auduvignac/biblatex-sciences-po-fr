@@ -190,7 +190,7 @@ Le styliste ne modifie jamais `testfiles/`, pas même pour retirer une marque
 | `cit-articles` | articles : volume, numéro et pages, avec ou sans date (T-41, issue #66) |
 | `cit-champs` | champs habituels de biblatex (`date`, `editor`, `edition`, plusieurs auteurs), en citation complète ; mois en toutes lettres (issues #58 et #61) |
 | `cit-tomes` | livres en plusieurs tomes : `volume`, `volumes`, `maintitle` (T-42, issue #62) |
-| `cit-chapitres` | chapitres, `@inbook`, `@suppbook`, `@inproceedings` (P-25, T-28, T-42, issue #68) |
+| `cit-chapitres` | chapitres, `@inbook`, `@suppbook`, `@bookinbook`, `@inproceedings` (P-25, T-28, T-42, T-44, issue #68) |
 | `cit-doi`, `cit-doi-option`, `cit-doi-false` | DOI et URL, par défaut, avec `doi=true` et avec `doi=false` (T-43, issue #62) |
 | `cit-langue-russe`, `cit-langue-italien` | sources en russe et en italien dans un document en français (T-39) |
 | `cit-langue-variante`, `cit-langue-noms` | variante de langue (`british`) ; commande des noms modifiée par l'utilisateur (T-39, P-16) |
