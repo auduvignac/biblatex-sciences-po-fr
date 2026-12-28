@@ -381,7 +381,7 @@
     \printtext{%
       \iffieldundef{updatemonth}{}{%
         \iffieldundef{updateday}{}{\printfield{updateday}\space}%
-        \mkbibmonth{\thefield{updatemonth}}\space}%
+        \scpo@month{updatemonth}\space}%
       \printfield{updateyear}}%
   }%
 }
