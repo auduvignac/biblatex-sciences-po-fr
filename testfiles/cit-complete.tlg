@@ -40,22 +40,22 @@ note 1: <sc>Martin</sc>, Claire. «~Un article en ligne~». <i>Revue test</i>. 2
 == chapitre-complet | CH : chapitre sans page citée (T-28)
 % Guide p. 4 : « Droz. 2017, p. 103‑110 » (T-28), « (dir.) »
 note 1: <sc>Martin</sc>, Claire. «~La démocratie en question~» in Jean <sc>Leca</sc> (dir.). <i>Un livre collectif</i>. Paris~: Seuil. 2010, p.~10‑20.
-actuel: note 1: <sc>Martin</sc>, Claire. «~La démocratie en question~» in Jean <sc>Leca</sc>. <i>Un livre collectif</i>. Paris~: Seuil. 2010. p.~10-20.
+actuel: note 1: <sc>Martin</sc>, Claire. «~La démocratie en question~» in Jean <sc>Leca</sc> (dir.). <i>Un livre collectif</i>. Paris~: Seuil. 2010, p.~10-20.
 
 == dictionnaire-complet | DIC : entrée de dictionnaire avec auteur (P-26)
 % Guide p. 6 : « SUWAJ, Patrycja J. « Administration Theory » in … (dir.). … 2011, p. 24‑26. »
 note 1: <sc>Durand</sc>, Paul. «~Démocratie~» in Jean <sc>Leca</sc> (dir.). <i>Encyclopédie politique</i>. Paris~: Seuil. 2011, p.~24‑26.
-actuel: note 1: <sc>Durand</sc>, Paul. <i>Démocratie</i> in Jean <sc>Leca</sc>. <i>Encyclopédie politique</i>. Paris~: Seuil. 2011. p.~24-26.
+actuel: note 1: <sc>Durand</sc>, Paul. <i>Démocratie</i> in Jean <sc>Leca</sc> (dir.). <i>Encyclopédie politique</i>. Paris~: Seuil. 2011, p.~24-26.
 
 == dictionnaire-page | DIC[25] : la page remplace celles de l'entrée, après une virgule (T-16)
 % T-16 : virgule devant la page (CSL l. 239-259)
 note 1: <sc>Durand</sc>, Paul. «~Démocratie~» in Jean <sc>Leca</sc> (dir.). <i>Encyclopédie politique</i>. Paris~: Seuil. 2011, p.\,25.
-actuel: note 1: <sc>Durand</sc>, Paul. <i>Démocratie</i> in Jean <sc>Leca</sc>. <i>Encyclopédie politique</i>. Paris~: Seuil. 2011, p.\,25.
+actuel: note 1: <sc>Durand</sc>, Paul. <i>Démocratie</i> in Jean <sc>Leca</sc> (dir.). <i>Encyclopédie politique</i>. Paris~: Seuil. 2011, p.\,25.
 
 == dictionnaire-sans-auteur-page | DICSA[31] : entrée sans auteur ni directeur, avec page (T-16, P-26)
 % Guide p. 5 : « « Art collection » in Encyclopædia Britannica. … 2009. » ; T-16
 note 1: «~Collection~» in <i>Encyclopédie des arts</i>. Paris~: Seuil. 2009, p.\,31.
-actuel: note 1: <i>Collection</i> in. <i>Encyclopédie des arts</i>. Paris~: Seuil. 2009, p.\,31.
+actuel: note 1: <i>Collection</i> in <i>Encyclopédie des arts</i>. Paris~: Seuil. 2009, p.\,31.
 
 == these-page | TH[45] : thèse, la page remplace le nombre de pages (T-16)
 % T-16 ; CSL : yearpage traite thesis comme book (l. 214-238)
@@ -97,7 +97,6 @@ note 1: <sc>Bernard</sc>, Anne. <i>Livre au total saisi</i>. Paris~: Seuil. 2009
 == chapitre-sans-annee-page | CHN[45] : chapitre sans année, pas de virgule orpheline (P-18, T-16)
 % P-18 ; T-28 pour « (dir.) »
 note 1: <sc>Martin</sc>, Claire. «~Un chapitre sans date~» in Jean <sc>Leca</sc> (dir.). <i>Un livre collectif</i>. Paris~: Seuil. p.\,45.
-actuel: note 1: <sc>Martin</sc>, Claire. «~Un chapitre sans date~» in Jean <sc>Leca</sc>. <i>Un livre collectif</i>. Paris~: Seuil. p.\,45.
 
 == ensemble-page | ENS[45] : ensemble (@set), la page une seule fois, sur le dernier membre (T-16)
 % T-16, comme \footcite[45]{A,B} : le premier membre garde son nombre de pages
@@ -107,7 +106,6 @@ note 1: <sc>Bernard</sc>, Anne. <i>Tome premier</i>. Paris~: Seuil. 2013. 210~p.
 % T-16 : la page citée précède l'œuvre liée, qui garde son nombre de pages. Ni
 % le guide ni la CSL ne prévoient d'œuvre liée ; forme de @inbook : P-25
 note 1: <sc>Bernard</sc>, Anne. «~Une partie liée~» in <i>Livre entier</i>. Paris~: Seuil. 2012, p.\,45. <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100~p.
-actuel: note 1: <sc>Bernard</sc>, Anne (2012). «~Une partie liée~». In~: <i>Livre entier</i>. Paris~: Seuil, p.~40-50, p.~45. <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. 100~p.
 
 == livre-url-texte | LU dans le texte : sans point final après l'URL (T-06)
 % T-06 : le point imprimé après l'URL reste dans le texte
@@ -125,12 +123,10 @@ note 1: <sc>Bernard</sc>, Anne. <i>Livre à crochets</i>. Paris~: Seuil. 2010. [
 == ensemble-meme-auteur | ENSI : ensemble de deux inbook du même auteur, nom répété, sans tiret (P-25)
 % P-25 : forme du chapitre ; le nom ne devient jamais « — »
 note 1: <sc>Bernard</sc>, Anne. «~Partie un~» in <i>Livre entier</i>. Paris~: Seuil. 2015\,; <sc>Bernard</sc>, Anne. «~Partie deux~» in <i>Livre entier</i>. Paris~: Seuil. 2016.
-actuel: note 1: <sc>Bernard</sc>, Anne (2015). «~Partie un~». In~: <i>Livre entier</i>. Paris~: Seuil\,; <sc>Bernard</sc>, Anne (2016). «~Partie deux~». In~: <i>Livre entier</i>. Paris~: Seuil.
 
 == liee-ensemble-page | RELS[45] : œuvre liée à un ensemble, la page une seule fois (T-16)
 % T-16, comme liee-page ; P-25 : forme de @inbook
 note 1: <sc>Bernard</sc>, Anne. «~Une partie liée à un ensemble~» in <i>Livre entier</i>. Paris~: Seuil. 2018, p.\,45. <sc>Bernard</sc>, Anne. <i>Tome premier</i>. Paris~: Seuil. 2013. 210~p.\,; <sc>Bernard</sc>, Anne. <i>Tome second</i>. Paris~: Seuil. 2014. 220~p.
-actuel: note 1: <sc>Bernard</sc>, Anne (2018). «~Une partie liée à un ensemble~». In~: <i>Livre entier</i>. Paris~: Seuil, p.~40-50, p.~45. <sc>Bernard</sc>, Anne. <i>Tome premier</i>. Paris~: Seuil. 2013. 210~p.\,; <sc>Bernard</sc>, Anne. <i>Tome second</i>. Paris~: Seuil. 2014. 220~p.
 
 == these-pagetotal-feuillets | THF : thèse comptée en feuillets, tel quel (T-30)
 % T-30 : « p. » seulement si la valeur finit par un nombre

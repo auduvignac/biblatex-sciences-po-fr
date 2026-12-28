@@ -137,6 +137,8 @@
 % la valeur implicite de biblatex. Un autre editortype garde son libellé.
 \newbibmacro*{scpo:editorrole}{%
   \setunit{\addnbspace}%
+  \usebibmacro{scpo:role}}
+\newbibmacro*{scpo:role}{%
   \printtext[parens]{%
     \ifboolexpr{
       test {\iffieldundef{editortype}}
@@ -162,9 +164,9 @@
 \DeclareFieldFormat[thesis]{title}{\mkbibemph{\scpo@titlelang{#1}}}
 % Mêmes formats que biblatex.def, dans la langue de la source
 \DeclareFieldFormat
-  [article,inbook,incollection,inproceedings,patent,unpublished]
+  [article,bookinbook,inbook,incollection,inproceedings,patent,suppbook,unpublished]
   {title}{\mkbibquote{\scpo@titlelang{#1\isdot}}}
-\DeclareFieldFormat[suppbook,suppcollection,suppperiodical]{title}{%
+\DeclareFieldFormat[suppcollection,suppperiodical]{title}{%
   \scpo@titlelang{#1}}
 \DeclareFieldFormat{booktitle}{\mkbibemph{\scpo@titlelang{#1}}}
 \DeclareFieldFormat{maintitle}{\mkbibemph{\scpo@titlelang{#1}}}
@@ -189,15 +191,17 @@
     {}
     {\printtext[title]{%
        \usebibmacro{scpo:title+subtitle}{title}{subtitle}}}}
-% Titre de l'ensemble avant celui du tome (T-42), jamais répété
-\newbibmacro*{scpo:maintitle}{%
+% Titre de l'ensemble avant celui du tome (T-42), jamais répété (#1 : title ou
+% booktitle)
+\newbibmacro*{scpo:maintitle}[1]{%
   \ifboolexpr{
     test {\iffieldundef{maintitle}}
-    or test {\iffieldsequal{maintitle}{title}}
+    or test {\iffieldsequal{maintitle}{#1}}
   }
     {}
     {\printtext[maintitle]{%
-       \usebibmacro{scpo:title+subtitle}{maintitle}{mainsubtitle}}}}
+       \usebibmacro{scpo:title+subtitle}{maintitle}{mainsubtitle}}%
+     \newunit\newblock}}
 \newbibmacro*{scpo:booktitle}{%
   \iffieldundef{booktitle}
     {}
@@ -208,7 +212,6 @@
   \ifinteger{#1}
     {\mkbibordedition{#1}\addnbspace\biblcsstring{edition}}
     {#1\isdot}}
-\DeclareFieldFormat[incollection]{pages}{#1}
 \DeclareFieldFormat[article]{pages}{#1}
 \DeclareFieldFormat[thesis]{pages}{%
   \ifnumeral{#1}
@@ -256,6 +259,22 @@
        {\mkpagetotal[bookpagination]{#1}}
        {\mkpagetotal[bookpagination][\scpo@pagetotaltext{#1}]{2}}}
     {#1}}
+% Pages d'un chapitre : « p. » (ou l'unité de bookpagination), au singulier même
+% pour une plage (P-28), devant un nombre arabe ou romain (« 7 », « S45-S50 »,
+% « xii ») ; tout autre texte est imprimé tel quel (« non paginé »).
+\ExplSyntaxOn
+\cs_new_protected:Npn \scpo@ifpagenumber #1#2#3
+  {
+    \exp_args:Nne \regex_match:nnTF
+      { \A [\{\[\(\s]* [A-Za-z]{0,2} (?: \- | \\bibrangedash\ )? \d } { \tl_to_str:n {#1} }
+      {#2}
+      { \ifnumerals {#1} {#2} {#3} }
+  }
+\ExplSyntaxOff
+\DeclareFieldFormat[incollection]{pages}{%
+  \scpo@ifpagenumber{#1}
+    {\mkpageprefix[bookpagination][\scpo@pagetotaltext{#1}]{2}}
+    {#1}}
 \DeclareFieldFormat[report]{pages}{%
   \ifnumeral{#1}
     {p\adddot\addnbspace#1}
@@ -265,13 +284,6 @@
 \DeclareFieldFormat[online]{volume}{#1}
 \DeclareFieldFormat[online]{number}{#1}
 \DeclareFieldFormat[online]{pages}{#1}
-\DeclareFieldFormat[incollection]{editortype}{%
-  \ifboolexpr{
-    test {\ifbibstring{#1}}
-    or test {\ifstrequal{#1}{director}}
-  }
-    {\scpo@bibstring{\bibstring}{#1}}
-    {#1}}
 \DeclareFieldFormat[incollection]{url}{\url{#1}}
 \DeclareFieldFormat[article]{url}{\url{#1}}
 \DeclareFieldFormat[book,mvbook,collection,mvcollection]{url}{\url{#1}}
@@ -286,9 +298,13 @@
   \DeclareFieldAlias[suppperiodical]{#1}[article]{#1}}
 \docsvlist{volume,number,pages,issuetitle,issuetitlelabel,doi,url}
 \def\do#1{%
+  \DeclareFieldAlias[inbook]{#1}[incollection]{#1}%
+  \DeclareFieldAlias[bookinbook]{#1}[incollection]{#1}%
+  \DeclareFieldAlias[suppbook]{#1}[incollection]{#1}%
+  \DeclareFieldAlias[inproceedings]{#1}[incollection]{#1}%
   \DeclareFieldAlias[inreference]{#1}[incollection]{#1}%
   \DeclareFieldAlias[suppcollection]{#1}[incollection]{#1}}
-\docsvlist{pages,editortype,doi,url}
+\docsvlist{volume,volumes,chapter,pages,doi,url}
 \DeclareFieldFormat[online]{pubdate}{\mkbibdatelong{#1}}
 \DeclareFieldFormat[online]{updatedate}{\mkbibdatelong{#1}}
 \ExplSyntaxOn
@@ -327,14 +343,15 @@
   \iffieldbibstring{#1}
     {\bibstring{\thefield{#1}}}
     {\dateeraprintpre{#1}\stripzeros{\thefield{#1}}}}
-\newbibmacro*{scpo:fulldate}{%
-  \iffieldundef{year}
+% [<préfixe>] : date de publication par défaut, « event » pour un colloque
+\newbibmacro*{scpo:fulldate}[1][]{%
+  \iffieldundef{#1year}
     {}
     {\begingroup
      \let\abx@bibmonth\biblclstring
      \let\abx@bibyeardivision\biblclstring
      \let\mkbibdatelong\scpo@mkfulldate
-     \printtext{\mkdaterangecomp{}}%
+     \printtext{\mkdaterangecomp{#1}}%
      \endgroup}}
 
 % --- MACROS DATES ET ACCÈS POUR LES ENTRÉES EN LIGNE ---
@@ -552,12 +569,32 @@
 % Un DOI sans URL devient l'URL. Avec une URL, il n'est gardé que s'il est propre
 % à l'entrée, absent de l'URL, et si doi=true ou si l'URL est celle de l'ensemble.
 % Les champs ne sont modifiés que dans le groupe de l'entrée.
+% Sans URL ni DOI, un identifiant arXiv, Handle, JSTOR ou PubMed (eprint) devient
+% l'URL (T-44), sauf avec eprint=false : mêmes adresses que biblatex.def.
+\csdef{scpo@eprint@arxiv}{https://arxiv.org/\abx@arxivpath/}
+\csdef{scpo@eprint@hdl}{https://hdl.handle.net/}
+\csdef{scpo@eprint@jstor}{http://www.jstor.org/stable/}
+\csdef{scpo@eprint@pubmed}{http://www.ncbi.nlm.nih.gov/pubmed/}
+\newcommand*{\scpo@seteprint}{%
+  \lowercase\expandafter{\expandafter\def\expandafter\scpo@eprinttype
+    \expandafter{\expanded{\thefield{eprinttype}}}}%
+  \ifboolexpr{
+    togl {bbx:eprint}
+    and test {\iffieldundef{url}}
+    and not test {\iffieldundef{eprint}}
+    and test {\ifcsdef{scpo@eprint@\scpo@eprinttype}}
+  }
+    {\savefield{eprint}{\scpo@field}%
+     \edef\scpo@field{%
+       \csuse{scpo@eprint@\scpo@eprinttype}\unexpanded\expandafter{\scpo@field}}%
+     \restorefield{url}{\scpo@field}}
+    {}}
 \newbibmacro*{scpo:setdoi}{%
   \iffieldundef{url}
     {\scpo@checkurldate{doi}}
     {\scpo@checkurldate{url}}%
   \iffieldundef{doi}
-    {}
+    {\scpo@seteprint}
     {\scpo@preparedoi
      \iftoggle{bbx:doi}
        {\iffieldundef{url}
@@ -681,15 +718,16 @@
 % nombre romain ; toute autre valeur est imprimée telle quelle (« hors-série »).
 % Le tiret demi-cadratin et le trait d'union insécable sont lus comme « - » pour
 % le test : \ifnumerals ne les reconnaît pas avec tous les moteurs.
+% \scpo@ifnumberfield{<champ>}{<vrai>}{<faux>}
 \ExplSyntaxOn
-\cs_new_protected:Npn \scpo@ifissuenumber #1#2
+\cs_new_protected:Npn \scpo@ifnumberfield #1#2#3
   {
-    \savefield {number} { \l_tmpa_tl }
+    \savefield {#1} { \l_tmpa_tl }
     \tl_replace_all:Nnn \l_tmpa_tl {–} {-}
     \tl_replace_all:Nnn \l_tmpa_tl {‑} {-}
     \exp_args:Nne \regex_match:nnTF { \A [\{\s]* \d } { \tl_to_str:N \l_tmpa_tl }
-      {#1}
-      { \exp_args:NV \ifnumerals \l_tmpa_tl {#1} {#2} }
+      {#2}
+      { \exp_args:NV \ifnumerals \l_tmpa_tl {#2} {#3} }
   }
 % Majuscule au début du champ #1, dans le groupe courant
 \cs_new_protected:Npn \scpo@capitalizefield #1
@@ -707,7 +745,7 @@
     {\printtext{#1ol.\addnbspace\printfield{volume}}}%
   \iffieldundef{number}
     {}
-    {\scpo@ifissuenumber
+    {\scpo@ifnumberfield{number}
        {\iffieldundef{volume}
           {\printtext{#2\textsuperscript{o}\addnbspace\printfield{number}}}
           {\setunit{\addspace}%
@@ -777,6 +815,7 @@
   \ifboolexpr{
     togl {scpo@locator}
     and test {\iffieldequals{entrykey}{\scpo@locatorkey}}
+    and not bool {scpo@locatorprinted}
     and not test {\iffieldundef{related}}
   }
     {\setunit{\printdelim{postnotedelim}}%
@@ -816,20 +855,24 @@
     {\printfield{pages}}
     {\printfield{pagetotal}}}
 
-% Livre ou chapitre : « Lieu : Éditeur », sinon « [s. l.] » et « [s. n.] » (T-38)
-\newbibmacro*{scpo:location+publisher}{%
+% Livre ou chapitre : « Lieu : Éditeur », sinon « [s. l.] » et « [s. n.] » (T-38) ;
+% #1 : liste qui tient lieu d'éditeur
+\newbibmacro*{scpo:location+publisher}[1][publisher]{%
   \iflistundef{location}
     {\printtext[brackets]{\scpo@bibstring{\biblcstring}{sinelocation}}}
     {\printlist{location}}%
   \setunit{\addcolon\space}%
-  \iflistundef{publisher}
+  \iflistundef{#1}
     {\printtext[brackets]{\scpo@bibstring{\biblcstring}{sinenomine}}}
-    {\printlist{publisher}}}
+    {\printlist{#1}}}
 
 % Tome d'un livre (T-42) : « 2015, vol. 2 », « 2015, vol. 55/33 » (total, puis
-% tome), « 2015, 55 vol. » ; sans date « Seuil. Vol. 2 » (#1 : v ou V).
-\DeclareFieldFormat[book,mvbook,collection,mvcollection]{volume}{#1}
-\DeclareFieldFormat[book,mvbook,collection,mvcollection]{volumes}{#1}
+% tome), « 2015, vol. 2.1 » (partie d'un tome), « 2015, 55 vol. » ; sans date « Seuil. Vol. 2 » (#1 : v ou V).
+\DeclareFieldFormat[book,mvbook,collection,mvcollection,incollection]{volume}{#1}
+\DeclareFieldFormat[book,mvbook,collection,mvcollection,incollection]{volumes}{#1}
+% « chap. 3 » ; une valeur en texte est imprimée telle quelle (T-44)
+\DeclareFieldFormat[incollection]{chapter}{%
+  \scpo@ifnumberfield{chapter}{\bibstring{chapter}\addnbspace}{}#1}
 \newcommand*{\scpo@bookvolume}[1]{%
   \iffieldundef{volume}
     {\iffieldundef{volumes}
@@ -838,7 +881,8 @@
     {\printtext{%
        #1ol.\addnbspace
        \iffieldundef{volumes}{}{\printfield{volumes}/}%
-       \printfield{volume}}}}
+       \printfield{volume}%
+       \printfield{part}}}}
 \newbibmacro*{scpo:bookvolume}{%
   \ifboolexpr{
     test {\iffieldundef{year}}
@@ -847,6 +891,25 @@
     {\setunit{\adddot\space}\scpo@bookvolume{V}}
     {\setunit{\isdot\addcomma\space}\scpo@bookvolume{v}}}
 
+% « 2014-2016 » pour une plage d'années, sans les mois (T-44) ; #1 : préfixe
+\newbibmacro*{scpo:year}[1][]{%
+  \printfield{#1year}%
+  \ifboolexpr{
+    test {\iffieldundef{#1endyear}}
+    or test {\iffieldsequal{#1year}{#1endyear}}
+  }
+    {}
+    {\printtext{\bibdaterangesep\printfield{#1endyear}}}}
+% « [1866] 1973, vol. 6 »
+\newbibmacro*{scpo:year+volume}{%
+  \setunit{\adddot\space}%
+  \iffieldundef{origyear}
+    {}
+    {\printtext[brackets]{\usebibmacro{scpo:year}[orig]}%
+     \setunit{\addspace}}%
+  \usebibmacro{scpo:year}%
+  \usebibmacro{scpo:bookvolume}}
+
 % --- DRIVER POUR LIVRE (@book) ---
 \DeclareBibliographyDriver{book}{%
   \usebibmacro{bibindex}%
@@ -854,8 +917,7 @@
   \usebibmacro{scpo:setdoi}%
   \usebibmacro{scpo:author+editor}%
   \newunit\newblock%
-  \usebibmacro{scpo:maintitle}%
-  \newunit\newblock%
+  \usebibmacro{scpo:maintitle}{title}%
   \usebibmacro{scpo:title}%
   \newunit\newblock%
   \ifnameundef{translator}{}{%
@@ -867,10 +929,7 @@
   \printfield{edition}%
   \newunit\newblock%
   \usebibmacro{scpo:location+publisher}%
-  \iffieldundef{origyear}
-    {\adddot\space\printfield{year}}%
-    {\adddot\space\printtext{\mkbibbrackets{\printfield{origyear}}}\space\printfield{year}}%
-  \usebibmacro{scpo:bookvolume}%
+  \usebibmacro{scpo:year+volume}%
   \setunit{\adddot\space}%
   \printfield{note}%
   \setunit{\adddot\space}%
@@ -890,6 +949,57 @@
 \DeclareBibliographyAlias{collection}{book}
 
 % --- DRIVER POUR CHAPITRE (@incollection) ---
+% « in Jean LECA (dir.). Livre », « in Paul DUPONT. Livre » pour le livre d'un
+% autre auteur (bookauthor) ; les directeurs suivent alors le titre du livre.
+\newbibmacro*{scpo:chaptereditor}{%
+  \ifnameundef{editor}
+    {}
+    {\printnames[given-family]{editor}%
+     \setunit{\addspace}%
+     \usebibmacro{scpo:role}%
+     \setunit{\adddot\space}}}
+\newbibmacro*{scpo:in}{%
+  \ifboolexpr{
+    test {\iffieldundef{booktitle}}
+    and test {\iffieldundef{maintitle}}
+    and test {\ifnameundef{editor}}
+    and (
+      test {\ifnameundef{bookauthor}}
+      or test {\ifnamesequal{author}{bookauthor}}
+    )
+  }
+    {}
+    {\setunit{\addspace}%
+     \printtext{\midsentence\bibstring{in}}%
+     \setunit{\addspace}%
+     \ifnameundef{bookauthor}
+       {\usebibmacro{scpo:chaptereditor}}
+       {\ifnamesequal{author}{bookauthor}
+          {}
+          {\printnames[given-family]{bookauthor}%
+           \setunit{\adddot\space}}}}}
+% Colloque : « Congrès de science politique, Grenoble, 7-9 juillet 2015 » (T-44)
+\newbibmacro*{scpo:event}{%
+  \printfield{eventtitle}%
+  \setunit*{\addcomma\space}%
+  \printfield{venue}%
+  \setunit*{\addcomma\space}%
+  \usebibmacro{scpo:fulldate}[event]}
+% « 2010, chap. 3 », « 2010, p. 45 », « Vol. 2, p. 45 », mais « Seuil. Chap. 3 » et
+% « Seuil. p. 45 » sans année ni tome (P-18)
+\newcommand*{\scpo@chapterpunct}{%
+  \ifboolexpr{
+    test {\iffieldundef{year}}
+    and test {\iffieldundef{origyear}}
+    and test {\iffieldundef{volume}}
+    and test {\iffieldundef{volumes}}
+  }
+    {\adddot\space\bibsentence}% majuscule même après « PUF. »
+    {\isdot\addcomma\space}}
+\newcommand*{\scpo@chapterpagespunct}{%
+  \iffieldundef{chapter}
+    {\scpo@chapterpunct}
+    {\isdot\addcomma\space}}
 \DeclareBibliographyDriver{incollection}{%
   \usebibmacro{bibindex}%
   \usebibmacro{begentry}%
@@ -897,33 +1007,54 @@
   \printnames{author}%
   \newunit\newblock%
   \usebibmacro{scpo:title}%
-  {\renewcommand*{\newunitpunct}{\addspace}\newunit}%
-  \bibstring{in}\space%
-  \printnames[given-family]{editor}%
-  \iffieldundef{editortype}{}{\addspace\mkbibparens{\printfield{editortype}}}%
-  \setunit{\addperiod\space}%
+  \usebibmacro{scpo:in}%
+  \usebibmacro{scpo:maintitle}{booktitle}%
   \usebibmacro{scpo:booktitle}%
+  \newunit\newblock%
+  \ifnameundef{bookauthor}
+    {}
+    {\usebibmacro{scpo:chaptereditor}}%
+  \newunit\newblock%
+  \ifnameundef{translator}
+    {}
+    {\printtext{\bibstring{bytranslator}\addspace}%
+     \printnames[given-family]{translator}}%
+  \newunit\newblock%
+  \usebibmacro{scpo:event}%
   \newunit\newblock%
   \printfield{edition}%
   \newunit\newblock%
-  \usebibmacro{scpo:location+publisher}%
-  \adddot\space%
-  \printfield{year}%
-  % « 2010, p. 45 », mais « Seuil. p. 45 » sans année (P-18)
-  \usebibmacro{scpo:pages}{\iffieldundef{year}{\adddot}{\addcomma}\space}{%
-    \adddot%
-    \addspace%
-    \iffieldpages{pages}
-      {\printtext{\bibstring{pages}\addnbspace}}
-      {\printtext{\bibstring{page}\addnbspace}}%
-    \printfield{pages}}%
+  \iflistundef{publisher}
+    {\usebibmacro{scpo:location+publisher}[organization]}
+    {\usebibmacro{scpo:location+publisher}}%
+  \usebibmacro{scpo:year+volume}%
+  \setunit{\scpo@chapterpunct}%
+  \printfield{chapter}%
+  \setunit{\scpo@chapterpagespunct}%
+  \usebibmacro{scpo:pages}{\scpo@chapterpagespunct}{%
+    \iffieldundef{pages}
+      {}
+      {\printtext{\midsentence\printfield{pages}}}}%
   \iffieldundef{series}
     {}
-    {\adddot\space\mkbibparens{\printfield{series}%
-      \iffieldundef{number}{}{\addcomma\space\printfield{number}}}}%
-  \iffieldundef{url}{}{\adddot\space\printonlineaccess}%
+    {\setunit{\adddot\space}%
+     \printtext[parens]{\printfield{series}%
+       \iffieldundef{number}{}{\addcomma\space\printfield{number}}}}%
+  \newunit\newblock%
+  \printfield{note}%
+  \iffieldundef{url}{}{\newunit\newblock\printonlineaccess}%
+  \newunit\newblock%
+  \iftoggle{bbx:related}
+    {\usebibmacro{related:init}%
+     \usebibmacro{related}}
+    {}%
   \usebibmacro{finentry}%
 }
+
+% Partie de livre et communication : comme un chapitre (P-25, T-44). @suppbook et
+% @bookinbook suivent @inbook.
+\DeclareBibliographyAlias{inbook}{incollection}
+\DeclareBibliographyAlias{inproceedings}{incollection}
 
 % Date d'un article (T-34) ; monthtext, propre au style, l'emporte.
 \newbibmacro*{scpo:articledate}{%

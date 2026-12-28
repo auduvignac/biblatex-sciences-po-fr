@@ -1,6 +1,6 @@
 # Écarts connus du style
 
-*Dernière mise à jour : 2026-12-28, 32 écarts, 3 cas à décider, 1 cas hors périmètre.*
+*Dernière mise à jour : 2026-12-28, 27 écarts, 2 cas à décider, 1 cas hors périmètre.*
 
 Ce document explique les écarts connus que la CI signale (job `conformite` rouge tant qu'il en reste, décision T-11). Il est **tenu à jour par le testeur** : chaque fois qu'il ajoute une marque `\ECART` ou en retire une (protocole de `testfiles/README.md`), il met ce fichier à jour dans le même commit. En cas de désaccord, la suite de tests fait foi : `make check SCPO_VERBOSE=1` et le rapport `build/l3build/test/<test>.xetex.rapport` donnent l'état exact.
 
@@ -52,7 +52,8 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
   | LNP, LCF, LCO | BERNARD, Anne. *Livre sans pagination* (`non paginé`) ; *Livre à cahier final* (`204 [viii]`) ; *Livre en colonnes* (`env. 100`, `bookpagination = {column}`) |
   | WD à VD, PRD à ART2, DI1, DI2, DIA, AU2 à AU4, ED1, ED2, EDT, COL, STB à STW, SL à SLC, STP, OJP, WPL, LAL à LAM, LFR, LDI, LTL à LTF, LTQ, LENL, MVI à MMJ, exemples russes et italiens du mainteneur | champs habituels de biblatex (`cit-champs`, `cit-langue` et variantes, issues #58 et #61) : pages web, presse, livres dirigés, plusieurs auteurs, éditions, sous-titres, sans lieu ou sans éditeur |
   | RVN à RDO, RBI à RHV, RLI | MARTIN, Claire. Articles avec ou sans volume, numéro, date et pages (`cit-articles`, T-41, issue #66) ; RLI est un `@online` avec `journaltitle` |
-  | TOM à TOE, TOC, TLI, TLC ; DOU, DOS, DOR, DOP, DOA, DAC, DPX, DRV, TCD, TCS, TCU, ENV | DUPUIS, Marc. Livres en plusieurs tomes (`cit-tomes`, T-42) ; livres et article avec DOI (`cit-doi`, `cit-doi-option`, `cit-doi-false`, T-43), issue #62 |
+  | TOM à TOE, TOC, TLI, TLC, TPT, TDA ; DOU, DOS, DOR, DOP, DOA, DAC, DPX, DRV, TCD, TCS, TCU, ENV | DUPUIS, Marc. Livres en plusieurs tomes (`cit-tomes`, T-42) ; livres et article avec DOI (`cit-doi`, `cit-doi-option`, `cit-doi-false`, T-43), issue #62 |
+  | CPD à CPX, CPE, PLD à PLR, PLE, PLL, PNO, PTR, PTC, PCH, PCP, PPT, PSL, PCL, PNN, PDA, COM, COE, COV, COG, ARX, ARY | MARTIN, Claire. Chapitres, parties de livre et communication (`cit-chapitres`, issue #68) |
   | N | DURAND, Paul. *Réponse*, dont le champ `note` contient `\cite[12]{B}` (hors périmètre, T-23) |
 
 - **Notation** : « A, B, A » veut dire trois notes successives citant A, puis B, puis A. La note examinée est la dernière. « A[45] » cite A avec la page 45. Les noms en majuscules (DUPONT) sont en petites capitales dans le PDF.
@@ -62,20 +63,19 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
 | Cause | Ce qui ne va pas | Cas | Nombre |
 |---|---|---|---|
 | [T-05](#t-05--une-citation-dans-le-texte-compte-pour-les-notes) | une citation dans le texte n'est pas « déjà citée » pour les notes | seq15, 15b, 16 | 3 |
-| [P-28, T-28, P-26](#p-28-t-28-p-26--articles-chapitres-entrées-de-dictionnaire) | forme d'un article, d'un chapitre, d'une entrée de dictionnaire | article-complet (T-19), chapitre-complet (T-28, T-19), chapitre-page et chapitre-sans-annee-page (T-28), dictionnaire-complet (P-26, T-28, T-19), dictionnaire-page (P-26, T-28), dictionnaire-sans-auteur-page (P-26) | 7 |
-| [P-25](#p-25--types-hors-guide-inbook) | `@inbook` : forme standard de biblatex au lieu de celle d'un chapitre | ensemble-meme-auteur (P-25), liee-page et liee-ensemble-page (P-25, T-16), italien-inbook (P-25, T-28) | 4 |
+| [P-28, T-28, P-26](#p-28-t-28-p-26--articles-chapitres-entrées-de-dictionnaire) | forme d'un article, d'un chapitre, d'une entrée de dictionnaire | article-complet (T-19), chapitre-complet (T-19), dictionnaire-complet (P-26, T-19), dictionnaire-page et dictionnaire-sans-auteur-page (P-26) | 5 |
 | [T-06](#t-06--point-final-après-une-url-dans-le-texte) | point final après une URL dans le corps du texte | livre-url-texte | 1 |
 | [T-04](#t-04--op-cit-dun-rapport-ou-dune-page-web-sans-auteur) | rapport ou page web sans auteur : pas de petites capitales | seq17-opcit, seq19, opcit-rapport-court, loccit-web, fin-note-titre-exclamation, rapport-complet-page | 6 |
 | [T-18](#t-18--titre-qui-finit-par----ou---) | point absent après un titre entre guillemets qui finit par « ? » ou « ! » (issue #50) | opcit-titre-question, opcit-titre-exclamation (avec T-04) | 2 |
-| [T-19](#t-19--plages-de-pages) | plage de pages : trait d'union simple, plage abrégée non développée | opcit-plage, opcit-plage-abregee, ibid-plage | 3 |
+| [T-19](#t-19--plages-de-pages) | plage de pages : trait d'union simple, plage abrégée non développée | opcit-plage, opcit-plage-abregee, ibid-plage, russe-inbook-complet | 4 |
 | [T-21](#t-21--page-après-un-sigle) | « DPT, p. 45 » au lieu de « DPT. p. 45 » | sigle-page, sigle-opcit, sigle-meme-page | 3 |
 | [T-12](#t-12--textcite--le-nom-dans-lordre-naturel) | `\textcite` : « DUPONT, Jean¹ » au lieu de « Jean Dupont¹ » | seq23e | 1 |
 | [T-01](#t-01--contenu-composé-plusieurs-fois) | *Ibid.* après une note libre, dans un contenu composé plusieurs fois (`beamer`, `amsmath`) | equation-note-libre | 1 |
 | [T-07](#seq23--citations-dans-le-corps-du-texte-t-07) | *Ibid.* dans le corps du texte | seq23 | 1 |
 
-La colonne « Nombre » compte les cas de la colonne « Cas », c'est-à-dire ceux qui relèvent surtout de cette cause ; un cas n'y figure qu'une fois. Le total par point, chaque cas étant compté sous chacun de ses points, est celui du résumé de la CI (par exemple, T-19 : 3 cas listés + article-complet, chapitre-complet et dictionnaire-complet = 6).
+La colonne « Nombre » compte les cas de la colonne « Cas », c'est-à-dire ceux qui relèvent surtout de cette cause ; un cas n'y figure qu'une fois. Le total par point, chaque cas étant compté sous chacun de ses points, est celui du résumé de la CI (par exemple, T-19 : 4 cas listés + article-complet, chapitre-complet et dictionnaire-complet = 7).
 
-**Attention aux dépendances** : beaucoup de cas ne passeront qu'après **plusieurs** corrections. seq15b ne passera qu'avec T-05 **et** T-07, dictionnaire-complet qu'avec trois corrections. Le [tableau final](#ce-quil-faut-pour-que-chaque-cas-passe) indique, pour chaque cas, toutes les corrections nécessaires.
+**Attention aux dépendances** : beaucoup de cas ne passeront qu'après **plusieurs** corrections. seq15b ne passera qu'avec T-05 **et** T-07, dictionnaire-complet qu'avec deux corrections. Le [tableau final](#ce-quil-faut-pour-que-chaque-cas-passe) indique, pour chaque cas, toutes les corrections nécessaires.
 
 ---
 
@@ -132,30 +132,19 @@ Forme de la citation complète, sans et avec page citée ; la page citée elle-m
 
 | Cas | Attendu | Obtenu |
 |---|---|---|
-| chapitre-page | … in Jean LECA (dir.). … 2010, p. 15. | … in Jean LECA. … 2010, p. 15. |
-| chapitre-sans-annee-page | … in Jean LECA (dir.). *Un livre collectif*. Paris : Seuil. p. 45. | … in Jean LECA. … Seuil. p. 45. |
-| dictionnaire-page | … « Démocratie » in Jean LECA (dir.). … 2011, p. 25. | … *Démocratie* in Jean LECA. … 2011, p. 25. |
-| dictionnaire-sans-auteur-page | « Collection » in *Encyclopédie des arts*. … | *Collection* in. *Encyclopédie des arts*. … |
+| dictionnaire-page | … « Démocratie » in Jean LECA (dir.). … 2011, p. 25. | … *Démocratie* in Jean LECA (dir.). … 2011, p. 25. |
+| dictionnaire-sans-auteur-page | « Collection » in *Encyclopédie des arts*. … | *Collection* in *Encyclopédie des arts*. … |
 | article-complet | MARTIN, Claire. « Un article ». *Revue test*. 2015, vol. 3 nº 1. p. 1‑5. | … *Revue test*. 2015, vol. 3 nº 1. p. 1-5. (trait d'union sécable) |
-| chapitre-complet | MARTIN, Claire. « La démocratie en question » in Jean LECA (dir.). *Un livre collectif*. Paris : Seuil. 2010, p. 10‑20. | … in Jean LECA. … 2010. p. 10-20. |
-| dictionnaire-complet | DURAND, Paul. « Démocratie » in Jean LECA (dir.). *Encyclopédie politique*. Paris : Seuil. 2011, p. 24‑26. | … *Démocratie* in Jean LECA. … 2011. p. 24-26. |
+| chapitre-complet | MARTIN, Claire. « La démocratie en question » in Jean LECA (dir.). *Un livre collectif*. Paris : Seuil. 2010, p. 10‑20. | … 2010, p. 10-20. (trait d'union sécable) |
+| dictionnaire-complet | DURAND, Paul. « Démocratie » in Jean LECA (dir.). *Encyclopédie politique*. Paris : Seuil. 2011, p. 24‑26. | … *Démocratie* in Jean LECA (dir.). … 2011, p. 24-26. |
 
 **Où ça se joue** : pilotes `article` et `incollection` de `sciencespo.bbx` ; `@inreference` n'a pas de pilote propre (repli de biblatex sur `incollection`), d'où l'italique du titre.
 
 ---
 
-## P-25 — Types hors guide : `@inbook`
+## P-25, T-28, T-44 — Chapitres et parties de livre : corrigé
 
-**Règle** (`decisions.md`, P-25) : un type que le guide ne montre pas prend la forme Sciences Po la plus proche, ici celle du chapitre.
-
-| Cas | Attendu | Obtenu |
-|---|---|---|
-| liee-page | BERNARD, Anne. « Une partie liée » in *Livre entier*. Paris : Seuil. 2012, p. 45. DUPONT, Jean. … | BERNARD, Anne (2012). « Une partie liée ». In : *Livre entier*. Paris : Seuil, p. 40-50, p. 45. DUPONT, Jean. … (`@inbook` : forme standard de biblatex) |
-| liee-ensemble-page | BERNARD, Anne. « Une partie liée à un ensemble » in *Livre entier*. Paris : Seuil. 2018, p. 45. BERNARD, Anne. *Tome premier*. … 210 p. ; … 220 p. | BERNARD, Anne (2018). « … ». In : *Livre entier*. Paris : Seuil, p. 40-50, p. 45. … (membres conformes) |
-| ensemble-meme-auteur | BERNARD, Anne. « Partie un » in *Livre entier*. Paris : Seuil. 2015 ; BERNARD, Anne. « Partie deux » … 2016. | BERNARD, Anne (2015). « Partie un ». In : … ; BERNARD, Anne (2016). « Partie deux ». In : … |
-| italien-inbook | ALIGHIERI, Dante. « Inferno » in Anna Maria CHIAVACCI LEONARDI (dir.). *La Divina Commedia*. Milano : Mondadori. 1991. | ALIGHIERI, Dante (1991). « Inferno ». In : *La Divina Commedia*. Sous la dir. d’Anna Maria CHIAVACCI LEONARDI. Milano : Mondadori. |
-
-Ces cas gardent aussi une autre règle, déjà conforme : la page citée reste sur l'œuvre citée, et le nom d'un auteur répété dans un ensemble n'est jamais remplacé par un tiret.
+Issue #68 : « (dir.) », virgule devant les pages, tome et date d'origine ; `@inbook`, `@suppbook`, `@bookinbook` et `@inproceedings` prennent la forme d'un chapitre. Sont devenus conformes : chapitre-page, chapitre-sans-annee-page, liee-page, liee-ensemble-page, ensemble-meme-auteur, italien-inbook. chapitre-complet et russe-inbook-complet n'attendent plus que T-19. Vérifié par `cit-chapitres`.
 
 ---
 
@@ -280,15 +269,11 @@ Huit `\cite` successifs **dans le texte** : A, A, A2, B, A, A[45], B, A[45]. Seu
 | Cas | Corrections nécessaires |
 |---|---|
 | article-complet | T-19 |
-| chapitre-page, chapitre-sans-annee-page | T-28 (« (dir.) ») |
-| ensemble-meme-auteur | P-25 |
-| italien-inbook | P-25 + T-28 |
-| liee-page, liee-ensemble-page | P-25 + T-16 |
 | livre-url-texte | T-06 |
 | equation-note-libre | T-01 |
-| chapitre-complet | T-28 + T-19 |
-| dictionnaire-page | P-26 + T-28 |
-| dictionnaire-complet | P-26 + T-28 + T-19 |
+| chapitre-complet, russe-inbook-complet | T-19 |
+| dictionnaire-page | P-26 |
+| dictionnaire-complet | P-26 + T-19 |
 | dictionnaire-sans-auteur-page | P-26 |
 | sigle-page, sigle-opcit, sigle-meme-page | T-21 |
 | seq23e | T-12 |
@@ -301,7 +286,7 @@ Huit `\cite` successifs **dans le texte** : A, A, A2, B, A, A[45], B, A[45]. Seu
 | seq23 | T-07 |
 
 **Ordre suggéré pour le styliste** :
-1. La forme des chapitres (T-28) et des entrées de dictionnaire (P-26), avec les plages (T-19, y compris article-complet) : 10 cas passent ; `@inbook` (P-25, avec T-16) : 3 cas de plus.
+1. Le titre des entrées de dictionnaire (P-26) et les plages (T-19).
 2. T-04, T-21, T-12, T-18 (issue #50) : des corrections ciblées, 12 cas ; T-06 après une URL, 1 cas.
 3. T-05, T-07 : la logique texte/notes, la plus délicate (réglage des trackers), 4 cas.
 

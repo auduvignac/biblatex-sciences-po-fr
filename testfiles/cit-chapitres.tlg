@@ -1,0 +1,157 @@
+% Attendu écrit à la main : guide 2026, CSL note-french, dev/decisions.md.
+
+== chapitre-directeur | CPD : un directeur, sans editortype
+% Guide p. 4 ; T-28
+note 1: <sc>Martin</sc>, Claire. «~Chapitre dirigé~» in Jean <sc>Leca</sc> (dir.). <i>Livre collectif</i>. Paris~: Seuil. 2012, p.~7.
+
+== chapitre-directeurs | CPM : deux directeurs
+% Guide p. 4 : « Hubert BONIN et Bertrand BLANCHETON (dir.) » ; T-40
+note 1: <sc>Martin</sc>, Claire. «~Chapitre à deux directeurs~» in Jean <sc>Leca</sc> et Ann <sc>Doe</sc> (dir.). <i>Livre collectif</i>. Paris~: Seuil. 2012, p.~7.
+
+== chapitre-sans-directeur | CPS : sans directeur, pas de point après « in »
+% P-18
+note 1: <sc>Martin</sc>, Claire. «~Chapitre sans directeur~» in <i>Livre collectif</i>. Paris~: Seuil. 2012, p.~7.
+
+== chapitre-sans-pages | CPN : sans pages, pas de « p. » orphelin
+% P-18
+note 1: <sc>Martin</sc>, Claire. «~Chapitre sans pages~» in Jean <sc>Leca</sc> (dir.). <i>Livre collectif</i>. Paris~: Seuil. 2012.
+
+== chapitre-sans-annee | CPA : sans année
+% P-18
+note 1: <sc>Martin</sc>, Claire. «~Chapitre sans année~» in Jean <sc>Leca</sc> (dir.). <i>Livre collectif</i>. Paris~: Seuil. p.~7.
+
+== chapitre-collection | CPC : collection après les pages
+% Guide p. 4
+note 1: <sc>Martin</sc>, Claire. «~Chapitre en collection~» in Jean <sc>Leca</sc> (dir.). <i>Livre collectif</i>. Paris~: Seuil. 2012, p.~7. (Collection test).
+
+== chapitre-tome | CPV : tome et nombre total de volumes
+% T-42
+note 1: <sc>Martin</sc>, Claire. «~Chapitre d’un tome~» in Jean <sc>Leca</sc> (dir.). <i>Livre collectif</i>. Paris~: Seuil. 2012, vol.~3/2, p.~7.
+
+== chapitre-relie | CPX : relié à son ouvrage par crossref : DOI et URL
+% T-43
+note 1: <sc>Martin</sc>, Claire. «~Chapitre relié~» in Jean <sc>Leca</sc> (dir.). <i>Livre collectif relié</i>. Paris~: Seuil. 2012, p.~7. DOI~: <tt>10.1000/cpx</tt>. URL~: <tt>https://example.org/cpe</tt> [consulté le 4 avril 2023].
+
+== partie-directeur | PLD : @inbook avec directeur
+% P-25
+note 1: <sc>Martin</sc>, Claire. «~Partie dirigée~» in Jean <sc>Leca</sc> (dir.). <i>Livre entier</i>. Paris~: Seuil. 2012, p.~7.
+
+== partie-autre-auteur | PLB : livre d'un autre auteur, sans « (dir.) »
+% Issue #68, règle 1
+note 1: <sc>Martin</sc>, Claire. «~Préface~» in Paul <sc>Dupont</sc>. <i>Livre entier</i>. Paris~: Seuil. 2012, p.~7.
+
+== partie-meme-auteur | PLS : livre du même auteur, non répété
+% Issue #68, règle 1
+note 1: <sc>Martin</sc>, Claire. «~La crise~» in <i>Livre entier</i>. Paris~: Seuil. 2012, p.~7.
+
+== partie-tome | PLT : édition et tome
+% T-42 : « 2012, vol. 33, p. 1‑120 »
+note 1: <sc>Martin</sc>, Claire. «~Partie d’un tome~» in <i>Livre entier</i>. 5<sup>e</sup>~éd. Paris~: Seuil. 2012, vol.~33, p.~7.
+
+== partie-tome-page | PLT[45] : la page citée remplace les pages
+% T-16, T-42
+note 1: <sc>Martin</sc>, Claire. «~Partie d’un tome~» in <i>Livre entier</i>. 5<sup>e</sup>~éd. Paris~: Seuil. 2012, vol.~33, p.\,45.
+
+== partie-tome-sans-date | PLO : tome sans date
+% T-42 : « Seuil. Vol. 2 »
+note 1: <sc>Martin</sc>, Claire. «~Partie d’un tome sans date~» in <i>Livre entier</i>. Paris~: Seuil. Vol.~2, p.~7.
+
+== partie-ensemble | PLM : titre de l'ensemble en premier
+% T-42
+note 1: <sc>Martin</sc>, Claire. «~Partie d’un ensemble~» in <i>Œuvre entière</i>. <i>Livre entier</i>. Paris~: Seuil. 2012, vol.~2, p.~7.
+
+== partie-url | PLU : URL et date de consultation
+% P-17
+note 1: <sc>Martin</sc>, Claire. «~Partie en ligne~» in <i>Livre entier</i>. Paris~: Seuil. 2012, p.~7. URL~: <tt>https://example.org/plu</tt> [consulté le 4 avril 2023].
+
+== partie-doi | PLI : DOI seul, imprimé comme URL
+% T-43
+note 1: <sc>Martin</sc>, Claire. «~Partie avec DOI~» in <i>Livre entier</i>. Paris~: Seuil. 2012, p.~7. URL~: <tt>https://doi.org/10.1000/pli</tt>.
+
+== postface | PLP : @suppbook, même forme
+% P-25
+note 1: <sc>Martin</sc>, Claire. «~Postface~» in Paul <sc>Dupont</sc>. <i>Livre entier</i>. Paris~: Seuil. 2012, p.~7.
+
+== communication | COM : @inproceedings, forme d'un chapitre
+% Issue #68, règle 3
+note 1: <sc>Martin</sc>, Claire. «~Communication~» in Jean <sc>Leca</sc> (dir.). <i>Actes du colloque</i>. Paris~: Seuil. 2012, p.~7.
+
+== partie-date-origine | PLR : date d'origine
+% T-44 ; guide p. 3 : « [1927] 2018 »
+note 1: <sc>Martin</sc>, Claire. «~Partie rééditée~» in <i>Livre entier</i>. Paris~: Seuil. [1927] 2012, p.~7.
+
+== communication-congres | COE : colloque : nom, lieu et dates
+% T-44
+note 1: <sc>Martin</sc>, Claire. «~Communication au congrès~» in Jean <sc>Leca</sc> (dir.). <i>Actes du colloque</i>. Congrès de science politique, Grenoble, 7-9 juillet 2015. Paris~: Seuil. 2016, p.~7.
+
+== communication-lieu | COV : colloque : lieu et date seuls
+% T-44
+note 1: <sc>Martin</sc>, Claire. «~Communication sans nom de congrès~» in Jean <sc>Leca</sc> (dir.). <i>Actes du colloque</i>. Grenoble, 8 juillet 2015. Paris~: Seuil. 2016, p.~7.
+
+== partie-auteur-directeur | PLE : livre avec auteur et directeur
+% T-44
+note 1: <sc>Martin</sc>, Claire. «~Partie dirigée d’un autre~» in Paul <sc>Dupont</sc>. <i>Livre entier</i>. Jean <sc>Leca</sc> (dir.). Paris~: Seuil. 2012, p.~7.
+
+== livre-repris | PLL : @bookinbook, comme un chapitre
+% T-44, P-25
+note 1: <sc>Martin</sc>, Claire. «~Livre repris~» in <i>Œuvres complètes</i>. Paris~: Seuil. 2012, vol.~2, p.~7.
+
+== partie-note | PNO : note après la collection, avant l'URL
+% T-26
+note 1: <sc>Martin</sc>, Claire. «~Partie annotée~» in <i>Livre entier</i>. Paris~: Seuil. 2012, p.~7. (Collection test). Tiré à part. URL~: <tt>https://example.org/pno</tt> [consulté le 4 avril 2023].
+
+== livre-repris-opcit | PLL, B, PLL[45] : Op. cit. d'un livre repris
+% P-35, T-14
+note 3: <sc>Martin</sc>, Claire. «~Livre repris~». <i>Op.~cit.</i> p.~45.
+
+== partie-traducteur | PTR : traducteur après le titre du livre
+% Guide p. 3 : « Traduit par Olivier MANNONI. Paris : Payot. » ; T-40
+note 1: <sc>Martin</sc>, Claire. «~Partie traduite~» in <i>Livre entier</i>. Traduit par Isabelle <sc>Kalinowski</sc>. Paris~: Seuil. 2012, p.~7.
+
+== chapitre-traducteurs | PTC : directeur et deux traducteurs
+% Guide p. 3 ; T-40
+note 1: <sc>Martin</sc>, Claire. «~Chapitre traduit~» in Jean <sc>Leca</sc> (dir.). <i>Livre collectif</i>. Traduit par Isabelle <sc>Kalinowski</sc> et Zoé <sc>Noir</sc>. Paris~: Seuil. 2012, p.~7.
+
+== communication-organisation | COG : organisation à la place de l'éditeur absent
+% T-44
+note 1: <sc>Martin</sc>, Claire. «~Communication sans éditeur~» in <i>Actes du colloque</i>. Grenoble~: AFSP. 2015, p.~7.
+
+== partie-chapitre | PCH : numéro de chapitre, sans pages
+% T-44, T-20
+note 1: <sc>Martin</sc>, Claire. «~Partie numérotée~» in <i>Livre entier</i>. Paris~: Seuil. 2012, chap.~3.
+
+== partie-chapitre-pages | PCP : numéro de chapitre et pages
+% T-44, T-20
+note 1: <sc>Martin</sc>, Claire. «~Partie numérotée et paginée~» in <i>Livre entier</i>. Paris~: Seuil. 2012, chap.~3, p.~7.
+
+== partie-chapitre-page-citee | PCP[45] : la page citée remplace les pages, pas le chapitre
+% T-44, T-16
+note 1: <sc>Martin</sc>, Claire. «~Partie numérotée et paginée~» in <i>Livre entier</i>. Paris~: Seuil. 2012, chap.~3, p.\,45.
+
+== partie-demi-tome | PPT : partie d'un tome
+% T-44
+note 1: <sc>Martin</sc>, Claire. «~Partie d’un demi-tome~» in <i>Livre entier</i>. Paris~: Seuil. 2014, vol.~2.1, p.~7.
+
+== communication-arxiv | ARX : identifiant arXiv imprimé comme URL
+% T-44, T-43
+note 1: <sc>Martin</sc>, Claire. «~Prépublication~» in <i>Actes du colloque</i>. Paris~: Seuil. 2012. URL~: <tt>https://arxiv.org/abs/1706.03762</tt>.
+
+== communication-arxiv-doi | ARY : arXiv et DOI : DOI seul, comme URL
+% T-44, T-43
+note 1: <sc>Martin</sc>, Claire. «~Prépublication avec DOI~» in <i>Actes du colloque</i>. Paris~: Seuil. 2012. URL~: <tt>https://doi.org/10.1000/ary</tt>.
+
+== partie-sans-livre | PSL : même auteur, sans titre de livre : pas de « in » orphelin
+% P-18
+note 1: <sc>Martin</sc>, Claire. «~Partie sans livre~». Paris~: Seuil. 2012.
+
+== partie-colonnes | PCL : pagination en colonnes
+% T-30
+note 1: <sc>Martin</sc>, Claire. «~Partie en colonnes~» in <i>Livre entier</i>. Paris~: Seuil. 2012, col.~120.
+
+== partie-non-paginee | PNN : pages en texte libre, sans « p. »
+% T-30, T-20
+note 1: <sc>Martin</sc>, Claire. «~Partie non paginée~» in <i>Livre entier</i>. Paris~: Seuil. 2012, non paginé.
+
+== partie-annees | PDA : plage d'années
+% T-44, T-34
+note 1: <sc>Martin</sc>, Claire. «~Partie d’une série d’années~» in <i>Livre entier</i>. Paris~: Seuil. 2014-2016, 3~vol., p.~7.
