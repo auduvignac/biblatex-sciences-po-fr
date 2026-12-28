@@ -23,6 +23,32 @@
   \ifcsdef{xpg@loaded}
     {\scpo@ifxpgloaded{#1}}
     {\ifcsdef{extras#1}}}
+% Variantes d'une meme langue : a defaut de la langue exacte, une variante
+% chargee par le document convient (langid=english, document avec british), sauf
+% si le document est lui-meme dans une variante de cette langue : rien a changer.
+\def\do#1{%
+  \def\scpo@variants{#1}%
+  \forcsvlist{\scpo@setvariants}{#1}}
+\providecommand*{\scpo@setvariants}[1]{\cslet{scpo@variants@#1}\scpo@variants}
+\do{english,american,british,USenglish,usenglish,UKenglish,ukenglish,%
+  canadian,australian,newzealand}
+\do{french,francais,frenchb,acadian,canadien}
+\do{german,ngerman,austrian,naustrian,swissgerman,nswissgerman}
+\do{portuguese,portuges,brazilian,brazil}
+\providecommand*{\scpo@tryvariant}[1]{%
+  \ifdefempty{\scpo@langid}
+    {\scpo@iflanguageloaded{#1}{\def\scpo@langid{#1}}{}}
+    {}}
+\providecommand*{\scpo@findvariant}{%
+  \letcs\scpo@variants{scpo@variants@\scpo@langid}%
+  \let\scpo@langid\@empty
+  \ifboolexpr{
+    test {\ifdefvoid{\scpo@variants}}
+    or test {\ifcsequal{scpo@variants}{scpo@variants@\languagename}}
+  }
+    {}
+    {\expandafter\forcsvlist\expandafter\scpo@tryvariant
+       \expandafter{\scpo@variants}}}
 % {<vrai>}{<faux>} : langue de la source utilisable, retenue dans \scpo@langid
 \providecommand{\scpo@ifforeign}{%
   \ifboolexpr{
@@ -31,7 +57,12 @@
     and not test {\iffieldequals{langid}{\languagename}}
   }
     {\edef\scpo@langid{\thefield{langid}}%
-     \expandafter\scpo@iflanguageloaded\expandafter{\scpo@langid}}
+     \expandafter\scpo@iflanguageloaded\expandafter{\scpo@langid}
+       {}
+       {\scpo@findvariant}%
+     \ifdefempty{\scpo@langid}
+       {\@secondoftwo}
+       {\@firstoftwo}}
     {\@secondoftwo}}
 \providerobustcmd{\scpo@titlelang}[1]{%
   \scpo@ifforeign
