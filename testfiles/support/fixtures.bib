@@ -1091,3 +1091,9 @@
 @book{DAC, author={Dupuis, Marc}, location={Paris}, publisher={Seuil}, title={DOI accentué}, date={2016}, doi={https://doi.org/10.1000/caf%C3%A9}}
 @book{DPX, author={Dupuis, Marc}, location={Paris}, publisher={Seuil}, title={DOI préfixe}, date={2016}, doi={10.1000/12}, url={https://doi.org/10.1000/123}}
 @review{DRV, author={Dupuis, Marc}, title={Compte rendu}, journaltitle={Revue test}, date={2016}, volume={3}, number={1}, pages={7}, doi={10.1000/drv}, url={https://example.org/drv}}
+
+% Tome relié à son ensemble par crossref : URL héritée et DOI propre (T-43)
+@book{TCD, crossref={ENV}, author={Dupuis, Marc}, title={Tome avec DOI}, volume={2}, date={2015}, doi={10.1000/tcd}}
+@book{TCS, crossref={ENV}, author={Dupuis, Marc}, title={Tome sans DOI}, volume={1}, date={2014}}
+@book{TCU, crossref={ENV}, author={Dupuis, Marc}, title={Tome avec URL}, volume={3}, date={2016}, doi={10.1000/tcu}, url={https://example.org/tcu}, urldate={2023-04-04}}
+@mvbook{ENV, author={Dupuis, Marc}, title={Grand ensemble}, location={Paris}, publisher={Seuil}, date={2014/2016}, volumes={3}, url={https://example.org/env}, urldate={2023-04-04}}

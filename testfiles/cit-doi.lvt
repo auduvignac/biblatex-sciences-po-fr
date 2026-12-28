@@ -24,4 +24,13 @@ x\VERIFIER\footcite{DAC}
 \CAS{doi-compte-rendu}{DRV : @review : libellé une seule fois}
 x\VERIFIER\footcite{DRV}
 
+\CAS{tome-herite-doi}{TCD : URL héritée de l'ensemble, DOI du tome : les deux}
+x\VERIFIER\footcite{TCD}
+
+\CAS{tome-herite}{TCS : URL héritée de l'ensemble, sans DOI}
+x\VERIFIER\footcite{TCS}
+
+\CAS{tome-url-propre}{TCU : URL et DOI du tome : URL seule}
+x\VERIFIER\footcite{TCU}
+
 \end{document}
