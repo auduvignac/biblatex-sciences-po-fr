@@ -393,10 +393,10 @@
     {}}
 
 % Formatage des titres courts en citations (CSL), avec ou sans locution.
-% Les types cités entre guillemets sont ceux de biblatex.def, et @suppbook,
-% @suppcollection et @suppperiodical. Le titre garde la langue de la source.
+% Les types cités entre guillemets sont ceux de biblatex.def, et @bookinbook,
+% @suppbook, @suppcollection et @suppperiodical. Le titre garde la langue de la source.
 \DeclareFieldFormat
-  [article,inbook,incollection,inproceedings,patent,unpublished]
+  [article,bookinbook,inbook,incollection,inproceedings,patent,unpublished]
   {citetitle}{\mkbibquote{\scpo@titlelang{#1\isdot}}}
 \DeclareFieldFormat[suppbook,suppcollection,suppperiodical]{citetitle}{%
   \mkbibquote{\scpo@titlelang{#1}}}

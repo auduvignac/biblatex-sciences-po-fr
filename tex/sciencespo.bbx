@@ -164,7 +164,7 @@
 \DeclareFieldFormat[thesis]{title}{\mkbibemph{\scpo@titlelang{#1}}}
 % Mêmes formats que biblatex.def, dans la langue de la source
 \DeclareFieldFormat
-  [article,inbook,incollection,inproceedings,patent,suppbook,unpublished]
+  [article,bookinbook,inbook,incollection,inproceedings,patent,suppbook,unpublished]
   {title}{\mkbibquote{\scpo@titlelang{#1\isdot}}}
 \DeclareFieldFormat[suppcollection,suppperiodical]{title}{%
   \scpo@titlelang{#1}}
@@ -284,6 +284,7 @@
 \docsvlist{volume,number,pages,issuetitle,issuetitlelabel,doi,url}
 \def\do#1{%
   \DeclareFieldAlias[inbook]{#1}[incollection]{#1}%
+  \DeclareFieldAlias[bookinbook]{#1}[incollection]{#1}%
   \DeclareFieldAlias[suppbook]{#1}[incollection]{#1}%
   \DeclareFieldAlias[inproceedings]{#1}[incollection]{#1}%
   \DeclareFieldAlias[inreference]{#1}[incollection]{#1}%
@@ -327,14 +328,15 @@
   \iffieldbibstring{#1}
     {\bibstring{\thefield{#1}}}
     {\dateeraprintpre{#1}\stripzeros{\thefield{#1}}}}
-\newbibmacro*{scpo:fulldate}{%
-  \iffieldundef{year}
+% [<préfixe>] : date de publication par défaut, « event » pour un colloque
+\newbibmacro*{scpo:fulldate}[1][]{%
+  \iffieldundef{#1year}
     {}
     {\begingroup
      \let\abx@bibmonth\biblclstring
      \let\abx@bibyeardivision\biblclstring
      \let\mkbibdatelong\scpo@mkfulldate
-     \printtext{\mkdaterangecomp{}}%
+     \printtext{\mkdaterangecomp{#1}}%
      \endgroup}}
 
 % --- MACROS DATES ET ACCÈS POUR LES ENTRÉES EN LIGNE ---
@@ -923,6 +925,13 @@
           {}
           {\printnames[given-family]{bookauthor}%
            \setunit{\adddot\space}}}}}
+% Colloque : « Congrès de science politique, Grenoble, 7-9 juillet 2015 » (T-44)
+\newbibmacro*{scpo:event}{%
+  \printfield{eventtitle}%
+  \setunit*{\addcomma\space}%
+  \printfield{venue}%
+  \setunit*{\addcomma\space}%
+  \usebibmacro{scpo:fulldate}[event]}
 % « 2010, p. 45 », « Vol. 2, p. 45 », mais « Seuil. p. 45 » sans année ni tome (P-18)
 \newcommand*{\scpo@chapterpagespunct}{%
   \ifboolexpr{
@@ -949,6 +958,8 @@
     {}
     {\usebibmacro{scpo:chaptereditor}}%
   \newunit\newblock%
+  \usebibmacro{scpo:event}%
+  \newunit\newblock%
   \printfield{edition}%
   \newunit\newblock%
   \usebibmacro{scpo:location+publisher}%
@@ -972,6 +983,8 @@
     {\setunit{\adddot\space}%
      \printtext[parens]{\printfield{series}%
        \iffieldundef{number}{}{\addcomma\space\printfield{number}}}}%
+  \newunit\newblock%
+  \printfield{note}%
   \iffieldundef{url}{}{\newunit\newblock\printonlineaccess}%
   \newunit\newblock%
   \iftoggle{bbx:related}
@@ -981,9 +994,8 @@
   \usebibmacro{finentry}%
 }
 
-% Partie de livre et communication : comme un chapitre (P-25, T-44). @suppbook
-% suit @inbook ; @bookinbook garde le pilote d'origine.
-\csletcs{blx@bbx@bookinbook}{blx@bbx@inbook}
+% Partie de livre et communication : comme un chapitre (P-25, T-44). @suppbook et
+% @bookinbook suivent @inbook.
 \DeclareBibliographyAlias{inbook}{incollection}
 \DeclareBibliographyAlias{inproceedings}{incollection}
 
