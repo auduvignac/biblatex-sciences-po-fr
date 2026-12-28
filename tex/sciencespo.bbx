@@ -88,20 +88,31 @@
 \DeclareNameAlias{editor}{labelname}
 \DeclareNameAlias{director}{labelname}
 
-% Petites capitales dans toutes les langues (P-16). french.lbx les règle lui-même
-% et rétablit cette commande si l'utilisateur les refuse
+% Petites capitales dans toutes les langues (P-16). Une redéfinition par
+% l'utilisateur l'emporte. Le nom que \textcite imprime dans la phrase n'en prend
+% pas (T-12). french.lbx les règle lui-même et rétablit cette commande si
+% l'utilisateur les refuse
 % (\DefineBibliographyExtras{french}{\restorecommand\mkbibnamefamily}) : en
-% français, elle laisse donc le nom tel quel. Une redéfinition par l'utilisateur
-% l'emporte. Le nom que \textcite imprime dans la phrase n'en prend pas (T-12).
+% français, elle laisse donc le nom tel quel. Dans un document en français, le
+% choix de l'utilisateur, retenu au début du document (\scpo@documentfamily),
+% vaut aussi pour les passages dans une autre langue.
 \def\do#1{\csdef{scpo@french@#1}{}}
 \docsvlist{french,francais,frenchb,acadian,canadien}
+\newcommand*{\scpo@documentfamily}[1]{\textsc{\textnohyphenation{#1}}}
 \renewrobustcmd*{\mkbibnamefamily}[1]{%
   \ifboolexpr{
     togl {scpo@textcite}
     or test {\ifcsdef{scpo@french@\languagename}}
   }
     {#1}
-    {\textsc{\textnohyphenation{#1}}}}
+    {\scpo@documentfamily{#1}}}
+\let\scpo@mkbibnamefamily\mkbibnamefamily
+\AtBeginDocument{%
+  \ifcsdef{scpo@french@\languagename}
+    {\ifdefequal{\mkbibnamefamily}{\scpo@mkbibnamefamily}
+       {\global\let\scpo@documentfamily\@firstofone}
+       {\global\let\scpo@documentfamily\mkbibnamefamily}}
+    {}}
 
 % "et al." en fin de liste (déclenché quand des auteurs supplémentaires existent)
 \renewbibmacro*{name:andothers}{%
