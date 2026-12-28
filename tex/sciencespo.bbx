@@ -513,31 +513,48 @@
 }
 
 % --- VOLUME, NUMÉRO ET PAGES D'UN ARTICLE (T-41) ---
-% « nº » (#1 : n ou N) seulement devant un nombre, arabe ou romain, ou une plage ;
-% toute autre valeur est imprimée telle quelle (« hors-série nº 2 »). Le tiret
-% demi-cadratin et le trait d'union insécable sont lus comme « - » pour le test :
-% \ifnumerals ne les reconnaît pas avec tous les moteurs.
+% « nº » devant un numéro qui commence par un chiffre (« 1-2 », « 12 bis ») ou un
+% nombre romain ; toute autre valeur est imprimée telle quelle (« hors-série »).
+% Le tiret demi-cadratin et le trait d'union insécable sont lus comme « - » pour
+% le test : \ifnumerals ne les reconnaît pas avec tous les moteurs.
 \ExplSyntaxOn
-\cs_new_protected:Npn \scpo@ifissuenumber
+\cs_new_protected:Npn \scpo@ifissuenumber #1#2
   {
     \savefield {number} { \l_tmpa_tl }
     \tl_replace_all:Nnn \l_tmpa_tl {–} {-}
     \tl_replace_all:Nnn \l_tmpa_tl {‑} {-}
-    \exp_args:NV \ifnumerals \l_tmpa_tl
+    \exp_args:Nne \regex_match:nnTF { \A [\{\s]* \d } { \tl_to_str:N \l_tmpa_tl }
+      {#1}
+      { \exp_args:NV \ifnumerals \l_tmpa_tl {#1} {#2} }
+  }
+% Majuscule au début du champ #1, dans le groupe courant
+\cs_new_protected:Npn \scpo@capitalizefield #1
+  {
+    \savefield {#1} { \l_tmpa_tl }
+    \tl_set:Ne \l_tmpa_tl { \exp_args:NV \text_titlecase_first:n \l_tmpa_tl }
+    \restorefield {#1} { \l_tmpa_tl }
   }
 \ExplSyntaxOff
-\newcommand*{\scpo@journalnumber}[1]{%
-  \iffieldundef{number}
-    {}
-    {\printtext{%
-       \scpo@ifissuenumber{#1\textsuperscript{o}\addnbspace}{}%
-       \printfield{number}}}}
+% \scpo@journalissue{v}{n}, ou {V}{N} en tête de bloc après un point :
+% « vol. 3 nº 1 », mais « vol. 3, hors-série » ; « Hors-série » en tête.
 \newcommand*{\scpo@journalissue}[2]{%
   \iffieldundef{volume}
-    {\scpo@journalnumber{#2}}
-    {\printtext{#1ol.\addnbspace\printfield{volume}}%
-     \setunit{\addspace}%
-     \scpo@journalnumber{n}}}
+    {}
+    {\printtext{#1ol.\addnbspace\printfield{volume}}}%
+  \iffieldundef{number}
+    {}
+    {\scpo@ifissuenumber
+       {\iffieldundef{volume}
+          {\printtext{#2\textsuperscript{o}\addnbspace\printfield{number}}}
+          {\setunit{\addspace}%
+           \printtext{n\textsuperscript{o}\addnbspace\printfield{number}}}}
+       {\iffieldundef{volume}
+          {\begingroup
+           \ifstrequal{#2}{N}{\scpo@capitalizefield{number}}{}%
+           \printfield{number}%
+           \endgroup}
+          {\setunit{\addcomma\space}%
+           \printfield{number}}}}}
 % scpo:journalissue{<test : article sans date>} : « 2015, vol. 3 nº 1 », mais
 % « Revue. Vol. 3 nº 1 » sans date.
 \newbibmacro*{scpo:journalissue}[1]{%
