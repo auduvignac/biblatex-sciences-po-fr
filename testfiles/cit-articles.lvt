@@ -51,4 +51,19 @@ x\VERIFIER\footcite{RHD}
 \CAS{sans-date-volume-hors-serie}{RHV : majuscule au volume seulement}
 x\VERIFIER\footcite{RHV}
 
+\CAS{en-ligne-page}{RLI[3] : article en ligne : la page citée remplace les pages, avant l'URL}
+x\VERIFIER\footcite[3]{RLI}
+
+\CAS{en-ligne-page-sans-pages}{OJP[3] : article en ligne sans pages}
+x\VERIFIER\footcite[3]{OJP}
+
+\CAS{en-ligne-page-sans-url}{RLN[3] : article en ligne sans URL}
+x\VERIFIER\footcite[3]{RLN}
+
+\CAS{en-ligne-chapitre}{RLI[chap. 3] : indication qui n'est pas une page}
+x\VERIFIER\footcite[chap.~3]{RLI}
+
+\CAS{en-ligne-deux}{RLI, OJP[3] : deux articles : la page sur le dernier}
+x\VERIFIER\footcite[3]{RLI,OJP}
+
 \end{document}

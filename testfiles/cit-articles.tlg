@@ -63,3 +63,23 @@ note 1: <sc>Martin</sc>, Claire. «~Hors-série sans date~». <i>Revue test</i>.
 == sans-date-volume-hors-serie | RHV : majuscule au volume seulement
 % T-41
 note 1: <sc>Martin</sc>, Claire. «~Volume et hors-série sans date~». <i>Revue test</i>. Vol.~3, hors-série. p.~7.
+
+== en-ligne-page | RLI[3] : article en ligne : la page citée remplace les pages, avant l'URL
+% T-45, T-16
+note 1: <sc>Martin</sc>, Claire. <i>Article en ligne</i>. <i>Revue test</i> [en ligne]. 2015, vol.~3 n<sup>o</sup>~1. p.\,3. URL~: <tt>https://example.org/rli</tt> [consulté le 4 avril 2023].
+
+== en-ligne-page-sans-pages | OJP[3] : article en ligne sans pages
+% T-45, T-16
+note 1: <sc>Blog</sc>, Jean. <i>Un article en ligne</i>. <i>Revue test</i> [en ligne]. mars-mai 2014. p.\,3. URL~: <tt>https://example.org/ojp</tt> [consulté le 4 mai 2023].
+
+== en-ligne-page-sans-url | RLN[3] : article en ligne sans URL
+% T-45, T-16
+note 1: <sc>Martin</sc>, Claire. <i>Article en ligne sans adresse</i>. <i>Revue test</i> [en ligne]. 2015. p.\,3.
+
+== en-ligne-chapitre | RLI[chap. 3] : indication qui n'est pas une page
+% T-45, T-20
+note 1: <sc>Martin</sc>, Claire. <i>Article en ligne</i>. <i>Revue test</i> [en ligne]. 2015, vol.~3 n<sup>o</sup>~1. chap.~3. URL~: <tt>https://example.org/rli</tt> [consulté le 4 avril 2023].
+
+== en-ligne-deux | RLI, OJP[3] : deux articles : la page sur le dernier
+% T-45, T-16
+note 1: <sc>Martin</sc>, Claire. <i>Article en ligne</i>. <i>Revue test</i> [en ligne]. 2015, vol.~3 n<sup>o</sup>~1. p.~7. URL~: <tt>https://example.org/rli</tt> [consulté le 4 avril 2023]\,; <sc>Blog</sc>, Jean. <i>Un article en ligne</i>. <i>Revue test</i> [en ligne]. mars-mai 2014. p.\,3. URL~: <tt>https://example.org/ojp</tt> [consulté le 4 mai 2023].

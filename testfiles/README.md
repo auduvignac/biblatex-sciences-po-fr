@@ -187,8 +187,8 @@ Le styliste ne modifie jamais `testfiles/`, pas même pour retirer une marque
 | `loc-contextes` | citations dans le texte et leurs liens avec les notes (T-05 à T-07), sigle (T-08) |
 | `loc-loccit` | *Loc. cit.* réactivé par `loccittracker=context` (P-21 avec le titre, T-17) |
 | `cit-complete` | citation complète en note par type (livre, article, chapitre, entrée de dictionnaire, thèse, rapport), sans et avec page citée (T-16, T-30) |
-| `cit-articles` | articles : volume, numéro et pages, avec ou sans date (T-41, issue #66) |
-| `cit-champs` | champs habituels de biblatex (`date`, `editor`, `edition`, plusieurs auteurs), en citation complète ; mois en toutes lettres (issues #58 et #61) |
+| `cit-articles` | articles : volume, numéro et pages, avec ou sans date (T-41, issue #66) ; article en ligne avec page citée (T-45, issue #69) |
+| `cit-champs` | champs habituels de biblatex (`date`, `editor`, `edition`, plusieurs auteurs), en citation complète ; mois en toutes lettres (issues #58 et #61) ; page ou moment cité d'une page web, d'une vidéo, d'un podcast (T-45, issue #69) |
 | `cit-tomes` | livres en plusieurs tomes : `volume`, `volumes`, `maintitle` (T-42, issue #62) |
 | `cit-chapitres` | chapitres, `@inbook`, `@suppbook`, `@bookinbook`, `@inproceedings` (P-25, T-28, T-42, T-44, issue #68) |
 | `cit-doi`, `cit-doi-option`, `cit-doi-false` | DOI et URL, par défaut, avec `doi=true` et avec `doi=false` (T-43, issue #62) |
