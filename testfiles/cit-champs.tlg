@@ -195,3 +195,15 @@ note 3: <sc>Blog</sc>, Jean. <i>Une vidéo minutée</i>. <i>Op.~cit.</i> 3:10.
 == podcast-horaire | PDH[3:10] : podcast, durée saisie comme un horaire
 % T-45 : durée telle que saisie
 note 1: <sc>France Test</sc>. <i>Un podcast à l’horaire</i>. 15:00, 3:10. (Série test). URL~: <tt>https://example.org/pdh</tt> [consulté le 4 mai 2023].
+
+== video-deux-moments | VDU[3:10 et 4:05] : deux moments reliés par un mot
+% T-45, T-20 ; typographie : pas d'espace dans un horaire
+note 1: <sc>Blog</sc>, Jean. <i>Une vidéo minutée</i>. 2016. 7:09, 3:10 et 4:05. URL~: <tt>https://example.org/vdu</tt> [consultée le 4 mai 2023].
+
+== video-moment-commente | VDU[3:10, note : la suite] : moment suivi d'un commentaire, dont le « : » garde son espace
+% T-45, T-20 ; typographie : pas d'espace dans un horaire
+note 1: <sc>Blog</sc>, Jean. <i>Une vidéo minutée</i>. 2016. 7:09, 3:10, note~: la suite. URL~: <tt>https://example.org/vdu</tt> [consultée le 4 mai 2023].
+
+== video-moment-ibid | VDU, VDU[à 3:10] : moment précédé d'un mot, après Ibid.
+% T-45, T-20 ; typographie : pas d'espace dans un horaire
+note 2: <i>Ibid.</i> à 3:10.

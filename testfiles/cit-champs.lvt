@@ -151,4 +151,13 @@ x\footcite{VDU} x\footcite{B} x\VERIFIER\footcite[3:10]{VDU}
 \CAS{podcast-horaire}{PDH[3:10] : podcast, durée saisie comme un horaire}
 x\VERIFIER\footcite[3:10]{PDH}
 
+\CAS{video-deux-moments}{VDU[3:10 et 4:05] : deux moments reliés par un mot}
+x\VERIFIER\footcite[3:10 et 4:05]{VDU}
+
+\CAS{video-moment-commente}{VDU[3:10, note : la suite] : moment suivi d'un commentaire, dont le « : » garde son espace}
+x\VERIFIER\footcite[3:10, note : la suite]{VDU}
+
+\CAS{video-moment-ibid}{VDU, VDU[à 3:10] : moment précédé d'un mot, après Ibid.}
+x\footcite{VDU} x\VERIFIER\footcite[à 3:10]{VDU}
+
 \end{document}
