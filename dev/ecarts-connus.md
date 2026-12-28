@@ -50,7 +50,7 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
   | RELS | BERNARD, Anne. « Une partie liée à un ensemble » (`@inbook`, 2018, `related = {ENS}`) |
   | THF | MOREAU, Lise. *Une thèse en feuillets* (2021, `pagetotal = {312~f.}`) |
   | LNP, LCF, LCO | BERNARD, Anne. *Livre sans pagination* (`non paginé`) ; *Livre à cahier final* (`204 [viii]`) ; *Livre en colonnes* (`env. 100`, `bookpagination = {column}`) |
-  | WD à VD, PRD à ART2, DI1, DI2, DIA, AU2 à AU4, ED1, ED2, EDT, COL, STB à STW, SL à SLC, STP, OJP, WPL, LAL à LAM, LFR, LDI, LTL à LTF, LTQ, LENL, MVI à MLI, exemples russes et italiens du mainteneur | champs habituels de biblatex (`cit-champs`, `cit-langue` et variantes, issues #58 et #61) : pages web, presse, livres dirigés, plusieurs auteurs, éditions, sous-titres, sans lieu ou sans éditeur |
+  | WD à VD, PRD à ART2, DI1, DI2, DIA, AU2 à AU4, ED1, ED2, EDT, COL, STB à STW, SL à SLC, STP, OJP, WPL, LAL à LAM, LFR, LDI, LTL à LTF, LTQ, LENL, MVI à MMJ, exemples russes et italiens du mainteneur | champs habituels de biblatex (`cit-champs`, `cit-langue` et variantes, issues #58 et #61) : pages web, presse, livres dirigés, plusieurs auteurs, éditions, sous-titres, sans lieu ou sans éditeur |
   | N | DURAND, Paul. *Réponse*, dont le champ `note` contient `\cite[12]{B}` (hors périmètre, T-23) |
 
 - **Notation** : « A, B, A » veut dire trois notes successives citant A, puis B, puis A. La note examinée est la dernière. « A[45] » cite A avec la page 45. Les noms en majuscules (DUPONT) sont en petites capitales dans le PDF.

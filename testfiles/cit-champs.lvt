@@ -121,4 +121,7 @@ x\VERIFIER\footcite{MAR}
 \CAS{mois-livre}{MLI : livre : date de consultation}
 x\VERIFIER\footcite{MLI}
 
+\CAS{mois-mise-a-jour}{MMJ : vidéo, date de mise à jour}
+x\VERIFIER\footcite{MMJ}
+
 \end{document}
