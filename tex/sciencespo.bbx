@@ -351,6 +351,14 @@
      \clearfield{pubday}}
     {}}
 
+% Mois du champ #1, en toutes lettres et en minuscules (P-17), quelle que soit
+% l'option dateabbrev.
+\newcommand*{\scpo@month}[1]{%
+  \begingroup
+  \let\abx@bibmonth\biblclstring
+  \mkbibmonth{\thefield{#1}}%
+  \endgroup}
+
 \newcommand*{\printonlinepubdatevalue}{%
   \iftoggle{scpo@onlinerange}
     {\usebibmacro{scpo:fulldate}}
@@ -358,7 +366,7 @@
        \printtext{%
          \iffieldundef{pubmonth}{}{%
            \iffieldundef{pubday}{}{\printfield{pubday}\space}%
-           \mkbibmonth{\thefield{pubmonth}}\space}%
+           \scpo@month{pubmonth}\space}%
          \printfield{pubyear}}}}%
 }
 
@@ -390,9 +398,9 @@
         \printfield{urlyear}%
       }{%
         \iffieldundef{urlday}{%
-          \mkbibmonth{\thefield{urlmonth}}\space\printfield{urlyear}%
+          \scpo@month{urlmonth}\space\printfield{urlyear}%
         }{%
-          \printfield{urlday}\space\mkbibmonth{\thefield{urlmonth}}\space\printfield{urlyear}%
+          \printfield{urlday}\space\scpo@month{urlmonth}\space\printfield{urlyear}%
         }%
       }%
     }%
