@@ -1,6 +1,6 @@
 # Écarts connus du style
 
-*Dernière mise à jour : 2026-12-28, 34 écarts, 4 cas à décider, 1 cas hors périmètre.*
+*Dernière mise à jour : 2026-12-28, 32 écarts, 4 cas à décider, 1 cas hors périmètre.*
 
 Ce document explique les écarts connus que la CI signale (job `conformite` rouge tant qu'il en reste, décision T-11). Il est **tenu à jour par le testeur** : chaque fois qu'il ajoute une marque `\ECART` ou en retire une (protocole de `testfiles/README.md`), il met ce fichier à jour dans le même commit. En cas de désaccord, la suite de tests fait foi : `make check SCPO_VERBOSE=1` et le rapport `build/l3build/test/<test>.xetex.rapport` donnent l'état exact.
 
@@ -51,6 +51,7 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
   | THF | MOREAU, Lise. *Une thèse en feuillets* (2021, `pagetotal = {312~f.}`) |
   | LNP, LCF, LCO | BERNARD, Anne. *Livre sans pagination* (`non paginé`) ; *Livre à cahier final* (`204 [viii]`) ; *Livre en colonnes* (`env. 100`, `bookpagination = {column}`) |
   | WD à VD, PRD à ART2, DI1, DI2, DIA, AU2 à AU4, ED1, ED2, EDT, COL, STB à STW, SL à SLC, STP, OJP, WPL, LAL à LAM, LFR, LDI, LTL à LTF, LTQ, LENL, MVI à MMJ, exemples russes et italiens du mainteneur | champs habituels de biblatex (`cit-champs`, `cit-langue` et variantes, issues #58 et #61) : pages web, presse, livres dirigés, plusieurs auteurs, éditions, sous-titres, sans lieu ou sans éditeur |
+  | RVN à RDO, RBI à RHV, RLI | MARTIN, Claire. Articles avec ou sans volume, numéro, date et pages (`cit-articles`, T-41, issue #66) ; RLI est un `@online` avec `journaltitle` |
   | N | DURAND, Paul. *Réponse*, dont le champ `note` contient `\cite[12]{B}` (hors périmètre, T-23) |
 
 - **Notation** : « A, B, A » veut dire trois notes successives citant A, puis B, puis A. La note examinée est la dernière. « A[45] » cite A avec la page 45. Les noms en majuscules (DUPONT) sont en petites capitales dans le PDF.
@@ -60,7 +61,7 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
 | Cause | Ce qui ne va pas | Cas | Nombre |
 |---|---|---|---|
 | [T-05](#t-05--une-citation-dans-le-texte-compte-pour-les-notes) | une citation dans le texte n'est pas « déjà citée » pour les notes | seq15, 15b, 16 | 3 |
-| [P-28, T-28, P-26](#p-28-t-28-p-26--articles-chapitres-entrées-de-dictionnaire) | forme d'un article, d'un chapitre, d'une entrée de dictionnaire | article-complet (P-28, T-31, T-19), article-page et article-url-page (P-28, T-31), chapitre-complet (T-28, T-19), chapitre-page et chapitre-sans-annee-page (T-28), dictionnaire-complet (P-26, T-28, T-19), dictionnaire-page (P-26, T-28), dictionnaire-sans-auteur-page (P-26) | 9 |
+| [P-28, T-28, P-26](#p-28-t-28-p-26--articles-chapitres-entrées-de-dictionnaire) | forme d'un article, d'un chapitre, d'une entrée de dictionnaire | article-complet (T-19), chapitre-complet (T-28, T-19), chapitre-page et chapitre-sans-annee-page (T-28), dictionnaire-complet (P-26, T-28, T-19), dictionnaire-page (P-26, T-28), dictionnaire-sans-auteur-page (P-26) | 7 |
 | [P-25](#p-25--types-hors-guide-inbook) | `@inbook` : forme standard de biblatex au lieu de celle d'un chapitre | ensemble-meme-auteur (P-25), liee-page et liee-ensemble-page (P-25, T-16), italien-inbook (P-25, T-28) | 4 |
 | [T-06](#t-06--point-final-après-une-url-dans-le-texte) | point final après une URL dans le corps du texte | livre-url-texte | 1 |
 | [T-04](#t-04--op-cit-dun-rapport-ou-dune-page-web-sans-auteur) | rapport ou page web sans auteur : pas de petites capitales | seq17-opcit, seq19, opcit-rapport-court, loccit-web, fin-note-titre-exclamation, rapport-complet-page | 6 |
@@ -130,13 +131,11 @@ Forme de la citation complète, sans et avec page citée ; la page citée elle-m
 
 | Cas | Attendu | Obtenu |
 |---|---|---|
-| article-page | … *Revue test*. 2015, vol. 3 nº 1. p. 3. | … *Revue test*. 2015, vol. 3, nº 1. p. 3. |
-| article-url-page | … *Revue test*. 2016, vol. 4 nº 2. p. 12. URL : … | … *Revue test*. 2016, vol. 4, nº 2. p. 12. URL : … |
 | chapitre-page | … in Jean LECA (dir.). … 2010, p. 15. | … in Jean LECA. … 2010, p. 15. |
 | chapitre-sans-annee-page | … in Jean LECA (dir.). *Un livre collectif*. Paris : Seuil. p. 45. | … in Jean LECA. … Seuil. p. 45. |
 | dictionnaire-page | … « Démocratie » in Jean LECA (dir.). … 2011, p. 25. | … *Démocratie* in Jean LECA. … 2011, p. 25. |
 | dictionnaire-sans-auteur-page | « Collection » in *Encyclopédie des arts*. … | *Collection* in. *Encyclopédie des arts*. … |
-| article-complet | MARTIN, Claire. « Un article ». *Revue test*. 2015, vol. 3 nº 1. p. 1‑5. | … *Revue test*. 2015, vol. 3, nº 1, pp. 1-5. |
+| article-complet | MARTIN, Claire. « Un article ». *Revue test*. 2015, vol. 3 nº 1. p. 1‑5. | … *Revue test*. 2015, vol. 3 nº 1. p. 1-5. (trait d'union sécable) |
 | chapitre-complet | MARTIN, Claire. « La démocratie en question » in Jean LECA (dir.). *Un livre collectif*. Paris : Seuil. 2010, p. 10‑20. | … in Jean LECA. … 2010. p. 10-20. |
 | dictionnaire-complet | DURAND, Paul. « Démocratie » in Jean LECA (dir.). *Encyclopédie politique*. Paris : Seuil. 2011, p. 24‑26. | … *Démocratie* in Jean LECA. … 2011. p. p. 24-26. |
 
@@ -279,8 +278,7 @@ Huit `\cite` successifs **dans le texte** : A, A, A2, B, A, A[45], B, A[45]. Seu
 
 | Cas | Corrections nécessaires |
 |---|---|
-| article-page, article-url-page | P-28 + T-31 |
-| article-complet | P-28 + T-31 + T-19 |
+| article-complet | T-19 |
 | chapitre-page, chapitre-sans-annee-page | T-28 (« (dir.) ») |
 | ensemble-meme-auteur | P-25 |
 | italien-inbook | P-25 + T-28 |
@@ -302,7 +300,7 @@ Huit `\cite` successifs **dans le texte** : A, A, A2, B, A, A[45], B, A[45]. Seu
 | seq23 | T-07 |
 
 **Ordre suggéré pour le styliste** :
-1. La forme des articles (P-28, T-31), des chapitres (T-28) et des entrées de dictionnaire (P-26), avec les plages (T-19) : 12 cas passent ; `@inbook` (P-25, avec T-16) : 3 cas de plus.
+1. La forme des chapitres (T-28) et des entrées de dictionnaire (P-26), avec les plages (T-19, y compris article-complet) : 10 cas passent ; `@inbook` (P-25, avec T-16) : 3 cas de plus.
 2. T-04, T-21, T-12, T-18 (issue #50) : des corrections ciblées, 12 cas ; T-06 après une URL, 1 cas.
 3. T-05, T-07 : la logique texte/notes, la plus délicate (réglage des trackers), 4 cas.
 

@@ -27,17 +27,15 @@ note 1: <sc>Dupont</sc>, Jean. <i>Premier livre</i>. Paris~: Seuil. 2001. chap.~
 == article-complet | ART : article de revue (P-28)
 % Guide p. 4 : « Revue. 1959, vol.3 nº 1. p. 1‑5. » ; T-31 : « vol. 3 »
 note 1: <sc>Martin</sc>, Claire. «~Un article~». <i>Revue test</i>. 2015, vol.~3 n<sup>o</sup>~1. p.~1‑5.
-actuel: note 1: <sc>Martin</sc>, Claire. «~Un article~». <i>Revue test</i>. 2015, vol.~3, n<sup>o</sup>~1, pp.~1-5.
+actuel: note 1: <sc>Martin</sc>, Claire. «~Un article~». <i>Revue test</i>. 2015, vol.~3 n<sup>o</sup>~1. p.~1-5.
 
 == article-page | ART[3] : la page remplace celles de l'article, après « . » (T-16)
 % T-16 : « . » devant la page (CSL, suffixe de la macro edition, l. 422)
 note 1: <sc>Martin</sc>, Claire. «~Un article~». <i>Revue test</i>. 2015, vol.~3 n<sup>o</sup>~1. p.\,3.
-actuel: note 1: <sc>Martin</sc>, Claire. «~Un article~». <i>Revue test</i>. 2015, vol.~3, n<sup>o</sup>~1. p.\,3.
 
 == article-url-page | ARU[12] : article en ligne, la page précède l'URL (T-16)
 % T-16 ; CSL : yearpage avant access
 note 1: <sc>Martin</sc>, Claire. «~Un article en ligne~». <i>Revue test</i>. 2016, vol.~4 n<sup>o</sup>~2. p.\,12. URL~: <tt>https://example.org/article</tt> [consulté le 4 mai 2023].
-actuel: note 1: <sc>Martin</sc>, Claire. «~Un article en ligne~». <i>Revue test</i>. 2016, vol.~4, n<sup>o</sup>~2. p.\,12. URL~: <tt>https://example.org/article</tt> [consulté le 4 mai 2023].
 
 == chapitre-complet | CH : chapitre sans page citée (T-28)
 % Guide p. 4 : « Droz. 2017, p. 103‑110 » (T-28), « (dir.) »
