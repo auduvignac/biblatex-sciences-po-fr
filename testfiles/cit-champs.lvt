@@ -103,4 +103,22 @@ x\VERIFIER\footcite{OJP}
 \CAS{plage-web}{WPL : page web avec une plage : la première année seule (T-34)}
 x\VERIFIER\footcite{WPL}
 
+\CAS{mois-video}{MVI : vidéo : date et consultation en toutes lettres}
+x\VERIFIER\footcite{MVI}
+
+\CAS{mois-podcast}{MPO : podcast : mois et année, minuscule après un point ; premier du mois}
+x\VERIFIER\footcite{MPO}
+
+\CAS{mois-article-en-ligne}{MOJ : article en ligne, date complète}
+x\VERIFIER\footcite{MOJ}
+
+\CAS{mois-web}{MWE : page web : année seule, consultation en toutes lettres}
+x\VERIFIER\footcite{MWE}
+
+\CAS{mois-article}{MAR : article de presse : date et consultation}
+x\VERIFIER\footcite{MAR}
+
+\CAS{mois-livre}{MLI : livre : date de consultation}
+x\VERIFIER\footcite{MLI}
+
 \end{document}
