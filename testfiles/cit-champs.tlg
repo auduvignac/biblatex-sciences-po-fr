@@ -191,3 +191,7 @@ note 1: <sc>France Test</sc>. <i>Un podcast minuté</i>. 15 min, 3~min~10. (Sér
 == video-moment-opcit | VDU, B, VDU[3:10] : vidéo déjà citée : le moment après Op. cit.
 % T-14, T-20
 note 3: <sc>Blog</sc>, Jean. <i>Une vidéo minutée</i>. <i>Op.~cit.</i> 3:10.
+
+== podcast-horaire | PDH[3:10] : podcast, durée saisie comme un horaire
+% T-45 : durée telle que saisie
+note 1: <sc>France Test</sc>. <i>Un podcast à l’horaire</i>. 15:00, 3:10. (Série test). URL~: <tt>https://example.org/pdh</tt> [consulté le 4 mai 2023].

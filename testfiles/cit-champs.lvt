@@ -148,4 +148,7 @@ x\VERIFIER\footcite[3~min~10]{PDU}
 \CAS{video-moment-opcit}{VDU, B, VDU[3:10] : vidéo déjà citée : le moment après Op. cit.}
 x\footcite{VDU} x\footcite{B} x\VERIFIER\footcite[3:10]{VDU}
 
+\CAS{podcast-horaire}{PDH[3:10] : podcast, durée saisie comme un horaire}
+x\VERIFIER\footcite[3:10]{PDH}
+
 \end{document}
