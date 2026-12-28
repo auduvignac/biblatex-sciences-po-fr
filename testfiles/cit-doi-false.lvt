@@ -1,0 +1,13 @@
+% Option doi=false : jamais de DOI (T-43, relecture de la PR #71).
+\documentclass{article}
+\def\SCPOoptions{doi=false}
+\input{scpo-test}
+\begin{document}
+
+\CAS{doi-seul}{DOS : DOI sans URL : rien}
+x\VERIFIER\footcite{DOS}
+
+\CAS{doi-url}{DOU : DOI et URL : URL seule}
+x\VERIFIER\footcite{DOU}
+
+\end{document}

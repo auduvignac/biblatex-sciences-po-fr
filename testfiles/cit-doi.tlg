@@ -19,3 +19,11 @@ note 1: <sc>Dupuis</sc>, Marc. <i>DOI préfixé</i>. Paris~: Seuil. 2016. URL~: 
 == doi-article | DOA : article, DOI sans URL
 % T-43
 note 1: <sc>Dupuis</sc>, Marc. «~Article avec DOI~». <i>Revue test</i>. 2016, vol.~3 n<sup>o</sup>~1. p.~7. URL~: <tt>https://doi.org/10.1000/doa</tt>.
+
+== doi-accent | DAC : adresse avec un accent encodé
+% T-43 : adresse gardée telle quelle
+note 1: <sc>Dupuis</sc>, Marc. <i>DOI accentué</i>. Paris~: Seuil. 2016. URL~: <tt>https://doi.org/10.1000/caf%C3%A9</tt>.
+
+== doi-compte-rendu | DRV : @review : libellé une seule fois
+% T-43, P-25 : comme un article
+note 1: <sc>Dupuis</sc>, Marc. «~Compte rendu~». <i>Revue test</i>. 2016, vol.~3 n<sup>o</sup>~1. p.~7. URL~: <tt>https://example.org/drv</tt>.

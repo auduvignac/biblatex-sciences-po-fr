@@ -18,4 +18,10 @@ x\VERIFIER\footcite{DOP}
 \CAS{doi-article}{DOA : article, DOI sans URL}
 x\VERIFIER\footcite{DOA}
 
+\CAS{doi-accent}{DAC : adresse avec un accent encodé}
+x\VERIFIER\footcite{DAC}
+
+\CAS{doi-compte-rendu}{DRV : @review : libellé une seule fois}
+x\VERIFIER\footcite{DRV}
+
 \end{document}

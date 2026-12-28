@@ -24,4 +24,10 @@ x\VERIFIER\footcite{TOE}
 \CAS{tome-collection}{TOC : @collection avec un tome}
 x\VERIFIER\footcite{TOC}
 
+\CAS{tome-annee-litterale}{TLI : année saisie « s. d. »}
+x\VERIFIER\footcite{TLI}
+
+\CAS{tome-annee-crochets}{TLC : année saisie « [s. d.] »}
+x\VERIFIER\footcite{TLC}
+
 \end{document}

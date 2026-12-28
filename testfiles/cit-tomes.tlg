@@ -27,3 +27,11 @@ note 1: <sc>Dupuis</sc>, Marc. <i>Œuvre entière</i>. <i>Livre dans un ensemble
 == tome-collection | TOC : @collection avec un tome
 % T-42, P-14
 note 1: <sc>Noir</sc>, Zoé~(dir.). <i>Recueil tomé</i>. Paris~: Seuil. 2015, vol.~2.
+
+== tome-annee-litterale | TLI : année saisie « s. d. »
+% T-42 : la virgule reste après l'abréviation
+note 1: <sc>Dupuis</sc>, Marc. <i>Livre à l’année littérale</i>. Paris~: Seuil. s. d., vol.~2.
+
+== tome-annee-crochets | TLC : année saisie « [s. d.] »
+% T-42
+note 1: <sc>Dupuis</sc>, Marc. <i>Livre à l’année entre crochets</i>. Paris~: Seuil. [s. d.], vol.~2.

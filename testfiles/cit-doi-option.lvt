@@ -19,4 +19,10 @@ x\VERIFIER\footcite{DOP}
 \CAS{doi-article}{DOA : article, DOI sans URL}
 x\VERIFIER\footcite{DOA}
 
+\CAS{doi-prefixe-url}{DPX : DOI différent, début de celui de l'URL}
+x\VERIFIER\footcite{DPX}
+
+\CAS{doi-compte-rendu}{DRV : @review : libellé une seule fois}
+x\VERIFIER\footcite{DRV}
+
 \end{document}
