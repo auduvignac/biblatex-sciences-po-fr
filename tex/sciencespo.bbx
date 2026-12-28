@@ -651,11 +651,11 @@
           {\setunit{\addcomma\space}%
            \printfield{number}}}}}
 % scpo:journalissue{<test : article sans date>} : « 2015, vol. 3 nº 1 », mais
-% « Revue. Vol. 3 nº 1 » sans date.
+% « Revue. Vol. 3 nº 1 » sans date. \isdot : virgule aussi après « s. d. ».
 \newbibmacro*{scpo:journalissue}[1]{%
   \ifboolexpr{#1}
     {\setunit{\adddot\space}\scpo@journalissue{V}{N}}
-    {\setunit{\addcomma\space}\scpo@journalissue{v}{n}}}
+    {\setunit{\isdot\addcomma\space}\scpo@journalissue{v}{n}}}
 % « p. » pour une ou plusieurs pages (P-28)
 \newbibmacro*{scpo:journalpages}{%
   \iffieldundef{pages}
@@ -776,7 +776,7 @@
     and test {\iffieldundef{origyear}}
   }
     {\setunit{\adddot\space}\scpo@bookvolume{V}}
-    {\setunit{\addcomma\space}\scpo@bookvolume{v}}}
+    {\setunit{\isdot\addcomma\space}\scpo@bookvolume{v}}}
 
 % --- DRIVER POUR LIVRE (@book) ---
 \DeclareBibliographyDriver{book}{%
