@@ -1,0 +1,37 @@
+% Attendu écrit à la main : guide 2026, CSL note-french, dev/decisions.md.
+
+== tome | TOM : tome et nombre de pages
+% T-42
+note 1: <sc>Dupuis</sc>, Marc. <i>Livre tomé</i>. Paris~: Seuil. 2015, vol.~2. 300~p.
+
+== tome-page | TOM[45] : la page remplace le nombre de pages
+% T-42, T-16
+note 1: <sc>Dupuis</sc>, Marc. <i>Livre tomé</i>. Paris~: Seuil. 2015, vol.~2. p.\,45.
+
+== tome-total | TOV : tome et nombre total de volumes
+% T-42 ; CSL, macro yearpage
+note 1: <sc>Dupuis</sc>, Marc. <i>Livre en volumes</i>. Paris~: Seuil. 2015, vol.~55/33.
+
+== total-seul | TOT : nombre total seul
+% T-42
+note 1: <sc>Dupuis</sc>, Marc. <i>Livre complet</i>. Paris~: Seuil. 2015, 55~vol.
+
+== tome-sans-date | TOS : tome sans date
+% T-42 ; point et majuscule comme pour un article (T-41)
+note 1: <sc>Dupuis</sc>, Marc. <i>Livre tomé sans date</i>. Paris~: Seuil. Vol.~2.
+
+== ensemble-titre | TOE : titre de l'ensemble et du tome
+% T-42
+note 1: <sc>Dupuis</sc>, Marc. <i>Œuvre entière</i>. <i>Livre dans un ensemble</i>. Paris~: Seuil. 2015, vol.~2.
+
+== tome-collection | TOC : @collection avec un tome
+% T-42, P-14
+note 1: <sc>Noir</sc>, Zoé~(dir.). <i>Recueil tomé</i>. Paris~: Seuil. 2015, vol.~2.
+
+== tome-annee-litterale | TLI : année saisie « s. d. »
+% T-42 : la virgule reste après l'abréviation
+note 1: <sc>Dupuis</sc>, Marc. <i>Livre à l’année littérale</i>. Paris~: Seuil. s. d., vol.~2.
+
+== tome-annee-crochets | TLC : année saisie « [s. d.] »
+% T-42
+note 1: <sc>Dupuis</sc>, Marc. <i>Livre à l’année entre crochets</i>. Paris~: Seuil. [s. d.], vol.~2.

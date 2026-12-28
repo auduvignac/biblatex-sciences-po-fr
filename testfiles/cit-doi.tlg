@@ -1,0 +1,41 @@
+% Attendu écrit à la main : guide 2026, CSL note-french, dev/decisions.md.
+
+== doi-url | DOU : DOI et URL
+% T-43
+note 1: <sc>Dupuis</sc>, Marc. <i>DOI et URL</i>. Paris~: Seuil. 2016. URL~: <tt>https://example.org/dou</tt> [consulté le 4 avril 2023].
+
+== doi-seul | DOS : DOI sans URL
+% T-43
+note 1: <sc>Dupuis</sc>, Marc. <i>DOI seul</i>. Paris~: Seuil. 2016. URL~: <tt>https://doi.org/10.1000/dos</tt>.
+
+== doi-repete | DOR : URL qui contient le DOI
+% T-43
+note 1: <sc>Dupuis</sc>, Marc. <i>DOI dans l’URL</i>. Paris~: Seuil. 2016. URL~: <tt>https://doi.org/10.1000/dor</tt> [consulté le 4 avril 2023].
+
+== doi-prefixe | DOP : DOI saisi avec son adresse
+% T-43
+note 1: <sc>Dupuis</sc>, Marc. <i>DOI préfixé</i>. Paris~: Seuil. 2016. URL~: <tt>https://doi.org/10.1000/dop</tt>.
+
+== doi-article | DOA : article, DOI sans URL
+% T-43
+note 1: <sc>Dupuis</sc>, Marc. «~Article avec DOI~». <i>Revue test</i>. 2016, vol.~3 n<sup>o</sup>~1. p.~7. URL~: <tt>https://doi.org/10.1000/doa</tt>.
+
+== doi-accent | DAC : adresse avec un accent encodé
+% T-43 : adresse gardée telle quelle
+note 1: <sc>Dupuis</sc>, Marc. <i>DOI accentué</i>. Paris~: Seuil. 2016. URL~: <tt>https://doi.org/10.1000/caf%C3%A9</tt>.
+
+== doi-compte-rendu | DRV : @review : libellé une seule fois
+% T-43, P-25 : comme un article
+note 1: <sc>Dupuis</sc>, Marc. «~Compte rendu~». <i>Revue test</i>. 2016, vol.~3 n<sup>o</sup>~1. p.~7. URL~: <tt>https://example.org/drv</tt>.
+
+== tome-herite-doi | TCD : URL héritée de l'ensemble, DOI du tome : les deux
+% T-43, T-42
+note 1: <sc>Dupuis</sc>, Marc. <i>Grand ensemble</i>. <i>Tome avec DOI</i>. Paris~: Seuil. 2015, vol.~3/2. DOI~: <tt>10.1000/tcd</tt>. URL~: <tt>https://example.org/env</tt> [consulté le 4 avril 2023].
+
+== tome-herite | TCS : URL héritée de l'ensemble, sans DOI
+% T-43, T-42
+note 1: <sc>Dupuis</sc>, Marc. <i>Grand ensemble</i>. <i>Tome sans DOI</i>. Paris~: Seuil. 2014, vol.~3/1. URL~: <tt>https://example.org/env</tt> [consulté le 4 avril 2023].
+
+== tome-url-propre | TCU : URL et DOI du tome : URL seule
+% T-43, T-42
+note 1: <sc>Dupuis</sc>, Marc. <i>Grand ensemble</i>. <i>Tome avec URL</i>. Paris~: Seuil. 2016, vol.~3/3. URL~: <tt>https://example.org/tcu</tt> [consulté le 4 avril 2023].

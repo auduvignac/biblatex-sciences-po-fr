@@ -1,6 +1,6 @@
 # Écarts connus du style
 
-*Dernière mise à jour : 2026-12-28, 32 écarts, 4 cas à décider, 1 cas hors périmètre.*
+*Dernière mise à jour : 2026-12-28, 32 écarts, 3 cas à décider, 1 cas hors périmètre.*
 
 Ce document explique les écarts connus que la CI signale (job `conformite` rouge tant qu'il en reste, décision T-11). Il est **tenu à jour par le testeur** : chaque fois qu'il ajoute une marque `\ECART` ou en retire une (protocole de `testfiles/README.md`), il met ce fichier à jour dans le même commit. En cas de désaccord, la suite de tests fait foi : `make check SCPO_VERBOSE=1` et le rapport `build/l3build/test/<test>.xetex.rapport` donnent l'état exact.
 
@@ -52,6 +52,7 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
   | LNP, LCF, LCO | BERNARD, Anne. *Livre sans pagination* (`non paginé`) ; *Livre à cahier final* (`204 [viii]`) ; *Livre en colonnes* (`env. 100`, `bookpagination = {column}`) |
   | WD à VD, PRD à ART2, DI1, DI2, DIA, AU2 à AU4, ED1, ED2, EDT, COL, STB à STW, SL à SLC, STP, OJP, WPL, LAL à LAM, LFR, LDI, LTL à LTF, LTQ, LENL, MVI à MMJ, exemples russes et italiens du mainteneur | champs habituels de biblatex (`cit-champs`, `cit-langue` et variantes, issues #58 et #61) : pages web, presse, livres dirigés, plusieurs auteurs, éditions, sous-titres, sans lieu ou sans éditeur |
   | RVN à RDO, RBI à RHV, RLI | MARTIN, Claire. Articles avec ou sans volume, numéro, date et pages (`cit-articles`, T-41, issue #66) ; RLI est un `@online` avec `journaltitle` |
+  | TOM à TOE, TOC, TLI, TLC ; DOU, DOS, DOR, DOP, DOA, DAC, DPX, DRV, TCD, TCS, TCU, ENV | DUPUIS, Marc. Livres en plusieurs tomes (`cit-tomes`, T-42) ; livres et article avec DOI (`cit-doi`, `cit-doi-option`, `cit-doi-false`, T-43), issue #62 |
   | N | DURAND, Paul. *Réponse*, dont le champ `note` contient `\cite[12]{B}` (hors périmètre, T-23) |
 
 - **Notation** : « A, B, A » veut dire trois notes successives citant A, puis B, puis A. La note examinée est la dernière. « A[45] » cite A avec la page 45. Les noms en majuscules (DUPONT) sont en petites capitales dans le PDF.
@@ -137,9 +138,9 @@ Forme de la citation complète, sans et avec page citée ; la page citée elle-m
 | dictionnaire-sans-auteur-page | « Collection » in *Encyclopédie des arts*. … | *Collection* in. *Encyclopédie des arts*. … |
 | article-complet | MARTIN, Claire. « Un article ». *Revue test*. 2015, vol. 3 nº 1. p. 1‑5. | … *Revue test*. 2015, vol. 3 nº 1. p. 1-5. (trait d'union sécable) |
 | chapitre-complet | MARTIN, Claire. « La démocratie en question » in Jean LECA (dir.). *Un livre collectif*. Paris : Seuil. 2010, p. 10‑20. | … in Jean LECA. … 2010. p. 10-20. |
-| dictionnaire-complet | DURAND, Paul. « Démocratie » in Jean LECA (dir.). *Encyclopédie politique*. Paris : Seuil. 2011, p. 24‑26. | … *Démocratie* in Jean LECA. … 2011. p. p. 24-26. |
+| dictionnaire-complet | DURAND, Paul. « Démocratie » in Jean LECA (dir.). *Encyclopédie politique*. Paris : Seuil. 2011, p. 24‑26. | … *Démocratie* in Jean LECA. … 2011. p. 24-26. |
 
-**Où ça se joue** : pilotes `article` et `incollection` de `sciencespo.bbx` ; `@inreference` n'a pas de pilote propre (repli de biblatex sur `incollection`), d'où l'italique du titre et « p. p. ».
+**Où ça se joue** : pilotes `article` et `incollection` de `sciencespo.bbx` ; `@inreference` n'a pas de pilote propre (repli de biblatex sur `incollection`), d'où l'italique du titre.
 
 ---
 

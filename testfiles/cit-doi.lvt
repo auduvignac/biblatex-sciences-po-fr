@@ -1,0 +1,36 @@
+% DOI par défaut : URL seule, ou DOI imprimé comme URL (T-43, issue #62).
+\documentclass{article}
+\input{scpo-test}
+\begin{document}
+
+\CAS{doi-url}{DOU : DOI et URL}
+x\VERIFIER\footcite{DOU}
+
+\CAS{doi-seul}{DOS : DOI sans URL}
+x\VERIFIER\footcite{DOS}
+
+\CAS{doi-repete}{DOR : URL qui contient le DOI}
+x\VERIFIER\footcite{DOR}
+
+\CAS{doi-prefixe}{DOP : DOI saisi avec son adresse}
+x\VERIFIER\footcite{DOP}
+
+\CAS{doi-article}{DOA : article, DOI sans URL}
+x\VERIFIER\footcite{DOA}
+
+\CAS{doi-accent}{DAC : adresse avec un accent encodé}
+x\VERIFIER\footcite{DAC}
+
+\CAS{doi-compte-rendu}{DRV : @review : libellé une seule fois}
+x\VERIFIER\footcite{DRV}
+
+\CAS{tome-herite-doi}{TCD : URL héritée de l'ensemble, DOI du tome : les deux}
+x\VERIFIER\footcite{TCD}
+
+\CAS{tome-herite}{TCS : URL héritée de l'ensemble, sans DOI}
+x\VERIFIER\footcite{TCS}
+
+\CAS{tome-url-propre}{TCU : URL et DOI du tome : URL seule}
+x\VERIFIER\footcite{TCU}
+
+\end{document}

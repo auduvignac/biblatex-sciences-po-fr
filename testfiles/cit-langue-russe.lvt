@@ -24,7 +24,6 @@ x\VERIFIER\footcite{lenin_gosudarstvo_1969}
 x\footcite{dostoevsky_prestuplenie_1973} y\footcite{B} z\VERIFIER\footcite[45]{dostoevsky_prestuplenie_1973}
 
 \CAS{russe-collection-complet}{dostoevsky : livre en russe avec date d'origine, collection et tome}
-\ADECIDER{place du tome d'un livre (issue 62)}
 x\VERIFIER\footcite{dostoevsky_prestuplenie_1973}
 
 \end{document}

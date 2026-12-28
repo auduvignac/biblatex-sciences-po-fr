@@ -90,6 +90,7 @@
   % numéros de glyphes. L'URL est une donnée, pas une règle du style : elle est
   % composée ici comme du texte (police à chasse fixe, sans lien).
   \def\url#1{{\ttfamily\detokenize{#1}}}%
+  \let\nolinkurl\url % DOI (T-43)
   \let\SCPO@footnotetext\@footnotetext
   \long\def\@footnotetext#1{%
     \ifSCPO@verifier

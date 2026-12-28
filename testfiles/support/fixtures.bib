@@ -1071,3 +1071,29 @@
 @article{RVH, author={Martin, Claire}, title={Volume et hors-série}, journaltitle={Revue test}, date={2015}, volume={3}, number={hors-série}, pages={7}}
 @article{RHD, author={Martin, Claire}, title={Hors-série sans date}, journaltitle={Revue test}, number={hors-série}, pages={7}}
 @article{RHV, author={Martin, Claire}, title={Volume et hors-série sans date}, journaltitle={Revue test}, volume={3}, number={hors-série}, pages={7}}
+
+% Tomes et DOI (issue #62, T-42, T-43)
+@book{TOM, author={Dupuis, Marc}, location={Paris}, publisher={Seuil}, title={Livre tomé}, date={2015}, volume={2}, pagetotal={300}}
+@book{TOV, author={Dupuis, Marc}, location={Paris}, publisher={Seuil}, title={Livre en volumes}, date={2015}, volume={33}, volumes={55}}
+@book{TOT, author={Dupuis, Marc}, location={Paris}, publisher={Seuil}, title={Livre complet}, date={2015}, volumes={55}}
+@book{TOS, author={Dupuis, Marc}, location={Paris}, publisher={Seuil}, title={Livre tomé sans date}, volume={2}}
+@book{TOE, author={Dupuis, Marc}, location={Paris}, publisher={Seuil}, title={Livre dans un ensemble}, maintitle={Œuvre entière}, date={2015}, volume={2}}
+@book{DOU, author={Dupuis, Marc}, location={Paris}, publisher={Seuil}, title={DOI et URL}, date={2016}, doi={10.1000/dou}, url={https://example.org/dou}, urldate={2023-04-04}}
+@book{DOS, author={Dupuis, Marc}, location={Paris}, publisher={Seuil}, title={DOI seul}, date={2016}, doi={10.1000/dos}}
+@book{DOR, author={Dupuis, Marc}, location={Paris}, publisher={Seuil}, title={DOI dans l'URL}, date={2016}, doi={10.1000/dor}, url={https://doi.org/10.1000/dor}, urldate={2023-04-04}}
+@book{DOP, author={Dupuis, Marc}, location={Paris}, publisher={Seuil}, title={DOI préfixé}, date={2016}, doi={https://doi.org/10.1000/dop}}
+@collection{TOC, editor={Noir, Zoé}, location={Paris}, publisher={Seuil}, title={Recueil tomé}, date={2015}, volume={2}}
+@article{DOA, author={Dupuis, Marc}, title={Article avec DOI}, journaltitle={Revue test}, date={2016}, volume={3}, number={1}, pages={7}, doi={10.1000/doa}}
+
+% Relecture de la PR #71 (T-42, T-43)
+@book{TLI, author={Dupuis, Marc}, location={Paris}, publisher={Seuil}, title={Livre à l'année littérale}, year={s. d.}, volume={2}}
+@book{TLC, author={Dupuis, Marc}, location={Paris}, publisher={Seuil}, title={Livre à l'année entre crochets}, year={[s. d.]}, volume={2}}
+@book{DAC, author={Dupuis, Marc}, location={Paris}, publisher={Seuil}, title={DOI accentué}, date={2016}, doi={https://doi.org/10.1000/caf%C3%A9}}
+@book{DPX, author={Dupuis, Marc}, location={Paris}, publisher={Seuil}, title={DOI préfixe}, date={2016}, doi={10.1000/12}, url={https://doi.org/10.1000/123}}
+@review{DRV, author={Dupuis, Marc}, title={Compte rendu}, journaltitle={Revue test}, date={2016}, volume={3}, number={1}, pages={7}, doi={10.1000/drv}, url={https://example.org/drv}}
+
+% Tome relié à son ensemble par crossref : URL héritée et DOI propre (T-43)
+@book{TCD, crossref={ENV}, author={Dupuis, Marc}, title={Tome avec DOI}, volume={2}, date={2015}, doi={10.1000/tcd}}
+@book{TCS, crossref={ENV}, author={Dupuis, Marc}, title={Tome sans DOI}, volume={1}, date={2014}}
+@book{TCU, crossref={ENV}, author={Dupuis, Marc}, title={Tome avec URL}, volume={3}, date={2016}, doi={10.1000/tcu}, url={https://example.org/tcu}, urldate={2023-04-04}}
+@mvbook{ENV, author={Dupuis, Marc}, title={Grand ensemble}, location={Paris}, publisher={Seuil}, date={2014/2016}, volumes={3}, url={https://example.org/env}, urldate={2023-04-04}}

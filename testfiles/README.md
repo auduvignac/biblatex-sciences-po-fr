@@ -189,6 +189,8 @@ Le styliste ne modifie jamais `testfiles/`, pas même pour retirer une marque
 | `cit-complete` | citation complète en note par type (livre, article, chapitre, entrée de dictionnaire, thèse, rapport), sans et avec page citée (T-16, T-30) |
 | `cit-articles` | articles : volume, numéro et pages, avec ou sans date (T-41, issue #66) |
 | `cit-champs` | champs habituels de biblatex (`date`, `editor`, `edition`, plusieurs auteurs), en citation complète ; mois en toutes lettres (issues #58 et #61) |
+| `cit-tomes` | livres en plusieurs tomes : `volume`, `volumes`, `maintitle` (T-42, issue #62) |
+| `cit-doi`, `cit-doi-option`, `cit-doi-false` | DOI et URL, par défaut, avec `doi=true` et avec `doi=false` (T-43, issue #62) |
 | `cit-langue-russe`, `cit-langue-italien` | sources en russe et en italien dans un document en français (T-39) |
 | `cit-langue-variante`, `cit-langue-noms` | variante de langue (`british`) ; commande des noms modifiée par l'utilisateur (T-39, P-16) |
 | `cit-langue`, `cit-langue-anglais` | `autolang=other` : source en anglais dans un document en français, et document rédigé en anglais (T-39) |

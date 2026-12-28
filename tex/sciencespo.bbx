@@ -189,6 +189,15 @@
     {}
     {\printtext[title]{%
        \usebibmacro{scpo:title+subtitle}{title}{subtitle}}}}
+% Titre de l'ensemble avant celui du tome (T-42), jamais répété
+\newbibmacro*{scpo:maintitle}{%
+  \ifboolexpr{
+    test {\iffieldundef{maintitle}}
+    or test {\iffieldsequal{maintitle}{title}}
+  }
+    {}
+    {\printtext[maintitle]{%
+       \usebibmacro{scpo:title+subtitle}{maintitle}{mainsubtitle}}}}
 \newbibmacro*{scpo:booktitle}{%
   \iffieldundef{booktitle}
     {}
@@ -270,6 +279,16 @@
 \DeclareFieldFormat[report]{url}{\url{#1}}
 \DeclareFieldFormat[online]{url}{\url{#1}}
 \DeclareFieldFormat[online]{websitetitle}{\scpo@titlelang{#1}}
+% Types que biblatex dirige vers le pilote d'un article ou d'un chapitre : mêmes
+% formats, sauf celui du titre (P-25, P-26)
+\def\do#1{%
+  \DeclareFieldAlias[review]{#1}[article]{#1}%
+  \DeclareFieldAlias[suppperiodical]{#1}[article]{#1}}
+\docsvlist{volume,number,pages,issuetitle,issuetitlelabel,doi,url}
+\def\do#1{%
+  \DeclareFieldAlias[inreference]{#1}[incollection]{#1}%
+  \DeclareFieldAlias[suppcollection]{#1}[incollection]{#1}}
+\docsvlist{pages,editortype,doi,url}
 \DeclareFieldFormat[online]{pubdate}{\mkbibdatelong{#1}}
 \DeclareFieldFormat[online]{updatedate}{\mkbibdatelong{#1}}
 \ExplSyntaxOn
@@ -416,10 +435,155 @@
     }%
 }
 
+% --- DOI (T-43) ---
+% Par défaut, l'URL seule, ou le DOI comme URL ; l'option doi=true de biblatex
+% imprime les deux, doi=false jamais le DOI. Les types que le style laisse à
+% biblatex (@misc, @inbook...) impriment leur DOI sauf avec doi=false : l'état
+% initial de l'option, vrai pour eux, ne se confond pas avec doi=true. etoolbox
+% range l'état dans etb@tgl@bbx:doi.
+\newcommand*{\scpo@doidefault}{\@firstoftwo}
+\cslet{etb@tgl@bbx:doi}\scpo@doidefault
+\DeclareFieldFormat
+  [book,mvbook,collection,mvcollection,article,incollection,thesis,report,online]
+  {doi}{%
+  \ifhyperref
+    {\href{\scpo@doiurl}{\nolinkurl{#1}}}
+    {\nolinkurl{#1}}}
+\ExplSyntaxOn
+\str_new:N \l__scpo_doi_str
+\str_new:N \l__scpo_url_str
+% « %3C », « %3c » -> « < » : caractères ASCII visibles, sauf « % »
+\cs_new_protected:Npn \__scpo_percent_decode:N #1
+  {
+    \str_if_in:NVT #1 \c_percent_str
+      {
+        \int_step_inline:nnn { 33 } { 126 }
+          {
+            \int_compare:nNnF {##1} = { `\% }
+              {
+                \str_replace_all:Nee #1
+                  { \c_percent_str \int_to_Hex:n {##1} } { \char_generate:nn {##1} { 12 } }
+                \str_replace_all:Nee #1
+                  { \c_percent_str \int_to_hex:n {##1} } { \char_generate:nn {##1} { 12 } }
+              }
+          }
+      }
+  }
+\cs_generate_variant:Nn \str_replace_all:Nnn { Nee }
+\prg_generate_conditional_variant:Nnn \str_if_in:Nn { NV } { T, TF }
+% \scpo@preparedoi : le champ doi sans son adresse (« https://doi.org/ », « doi: »),
+% et son lien dans \scpo@doiurl.
+\cs_new_protected:Npn \scpo@preparedoi
+  {
+    \savefield {doi} { \l_tmpa_tl }
+    \str_set:NV \l__scpo_doi_str \l_tmpa_tl
+    \regex_replace_once:nnN
+      { (?i) \A \s* (?: doi: \s* )? (?: (?: https?:// )? (?: dx\. | www\. )? doi\.org/ )? }
+      { } \l__scpo_doi_str
+    \__scpo_percent_decode:N \l__scpo_doi_str
+    \restorefield {doi} { \l__scpo_doi_str }
+    \str_set_eq:NN \scpo@doiurl \l__scpo_doi_str
+    % « % » devient « %25 », sauf dans un caractère déjà encodé (« %C3%A9 »)
+    \regex_replace_all:nnN { \% } { \cO\%25 } \scpo@doiurl
+    \regex_replace_all:nnN { \%25 ( [0-9A-Fa-f]{2} ) } { \cO\%\1 } \scpo@doiurl
+    \tl_map_inline:nn { {23} {3C} {3E} {3F} }
+      {
+        \str_replace_all:Nee \scpo@doiurl
+          { \char_generate:nn { "##1 } { 12 } } { \c_percent_str ##1 }
+      }
+    \str_put_left:Nn \scpo@doiurl { https://doi.org/ }
+  }
+% L'URL contient déjà le DOI entier, sans tenir compte de la casse : après lui, la
+% fin de l'URL ou « / », « ? », « # », « & » (« 10.1000/12 » n'est pas « 10.1000/123 »)
+\cs_new_protected:Npn \__scpo_doi_normalise:N #1
+  {
+    \str_set:Ne #1 { \str_lowercase:f {#1} / }
+    \tl_map_inline:nn { {3F} {23} {26} }
+      { \str_replace_all:Nee #1 { \char_generate:nn { "##1 } { 12 } } { / } }
+  }
+\cs_new_protected:Npn \scpo@ifdoiinurl #1#2
+  {
+    \savefield {url} { \l_tmpa_tl }
+    \str_set:NV \l__scpo_url_str \l_tmpa_tl
+    \__scpo_percent_decode:N \l__scpo_url_str
+    \__scpo_doi_normalise:N \l__scpo_url_str
+    \__scpo_doi_normalise:N \l__scpo_doi_str
+    \str_if_in:NVTF \l__scpo_url_str \l__scpo_doi_str {#1} {#2}
+  }
+\ExplSyntaxOff
+% Avant tout héritage, chaque entrée note sa clé à côté de son URL, de sa date de
+% consultation et de son DOI : un champ hérité (crossref) porte la clé d'une autre
+% entrée. Un champ venu de @xdata n'est pas marqué : il compte comme propre.
+\DeclareStyleSourcemap{%
+  \maps[datatype=bibtex]{%
+    \map{%
+      \pernottype{xdata}%
+      \step[fieldsource=url, final]%
+      \step[fieldsource=entrykey]%
+      \step[fieldset=urlowner, origfieldval]}%
+    \map{%
+      \pernottype{xdata}%
+      \step[fieldsource=urldate, final]%
+      \step[fieldsource=entrykey]%
+      \step[fieldset=urldateowner, origfieldval]}%
+    \map{%
+      \pernottype{xdata}%
+      \step[fieldsource=doi, final]%
+      \step[fieldsource=entrykey]%
+      \step[fieldset=doiowner, origfieldval]}}}
+% {<url, urldate ou doi>}{<vrai>}{<faux>}
+\newcommand*{\scpo@ifinherited}[1]{%
+  \iffieldundef{#1owner}
+    {\@secondoftwo}
+    {\edef\scpo@field{\detokenize\expandafter{\expanded{\thefield{#1owner}}}}%
+     \edef\scpo@entrykey{\detokenize\expandafter{\expanded{\thefield{entrykey}}}}%
+     \ifdefequal{\scpo@field}{\scpo@entrykey}
+       {\@secondoftwo}
+       {\@firstoftwo}}}
+% Une date de consultation héritée ne vaut pas pour une adresse propre (#1 : url
+% ou doi).
+\newcommand*{\scpo@checkurldate}[1]{%
+  \ifboolexpr{
+    test {\scpo@ifinherited{urldate}}
+    and not test {\scpo@ifinherited{#1}}
+  }
+    {\clearfield{urlyear}}
+    {}}
+% Un DOI sans URL devient l'URL. Avec une URL, il n'est gardé que s'il est propre
+% à l'entrée, absent de l'URL, et si doi=true ou si l'URL est celle de l'ensemble.
+% Les champs ne sont modifiés que dans le groupe de l'entrée.
+\newbibmacro*{scpo:setdoi}{%
+  \iffieldundef{url}
+    {\scpo@checkurldate{doi}}
+    {\scpo@checkurldate{url}}%
+  \iffieldundef{doi}
+    {}
+    {\scpo@preparedoi
+     \iftoggle{bbx:doi}
+       {\iffieldundef{url}
+          {\restorefield{url}{\scpo@doiurl}%
+           \clearfield{doi}}
+          {\ifboolexpr{
+             test {\scpo@ifinherited{doi}}
+             or test {\scpo@ifdoiinurl}
+             or (
+               test {\ifcsequal{etb@tgl@bbx:doi}{scpo@doidefault}}
+               and not test {\scpo@ifinherited{url}}
+             )
+           }
+             {\clearfield{doi}}
+             {}}}
+       {\clearfield{doi}}}}
+
 \newcommand*{\printonlineaccess}{%
   \iffieldundef{url}%
     {}%
     {%
+      \iffieldundef{doi}
+        {}
+        {\printtext{DOI\addcolon\space}%
+         \printfield{doi}%
+         \adddot\space}%
       \printtext{\bibstring{url}\addcolon\space}%
       \printfield{url}%
       \iffieldundef{urlyear}%
@@ -556,11 +720,11 @@
           {\setunit{\addcomma\space}%
            \printfield{number}}}}}
 % scpo:journalissue{<test : article sans date>} : « 2015, vol. 3 nº 1 », mais
-% « Revue. Vol. 3 nº 1 » sans date.
+% « Revue. Vol. 3 nº 1 » sans date. \isdot : virgule aussi après « s. d. ».
 \newbibmacro*{scpo:journalissue}[1]{%
   \ifboolexpr{#1}
     {\setunit{\adddot\space}\scpo@journalissue{V}{N}}
-    {\setunit{\addcomma\space}\scpo@journalissue{v}{n}}}
+    {\setunit{\isdot\addcomma\space}\scpo@journalissue{v}{n}}}
 % « p. » pour une ou plusieurs pages (P-28)
 \newbibmacro*{scpo:journalpages}{%
   \iffieldundef{pages}
@@ -662,11 +826,35 @@
     {\printtext[brackets]{\scpo@bibstring{\biblcstring}{sinenomine}}}
     {\printlist{publisher}}}
 
+% Tome d'un livre (T-42) : « 2015, vol. 2 », « 2015, vol. 55/33 » (total, puis
+% tome), « 2015, 55 vol. » ; sans date « Seuil. Vol. 2 » (#1 : v ou V).
+\DeclareFieldFormat[book,mvbook,collection,mvcollection]{volume}{#1}
+\DeclareFieldFormat[book,mvbook,collection,mvcollection]{volumes}{#1}
+\newcommand*{\scpo@bookvolume}[1]{%
+  \iffieldundef{volume}
+    {\iffieldundef{volumes}
+       {}
+       {\printtext{\printfield{volumes}\addnbspace vol\adddot}}}
+    {\printtext{%
+       #1ol.\addnbspace
+       \iffieldundef{volumes}{}{\printfield{volumes}/}%
+       \printfield{volume}}}}
+\newbibmacro*{scpo:bookvolume}{%
+  \ifboolexpr{
+    test {\iffieldundef{year}}
+    and test {\iffieldundef{origyear}}
+  }
+    {\setunit{\adddot\space}\scpo@bookvolume{V}}
+    {\setunit{\isdot\addcomma\space}\scpo@bookvolume{v}}}
+
 % --- DRIVER POUR LIVRE (@book) ---
 \DeclareBibliographyDriver{book}{%
   \usebibmacro{bibindex}%
   \usebibmacro{begentry}%
+  \usebibmacro{scpo:setdoi}%
   \usebibmacro{scpo:author+editor}%
+  \newunit\newblock%
+  \usebibmacro{scpo:maintitle}%
   \newunit\newblock%
   \usebibmacro{scpo:title}%
   \newunit\newblock%
@@ -682,7 +870,9 @@
   \iffieldundef{origyear}
     {\adddot\space\printfield{year}}%
     {\adddot\space\printtext{\mkbibbrackets{\printfield{origyear}}}\space\printfield{year}}%
-  \iffieldundef{note}{}{\adddot\space\printfield{note}}%
+  \usebibmacro{scpo:bookvolume}%
+  \setunit{\adddot\space}%
+  \printfield{note}%
   \setunit{\adddot\space}%
   \usebibmacro{scpo:pages}{\adddot\space}{\usebibmacro{scpo:pagetotal}}%
   \iffieldundef{series}
@@ -703,6 +893,7 @@
 \DeclareBibliographyDriver{incollection}{%
   \usebibmacro{bibindex}%
   \usebibmacro{begentry}%
+  \usebibmacro{scpo:setdoi}%
   \printnames{author}%
   \newunit\newblock%
   \usebibmacro{scpo:title}%
@@ -744,6 +935,7 @@
 \DeclareBibliographyDriver{article}{%
   \usebibmacro{bibindex}%
   \usebibmacro{begentry}%
+  \usebibmacro{scpo:setdoi}%
   % Auteur prioritaire ; sinon acronyme d'institution ; sinon institution complète
   \ifnameundef{author}
     {\iffieldundef{shortinstitution}
@@ -782,6 +974,7 @@
 \DeclareBibliographyDriver{thesis}{%
   \usebibmacro{bibindex}%
   \usebibmacro{begentry}%
+  \usebibmacro{scpo:setdoi}%
   \printnames{author}%
   \newunit\newblock%
   \usebibmacro{scpo:title}%
@@ -831,6 +1024,7 @@
 \DeclareBibliographyDriver{online}{%
   \usebibmacro{bibindex}%
   \usebibmacro{begentry}%
+  \usebibmacro{scpo:setdoi}%
   \usebibmacro{scpo:online:setdate}%
   \printonlinenameblock%
   \newunit\newblock%
@@ -847,6 +1041,7 @@
 \DeclareBibliographyDriver{report}{%
   \usebibmacro{bibindex}%
   \usebibmacro{begentry}%
+  \usebibmacro{scpo:setdoi}%
   % Auteur prioritaire ; sinon acronyme de l'institution ; sinon nom complet
   \ifnameundef{author}
     {\iffieldundef{shortinstitution}
