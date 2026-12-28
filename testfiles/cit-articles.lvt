@@ -1,0 +1,39 @@
+% Articles : volume, numéro et pages (T-41, P-28, T-31, issue #66).
+\documentclass{article}
+\input{scpo-test}
+\begin{document}
+
+\CAS{volume-numero}{RVN : volume, numéro double, une page}
+x\VERIFIER\footcite{RVN}
+
+\CAS{volume-seul}{RVO : volume sans numéro}
+x\VERIFIER\footcite{RVO}
+
+\CAS{numero-seul}{RNU : numéro sans volume}
+x\VERIFIER\footcite{RNU}
+
+\CAS{numero-seul-page-citee}{RNU[33] : page citée}
+x\VERIFIER\footcite[33]{RNU}
+
+\CAS{numero-sans-page}{RNP : numéro double, sans page}
+x\VERIFIER\footcite{RNP}
+
+\CAS{sans-date}{RSD : article sans date}
+x\VERIFIER\footcite{RSD}
+
+\CAS{sans-date-numero}{RSN : article sans date ni volume}
+x\VERIFIER\footcite{RSN}
+
+\CAS{hors-serie}{RHS : numéro qui n'est pas un nombre}
+x\VERIFIER\footcite{RHS}
+
+\CAS{presse-page}{RPR : presse, page et URL}
+x\VERIFIER\footcite{RPR}
+
+\CAS{dossier}{RDO : titre de dossier inchangé}
+x\VERIFIER\footcite{RDO}
+
+\CAS{article-en-ligne}{RLI : @online avec journaltitle}
+x\VERIFIER\footcite{RLI}
+
+\end{document}

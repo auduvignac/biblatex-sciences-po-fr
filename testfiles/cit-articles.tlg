@@ -1,0 +1,45 @@
+% Attendu écrit à la main : guide 2026, CSL note-french, dev/decisions.md.
+
+== volume-numero | RVN : volume, numéro double, une page
+% T-41 ; guide p. 4
+note 1: <sc>Martin</sc>, Claire. «~Volume et numéro~». <i>Revue test</i>. 2015, vol.~3 n<sup>o</sup>~1-2. p.~7.
+
+== volume-seul | RVO : volume sans numéro
+% T-41
+note 1: <sc>Martin</sc>, Claire. «~Volume seul~». <i>Revue test</i>. 2015, vol.~3. p.~7.
+
+== numero-seul | RNU : numéro sans volume
+% T-41 : virgule après la date
+note 1: <sc>Martin</sc>, Claire. «~Numéro seul~». <i>Revue test</i>. mars 2016, n<sup>o</sup>~241. p.~31.
+
+== numero-seul-page-citee | RNU[33] : page citée
+% T-41, T-16
+note 1: <sc>Martin</sc>, Claire. «~Numéro seul~». <i>Revue test</i>. mars 2016, n<sup>o</sup>~241. p.\,33.
+
+== numero-sans-page | RNP : numéro double, sans page
+% T-41
+note 1: <sc>Martin</sc>, Claire. «~Numéro sans page~». <i>Revue test</i>. 2016, n<sup>o</sup>~62-63.
+
+== sans-date | RSD : article sans date
+% T-41 : point et majuscule
+note 1: <sc>Martin</sc>, Claire. «~Sans date~». <i>Revue test</i>. Vol.~3 n<sup>o</sup>~1. p.~7.
+
+== sans-date-numero | RSN : article sans date ni volume
+% T-41 : point après la revue ; majuscule comme « Vol. »
+note 1: <sc>Martin</sc>, Claire. «~Sans date ni volume~». <i>Revue test</i>. N<sup>o</sup>~241. p.~7.
+
+== hors-serie | RHS : numéro qui n'est pas un nombre
+% T-41 : imprimé tel que saisi
+note 1: <sc>Martin</sc>, Claire. «~Hors-série~». <i>Revue test</i>. 2015, hors-série n<sup>o</sup> 2. p.~7.
+
+== presse-page | RPR : presse, page et URL
+% Guide p. 5 : « Date de publication. Pages. »
+note 1: <sc>Martin</sc>, Claire. «~Article de presse~». <i>Journal test</i>. 16 septembre 2014. p.~7. URL~: <tt>https://example.org/rpr</tt> [consulté le 4 avril 2023].
+
+== dossier | RDO : titre de dossier inchangé
+% T-41
+note 1: <sc>Martin</sc>, Claire. «~Dans un dossier~». <i>Revue test</i>, «~Un dossier~». 2015, vol.~3 n<sup>o</sup>~1. p.~7.
+
+== article-en-ligne | RLI : @online avec journaltitle
+% T-41
+note 1: <sc>Martin</sc>, Claire. <i>Article en ligne</i>. <i>Revue test</i> [en ligne]. 2015, vol.~3 n<sup>o</sup>~1. p.~7. URL~: <tt>https://example.org/rli</tt> [consulté le 4 avril 2023].
