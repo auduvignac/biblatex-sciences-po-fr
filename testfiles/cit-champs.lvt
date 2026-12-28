@@ -124,4 +124,28 @@ x\VERIFIER\footcite{MLI}
 \CAS{mois-mise-a-jour}{MMJ : vidéo, date de mise à jour}
 x\VERIFIER\footcite{MMJ}
 
+\CAS{web-page}{WD[3] : page web citée avec une page}
+x\VERIFIER\footcite[3]{WD}
+
+\CAS{web-paragraphe}{WD[§ 4] : page web citée avec une autre indication}
+x\VERIFIER\footcite[§~4]{WD}
+
+\CAS{statistique-page}{STP[3] : statistique citée avec une page}
+x\VERIFIER\footcite[3]{STP}
+
+\CAS{video-moment}{VD[3 min 10] : vidéo sans durée : le moment cité}
+x\VERIFIER\footcite[3~min~10]{VD}
+
+\CAS{video-duree}{VDU : vidéo avec durée}
+x\VERIFIER\footcite{VDU}
+
+\CAS{video-duree-moment}{VDU[3:10] : vidéo : la durée, puis le moment cité}
+x\VERIFIER\footcite[3:10]{VDU}
+
+\CAS{podcast-duree-moment}{PDU[3 min 10] : podcast : la durée, puis le moment cité, avant la série}
+x\VERIFIER\footcite[3~min~10]{PDU}
+
+\CAS{video-moment-opcit}{VDU, B, VDU[3:10] : vidéo déjà citée : le moment après Op. cit.}
+x\footcite{VDU} x\footcite{B} x\VERIFIER\footcite[3:10]{VDU}
+
 \end{document}

@@ -159,3 +159,35 @@ note 1: <sc>Bernard</sc>, Anne. <i>Livre consulté</i>. Paris~: Seuil. 2010. URL
 == mois-mise-a-jour | MMJ : vidéo, date de mise à jour
 % P-17
 note 1: <sc>Blog</sc>, Jean. <i>Une vidéo mise à jour</i>. YouTube. 7 octobre 2022, 9 décembre 2022. URL~: <tt>https://example.org/mmj</tt> [consultée le 4 avril 2023].
+
+== web-page | WD[3] : page web citée avec une page
+% T-45
+note 1: <sc>Blog</sc>, Jean. «~Une page web simple~». 2018. p.\,3. URL~: <tt>https://example.org/wd</tt> [consulté le 4 mai 2023].
+
+== web-paragraphe | WD[§ 4] : page web citée avec une autre indication
+% T-45, T-20
+note 1: <sc>Blog</sc>, Jean. «~Une page web simple~». 2018. §~4. URL~: <tt>https://example.org/wd</tt> [consulté le 4 mai 2023].
+
+== statistique-page | STP[3] : statistique citée avec une page
+% T-45
+note 1: <sc>Blog</sc>, Jean. <i>Une statistique</i>. 2010-2020. p.\,3. URL~: <tt>https://example.org/stp</tt> [consulté le 4 mai 2023].
+
+== video-moment | VD[3 min 10] : vidéo sans durée : le moment cité
+% T-45, T-20
+note 1: <sc>Blog</sc>, Jean. <i>Une vidéo</i>. 2016. 3~min~10. URL~: <tt>https://example.org/vd</tt> [consultée le 4 mai 2023].
+
+== video-duree | VDU : vidéo avec durée
+% Guide p. 6 : « 2016. 7:09. URL »
+note 1: <sc>Blog</sc>, Jean. <i>Une vidéo minutée</i>. 2016. 7:09. URL~: <tt>https://example.org/vdu</tt> [consultée le 4 mai 2023].
+
+== video-duree-moment | VDU[3:10] : vidéo : la durée, puis le moment cité
+% T-45 ; guide p. 6
+note 1: <sc>Blog</sc>, Jean. <i>Une vidéo minutée</i>. 2016. 7:09, 3:10. URL~: <tt>https://example.org/vdu</tt> [consultée le 4 mai 2023].
+
+== podcast-duree-moment | PDU[3 min 10] : podcast : la durée, puis le moment cité, avant la série
+% T-45 ; guide p. 6 : « 15 min. (Guerre en Ukraine, le podcast). URL »
+note 1: <sc>France Test</sc>. <i>Un podcast minuté</i>. 15 min, 3~min~10. (Série test). URL~: <tt>https://example.org/pdu</tt> [consulté le 4 mai 2023].
+
+== video-moment-opcit | VDU, B, VDU[3:10] : vidéo déjà citée : le moment après Op. cit.
+% T-14, T-20
+note 3: <sc>Blog</sc>, Jean. <i>Une vidéo minutée</i>. <i>Op.~cit.</i> 3:10.
