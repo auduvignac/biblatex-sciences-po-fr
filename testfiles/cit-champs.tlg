@@ -131,3 +131,31 @@ note 1: <sc>Blog</sc>, Jean. <i>Un article en ligne</i>. <i>Revue test</i> [en l
 == plage-web | WPL : page web avec une plage : la première année seule (T-34)
 % T-34 : date telle que saisie, plage comprise ; page web : l'année seule
 note 1: <sc>Blog</sc>, Jean. «~Une page suivie~». 2015. URL~: <tt>https://example.org/wpl</tt> [consulté le 4 mai 2023].
+
+== mois-video | MVI : vidéo : date et consultation en toutes lettres
+% P-17, T-37
+note 1: <sc>Blog</sc>, Jean. <i>Une vidéo datée</i>. YouTube. 12 février 2023. URL~: <tt>https://example.org/mvi</tt> [consultée le 28 septembre 2026].
+
+== mois-podcast | MPO : podcast : mois et année, minuscule après un point ; premier du mois
+% P-17, T-32 ; mois en minuscules comme pour un article (T-34)
+note 1: <sc>France Test</sc>. <i>Un podcast du mois</i>. Radio test. avril 2022. URL~: <tt>https://example.org/mpo</tt> [consulté le 1 avril 2023].
+
+== mois-article-en-ligne | MOJ : article en ligne, date complète
+% P-17, T-34
+note 1: <sc>Blog</sc>, Jean. <i>Un article en ligne daté</i>. <i>Journal test</i> [en ligne]. 6 juillet 2023. URL~: <tt>https://example.org/moj</tt> [consulté le 10 décembre 2023].
+
+== mois-web | MWE : page web : année seule, consultation en toutes lettres
+% P-17 ; guide p. 4 : « [consulté le 24 janvier 2017] »
+note 1: <sc>Blog</sc>, Jean. «~Une page consultée~». 2020. URL~: <tt>https://example.org/mwe</tt> [consulté le 24 janvier 2024].
+
+== mois-article | MAR : article de presse : date et consultation
+% P-17 ; guide p. 5 : « [consulté le 4 avril 2023] »
+note 1: <sc>Lemoine</sc>, Anne. «~Un article consulté~». <i>Journal test</i>. 16 octobre 2014. URL~: <tt>https://example.org/mar</tt> [consulté le 4 avril 2023].
+
+== mois-livre | MLI : livre : date de consultation
+% P-17 ; guide p. 4 : « [consulté le 6 novembre 2018] »
+note 1: <sc>Bernard</sc>, Anne. <i>Livre consulté</i>. Paris~: Seuil. 2010. URL~: <tt>https://example.org/mli</tt> [consulté le 6 novembre 2023].
+
+== mois-mise-a-jour | MMJ : vidéo, date de mise à jour
+% P-17
+note 1: <sc>Blog</sc>, Jean. <i>Une vidéo mise à jour</i>. YouTube. 7 octobre 2022, 9 décembre 2022. URL~: <tt>https://example.org/mmj</tt> [consultée le 4 avril 2023].
