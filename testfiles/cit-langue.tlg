@@ -51,3 +51,7 @@ note 1: <sc>Smith</sc>, John. «~Web Page: Three~». 2014. URL~: <tt>https://exa
 == titre-anglais-opcit | LTL : Op. cit. avec un titre anglais
 % P-38, P-44, T-39 : ponctuation d'origine à l'intérieur du titre seulement
 note 3: <sc>Smith</sc>, John. <i>Policy Mix: Evidence from Rules; a Test</i>. <i>Op.~cit.</i>
+
+== titre-anglais-question | LTQ : titre anglais finissant par « ? », avec sous-titre (P-13)
+% P-13 : le deux-points reste, comme pour un titre français
+note 1: <sc>Smith</sc>, John. <i>Why Now?: Facts and Rules</i>. London~: Cass. 2016.

@@ -44,4 +44,7 @@ x\VERIFIER\footcite{LTW}
 \CAS{titre-anglais-opcit}{LTL : Op. cit. avec un titre anglais}
 x\footcite{LTL} y\footcite{B} x\VERIFIER\footcite{LTL}
 
+\CAS{titre-anglais-question}{LTQ : titre anglais finissant par « ? », avec sous-titre (P-13)}
+x\VERIFIER\footcite{LTQ}
+
 \end{document}
