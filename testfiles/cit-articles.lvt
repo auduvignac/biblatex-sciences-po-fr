@@ -36,4 +36,19 @@ x\VERIFIER\footcite{RDO}
 \CAS{article-en-ligne}{RLI : @online avec journaltitle}
 x\VERIFIER\footcite{RLI}
 
+\CAS{numero-bis}{RBI : numéro qui commence par un chiffre}
+x\VERIFIER\footcite{RBI}
+
+\CAS{numero-supplement}{RSU : numéro qui commence par une lettre}
+x\VERIFIER\footcite{RSU}
+
+\CAS{volume-hors-serie}{RVH : virgule entre le volume et le hors-série}
+x\VERIFIER\footcite{RVH}
+
+\CAS{sans-date-hors-serie}{RHD : majuscule en tête de bloc}
+x\VERIFIER\footcite{RHD}
+
+\CAS{sans-date-volume-hors-serie}{RHV : majuscule au volume seulement}
+x\VERIFIER\footcite{RHV}
+
 \end{document}
