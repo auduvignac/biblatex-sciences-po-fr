@@ -6,29 +6,23 @@
 
 % --- LANGUE D'UNE RÉFÉRENCE : CELLE DU DOCUMENT (T-39) ---
 % Mentions, dates, guillemets et ponctuation restent dans la langue du document ;
-% la langue de la source (langid) ne sert qu'à couper les mots. Toute valeur
+% la langue de la source (langid) ne sert qu'à couper les mots et à composer
+% l'intérieur des titres (\scpo@titlelang, common.def). Toute valeur
 % d'autolang autre que none devient donc hyphen, qui emploie l'environnement
 % hyphenrules de babel ou de polyglossia. À la fin du préambule : après les
 % options de l'utilisateur, avant que biblatex ne prépare les langues.
 \AtEndPreamble{%
   \ifdef{\blx@thelangenv}
     {\ExecuteBibliographyOptions{autolang=hyphen}%
-     \def\blx@thelangenv{scpohyphenrules}}
+     \def\blx@thelangenv{scpohyphenrules}%
+     \toggletrue{scpo@autolang}}
     {}}
 % hyphenrules, sans erreur si la langue n'a pas de motifs de césure, et en
 % gardant les caractères actifs du document (ponctuation de babel-french avec
 % pdfTeX), que babel désactive.
 \newcommand*{\scpo@ifhyphenrules}[1]{%
   \ifcsdef{xpg@loaded}% polyglossia : langues chargées par le document
-    {\begingroup
-     \edef\scpo@field{\endgroup\noexpand\in@{,#1,}%
-       {,\csuse{xpg@loaded},\csuse{xpg@bloaded},}}%
-     \scpo@field
-     \ifin@
-       \expandafter\@firstoftwo
-     \else
-       \expandafter\@secondoftwo
-     \fi}
+    {\scpo@ifxpgloaded{#1}}
     {\ifcsdef{l@#1}}}
 \newenvironment{scpohyphenrules}[1]
   {\scpo@ifhyphenrules{#1}
@@ -145,10 +139,18 @@
 
 % --- FORMATTAGE DES CHAMPS STANDARDS (conforme au CSL) ---
 \DeclareFieldFormat{title}{\scpo@titleformat{#1}}
-\DeclareFieldFormat[thesis]{title}{\mkbibemph{#1}}
-\DeclareFieldFormat[incollection]{booktitle}{\mkbibemph{#1}}
-\DeclareFieldFormat{journaltitle}{\mkbibemph{#1}}
-\DeclareFieldFormat[article]{issuetitle}{#1}
+\DeclareFieldFormat[thesis]{title}{\mkbibemph{\scpo@titlelang{#1}}}
+% Mêmes formats que biblatex.def, dans la langue de la source
+\DeclareFieldFormat
+  [article,inbook,incollection,inproceedings,patent,unpublished]
+  {title}{\mkbibquote{\scpo@titlelang{#1\isdot}}}
+\DeclareFieldFormat[suppbook,suppcollection,suppperiodical]{title}{%
+  \scpo@titlelang{#1}}
+\DeclareFieldFormat{booktitle}{\mkbibemph{\scpo@titlelang{#1}}}
+\DeclareFieldFormat{maintitle}{\mkbibemph{\scpo@titlelang{#1}}}
+\DeclareFieldFormat{journaltitle}{\mkbibemph{\scpo@titlelang{#1}}}
+\DeclareFieldFormat{issuetitle}{\mkbibemph{\scpo@titlelang{#1}}}
+\DeclareFieldFormat[article]{issuetitle}{\scpo@titlelang{#1}}
 \DeclareFieldFormat[article]{issuetitlelabel}{#1}
 % « Titre : sous-titre » (P-13), l'ensemble dans le format du titre : italique ou
 % guillemets. Un sous-titre sans titre n'est pas imprimé. \subtitlepunct sert
@@ -247,7 +249,7 @@
 \DeclareFieldFormat[thesis]{url}{\url{#1}}
 \DeclareFieldFormat[report]{url}{\url{#1}}
 \DeclareFieldFormat[online]{url}{\url{#1}}
-\DeclareFieldFormat[online]{websitetitle}{#1}
+\DeclareFieldFormat[online]{websitetitle}{\scpo@titlelang{#1}}
 \DeclareFieldFormat[online]{pubdate}{\mkbibdatelong{#1}}
 \DeclareFieldFormat[online]{updatedate}{\mkbibdatelong{#1}}
 \ExplSyntaxOn

@@ -1,10 +1,44 @@
 \ProvidesFile{sciencespo-common.def}[2026/12/23 v0.2.0 Shared helpers for Sciences Po styles]
 
+% \scpo@titlelang{<titre>} : l'interieur d'un titre garde la langue de la source
+% (P-38, P-44, T-39) : ponctuation, encodage, sens de l'ecriture, cesure. Sans
+% effet sans autolang, sans langid, dans la langue en cours, ou si le document
+% n'a pas charge la langue. Le style place la ponctuation avec les reglages de
+% biblatex pour cette langue (abx@extras@<langue>), que \foreignlanguage seul ne
+% charge pas.
+\providetoggle{scpo@autolang}
+\providecommand*{\scpo@ifxpgloaded}[1]{%
+  \begingroup
+  \edef\scpo@field{\endgroup\noexpand\in@{,#1,}%
+    {,\csuse{xpg@loaded},\csuse{xpg@bloaded},}}%
+  \scpo@field
+  \ifin@
+    \expandafter\@firstoftwo
+  \else
+    \expandafter\@secondoftwo
+  \fi}
+\providecommand*{\scpo@iflanguageloaded}[1]{%
+  \ifcsdef{xpg@loaded}
+    {\scpo@ifxpgloaded{#1}}
+    {\ifcsdef{extras#1}}}
+\providerobustcmd{\scpo@titlelang}[1]{%
+  \ifboolexpr{
+    togl {scpo@autolang}
+    and not test {\iffieldundef{langid}}
+    and not test {\iffieldequals{langid}{\languagename}}
+  }
+    {\edef\scpo@langid{\thefield{langid}}%
+     \expandafter\scpo@iflanguageloaded\expandafter{\scpo@langid}
+       {\expandafter\foreignlanguage\expandafter{\scpo@langid}{%
+          \csuse{abx@extras@\scpo@langid}#1}}
+       {#1}}
+    {#1}}
+
 % Shared title formatting for citations and bibliography.
 \providecommand*{\scpo@titleformat}[1]{%
   \ifboolexpr{ test{\ifentrytype{article}} or test{\ifentrytype{incollection}} }
-    {\mkbibquote{#1}}%
-    {\mkbibemph{#1}}}
+    {\mkbibquote{\scpo@titlelang{#1}}}%
+    {\mkbibemph{\scpo@titlelang{#1}}}}
 
 % Page web : @online sans entrysubtype ni journaltitle, ou entrysubtype=website
 % (T-35).
