@@ -307,6 +307,12 @@
 \docsvlist{volume,volumes,chapter,pages,doi,url}
 \DeclareFieldFormat[online]{pubdate}{\mkbibdatelong{#1}}
 \DeclareFieldFormat[online]{updatedate}{\mkbibdatelong{#1}}
+% « 7:09 » sans l'espace que babel-french et polyglossia mettent devant « : »
+\newcommand*{\scpo@noautospacing}[1]{%
+  \begingroup
+  \ifdef{\NoAutoSpacing}{\NoAutoSpacing}{}%
+  #1%
+  \endgroup}
 \ExplSyntaxOn
 \cs_new_protected:Npn \scpo_format_duration:n #1
   {
@@ -319,13 +325,25 @@
               {\seq_item:Nn \l_tmpa_seq {1}}
               {\seq_item:Nn \l_tmpa_seq {2}}
           }
-          {{\NoAutoSpacing #1}}
+          {\scpo@noautospacing{#1}}
       }
-      {{\NoAutoSpacing #1}}
+      {\scpo@noautospacing{#1}}
   }
 \cs_new_eq:NN \scpoformatduration \scpo_format_duration:n
 \ExplSyntaxOff
 \DeclareFieldFormat[online]{duration}{\scpoformatduration{#1}}
+% Moment cité (T-45) : « 3:10 », « 1:12:30 », « 3:10-4:05 ». Toute autre
+% indication garde le format de biblatex.
+\ExplSyntaxOn
+\regex_const:Nn \c__scpo_time_regex
+  { \A \s* \d+ (?: \:\d\d ){1,2} (?: [^A-Za-z0-9\:]+ \d+ (?: \:\d\d ){1,2} )* \s* \Z }
+\cs_new_protected:Npn \scpo@iftime #1
+  { \regex_match:NoTF \c__scpo_time_regex { \tl_to_str:n {#1} } }
+\ExplSyntaxOff
+\DeclareFieldFormat{postnote}{%
+  \scpo@iftime{#1}
+    {\scpo@noautospacing{#1}}
+    {\mkpageprefix[pagination][\mkautorange]{#1}}}
 
 % --- DATE COMPLÈTE (T-34) ---
 % Date telle que saisie, plage et saison comprises : « 1959 », « septembre 2016 »,
@@ -653,6 +671,7 @@
 \newcommand*{\printonlineplatformdatesaccess}{%
   \printonlineplatformorpublisher%
   \printonlinedates%
+  \usebibmacro{scpo:pages}{\adddot\space}{}%
   \setunit{\adddot\space}%
   \printonlineaccess%
 }
@@ -682,7 +701,7 @@
   \printonlineplatformonly%
   \printonlinedates%
   \setunit{\adddot\space}%
-  \printfield{duration}%
+  \usebibmacro{scpo:total+pages}{duration}%
   \setunit{\adddot\space}%
   \iffieldundef{series}{}{\printtext[parens]{\printfield{series}}}%
   \setunit{\adddot\space}%
@@ -694,8 +713,8 @@
   \printonlinedates%
   \setunit{\adddot\space}%
   \iffieldequalstr{entrysubtype}{video}
-    {\printfield{duration}}
-    {}%
+    {\usebibmacro{scpo:total+pages}{duration}}
+    {\usebibmacro{scpo:pages}{\adddot\space}{}}%
   \setunit{\adddot\space}%
   \printonlineaccess%
 }
@@ -777,7 +796,7 @@
   \printonlinepubdateinline%
   \usebibmacro{scpo:journalissue}{test {\iffieldundef{pubyear}}}%
   \setunit{\adddot\space}%
-  \usebibmacro{scpo:journalpages}%
+  \usebibmacro{scpo:pages}{\adddot\space}{\usebibmacro{scpo:journalpages}}%
   \setunit{\adddot\space}%
   \printonlineaccess%
 }
@@ -807,6 +826,14 @@
      \endgroup
      \global\booltrue{scpo@locatorprinted}}
     {#2}}
+
+% scpo:total+pages{<champ>} : durée ou nombre total, qui reste, puis le passage
+% cité : « 7:09, 3:10 » ; sans total, le passage seul (T-45).
+\newbibmacro*{scpo:total+pages}[1]{%
+  \printfield{#1}%
+  \iffieldundef{#1}
+    {\usebibmacro{scpo:pages}{\adddot\space}{}}
+    {\usebibmacro{scpo:pages}{\isdot\addcomma\space}{}}}
 
 % Autres types avec une entrée liée : la page citée précède l'entrée liée, sinon
 % elle semblerait lui appartenir.
