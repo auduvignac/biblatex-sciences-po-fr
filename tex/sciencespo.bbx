@@ -98,7 +98,9 @@
 % (\DefineBibliographyExtras{french}{\restorecommand\mkbibnamefamily}) : en
 % français, elle laisse donc le nom tel quel. Dans un document en français, le
 % choix de l'utilisateur, retenu au début du document (\scpo@documentfamily),
-% vaut aussi pour les passages dans une autre langue.
+% vaut aussi pour les passages dans une autre langue : le nom tel quel si la
+% commande du préambule est rétablie, sinon la commande en vigueur. Celle-ci
+% peut rappeler \mkbibnamefamily, qui n'ajoute alors plus rien (pas de boucle).
 \def\do#1{\csdef{scpo@french@#1}{}}
 \docsvlist{french,francais,frenchb,acadian,canadien}
 \newcommand*{\scpo@documentfamily}[1]{\textsc{\textnohyphenation{#1}}}
@@ -108,8 +110,12 @@
     or test {\ifcsdef{scpo@french@\languagename}}
   }
     {#1}
-    {\scpo@documentfamily{#1}}}
-\let\scpo@mkbibnamefamily\mkbibnamefamily
+    {\begingroup
+     \let\scpo@family\scpo@documentfamily
+     \let\scpo@documentfamily\@firstofone
+     \scpo@family{#1}%
+     \endgroup}}
+\AtEndPreamble{\let\scpo@mkbibnamefamily\mkbibnamefamily}
 \AtBeginDocument{%
   \ifcsdef{scpo@french@\languagename}
     {\ifdefequal{\mkbibnamefamily}{\scpo@mkbibnamefamily}
