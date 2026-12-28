@@ -1,6 +1,6 @@
 # Écarts connus du style
 
-*Dernière mise à jour : 2026-12-28, 32 écarts, 4 cas à décider, 1 cas hors périmètre.*
+*Dernière mise à jour : 2026-12-28, 32 écarts, 3 cas à décider, 1 cas hors périmètre.*
 
 Ce document explique les écarts connus que la CI signale (job `conformite` rouge tant qu'il en reste, décision T-11). Il est **tenu à jour par le testeur** : chaque fois qu'il ajoute une marque `\ECART` ou en retire une (protocole de `testfiles/README.md`), il met ce fichier à jour dans le même commit. En cas de désaccord, la suite de tests fait foi : `make check SCPO_VERBOSE=1` et le rapport `build/l3build/test/<test>.xetex.rapport` donnent l'état exact.
 
@@ -52,6 +52,7 @@ Ce document explique les écarts connus que la CI signale (job `conformite` roug
   | LNP, LCF, LCO | BERNARD, Anne. *Livre sans pagination* (`non paginé`) ; *Livre à cahier final* (`204 [viii]`) ; *Livre en colonnes* (`env. 100`, `bookpagination = {column}`) |
   | WD à VD, PRD à ART2, DI1, DI2, DIA, AU2 à AU4, ED1, ED2, EDT, COL, STB à STW, SL à SLC, STP, OJP, WPL, LAL à LAM, LFR, LDI, LTL à LTF, LTQ, LENL, MVI à MMJ, exemples russes et italiens du mainteneur | champs habituels de biblatex (`cit-champs`, `cit-langue` et variantes, issues #58 et #61) : pages web, presse, livres dirigés, plusieurs auteurs, éditions, sous-titres, sans lieu ou sans éditeur |
   | RVN à RDO, RBI à RHV, RLI | MARTIN, Claire. Articles avec ou sans volume, numéro, date et pages (`cit-articles`, T-41, issue #66) ; RLI est un `@online` avec `journaltitle` |
+  | TOM à TOE, TOC ; DOU, DOS, DOR, DOP, DOA | DUPUIS, Marc. Livres en plusieurs tomes (`cit-tomes`, T-42) ; livres et article avec DOI (`cit-doi`, `cit-doi-option`, T-43), issue #62 |
   | N | DURAND, Paul. *Réponse*, dont le champ `note` contient `\cite[12]{B}` (hors périmètre, T-23) |
 
 - **Notation** : « A, B, A » veut dire trois notes successives citant A, puis B, puis A. La note examinée est la dernière. « A[45] » cite A avec la page 45. Les noms en majuscules (DUPONT) sont en petites capitales dans le PDF.

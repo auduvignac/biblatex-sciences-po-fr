@@ -1,0 +1,21 @@
+% Attendu écrit à la main : guide 2026, CSL note-french, dev/decisions.md.
+
+== doi-url | DOU : DOI et URL
+% T-43
+note 1: <sc>Dupuis</sc>, Marc. <i>DOI et URL</i>. Paris~: Seuil. 2016. DOI~: <tt>10.1000/dou</tt>. URL~: <tt>https://example.org/dou</tt> [consulté le 4 avril 2023].
+
+== doi-seul | DOS : DOI sans URL
+% T-43
+note 1: <sc>Dupuis</sc>, Marc. <i>DOI seul</i>. Paris~: Seuil. 2016. URL~: <tt>https://doi.org/10.1000/dos</tt>.
+
+== doi-repete | DOR : URL qui contient le DOI
+% T-43
+note 1: <sc>Dupuis</sc>, Marc. <i>DOI dans l’URL</i>. Paris~: Seuil. 2016. URL~: <tt>https://doi.org/10.1000/dor</tt> [consulté le 4 avril 2023].
+
+== doi-prefixe | DOP : DOI saisi avec son adresse
+% T-43
+note 1: <sc>Dupuis</sc>, Marc. <i>DOI préfixé</i>. Paris~: Seuil. 2016. URL~: <tt>https://doi.org/10.1000/dop</tt>.
+
+== doi-article | DOA : article, DOI sans URL
+% T-43
+note 1: <sc>Dupuis</sc>, Marc. «~Article avec DOI~». <i>Revue test</i>. 2016, vol.~3 n<sup>o</sup>~1. p.~7. URL~: <tt>https://doi.org/10.1000/doa</tt>.

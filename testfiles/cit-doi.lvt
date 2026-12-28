@@ -1,0 +1,21 @@
+% DOI par défaut : URL seule, ou DOI imprimé comme URL (T-43, issue #62).
+\documentclass{article}
+\input{scpo-test}
+\begin{document}
+
+\CAS{doi-url}{DOU : DOI et URL}
+x\VERIFIER\footcite{DOU}
+
+\CAS{doi-seul}{DOS : DOI sans URL}
+x\VERIFIER\footcite{DOS}
+
+\CAS{doi-repete}{DOR : URL qui contient le DOI}
+x\VERIFIER\footcite{DOR}
+
+\CAS{doi-prefixe}{DOP : DOI saisi avec son adresse}
+x\VERIFIER\footcite{DOP}
+
+\CAS{doi-article}{DOA : article, DOI sans URL}
+x\VERIFIER\footcite{DOA}
+
+\end{document}

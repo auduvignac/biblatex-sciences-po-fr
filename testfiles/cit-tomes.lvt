@@ -1,0 +1,27 @@
+% Livres en plusieurs tomes (T-42, issue #62).
+\documentclass{article}
+\input{scpo-test}
+\begin{document}
+
+\CAS{tome}{TOM : tome et nombre de pages}
+x\VERIFIER\footcite{TOM}
+
+\CAS{tome-page}{TOM[45] : la page remplace le nombre de pages}
+x\VERIFIER\footcite[45]{TOM}
+
+\CAS{tome-total}{TOV : tome et nombre total de volumes}
+x\VERIFIER\footcite{TOV}
+
+\CAS{total-seul}{TOT : nombre total seul}
+x\VERIFIER\footcite{TOT}
+
+\CAS{tome-sans-date}{TOS : tome sans date}
+x\VERIFIER\footcite{TOS}
+
+\CAS{ensemble-titre}{TOE : titre de l'ensemble et du tome}
+x\VERIFIER\footcite{TOE}
+
+\CAS{tome-collection}{TOC : @collection avec un tome}
+x\VERIFIER\footcite{TOC}
+
+\end{document}
